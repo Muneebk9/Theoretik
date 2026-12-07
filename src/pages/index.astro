@@ -1,0 +1,19 @@
+---
+/* Homepage: the approved branching prototype (v10), served as a real page.
+   Markup/CSS/JS are generated from the prototype by scripts/port-homepage.py. */
+import Base from '../layouts/Base.astro';
+import { UNITS, COURSE_ORDER } from '../data/courses.js';
+import { MECHANISMS } from '../data/mechanisms.js';
+import body from '../components/HomeBody.html?raw';
+import '../styles/home.css';
+const data = { units: UNITS, order: COURSE_ORDER, mechanisms: MECHANISMS };
+const ld = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'Theoretik', url: Astro.site?.toString(),
+  description: 'Interactive organic chemistry: a map of every unit, animated arrow-pushing mechanisms and progress tracking.',
+};
+---
+<Base title="Theoretik — Organic chemistry you can see" jsonld={ld}>
+  <Fragment set:html={body} />
+  <script is:inline set:html={`window.THEORETIK_DATA=${JSON.stringify(data)};`} />
+  <script is:inline src="/js/home.js"></script>
+</Base>

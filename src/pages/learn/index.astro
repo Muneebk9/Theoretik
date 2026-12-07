@@ -1,0 +1,14 @@
+---
+import Page from '../../layouts/Page.astro';
+import { COURSE_ORDER, COURSE_META } from '../../data/courses.js';
+---
+<Page title="Courses" description="Organic Chemistry I and II on Theoretik." crumbs={[{ label: 'Courses' }]}>
+  <p class="kicker">Courses</p>
+  <h1>Organic Chemistry</h1>
+  <p class="lede">Two courses, in the same order as the lectures. Chapters 12, 13 and 16 are shared, so your progress in them counts for both.</p>
+  <div class="cards">
+    {Object.keys(COURSE_ORDER).map((cid) => (
+      <a class="card" href={`/learn/${cid}/`}><h2 class="card-title">{COURSE_META[cid].name}</h2><p>{COURSE_ORDER[cid].length} units</p><span class="go" aria-hidden="true">Open &rarr;</span></a>
+    ))}
+  </div>
+</Page>

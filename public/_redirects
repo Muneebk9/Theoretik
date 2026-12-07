@@ -1,0 +1,9 @@
+# Short links and old prototype names -> real pages (Cloudflare Pages / Netlify format)
+/sn2            /mechanisms/sn2/       301
+/sn1            /mechanisms/sn1-ring/  301
+/e1             /mechanisms/e1/        301
+/e2             /mechanisms/e2/        301
+/orgo1          /learn/oc1/            301
+/orgo2          /learn/oc2/            301
+/account        /#account              302
+/signup         /#signup               302

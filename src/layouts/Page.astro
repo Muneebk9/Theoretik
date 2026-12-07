@@ -1,0 +1,20 @@
+---
+/* Layout for content pages (lessons, mechanisms index, about, legal, contact). */
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/site.css';
+const { crumbs = [], width = 'normal', ...rest } = Astro.props;
+---
+<Base {...rest}>
+  <slot name="head" slot="head" />
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="page">
+    <Header />
+    <main id="main" class:list={['page-main', `w-${width}`]} tabindex="-1">
+      <slot />
+    </main>
+    <Footer crumbs={crumbs} />
+  </div>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+</Base>

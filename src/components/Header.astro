@@ -1,0 +1,19 @@
+---
+/* Header for every page except the homepage (which has its own interactive copy).
+   Same look: tiny hexagon (spins on hover, links home) + THEORETIK, then Home / Search / Account. */
+const { current } = Astro.props as { current?: 'home' | 'account' };
+---
+<header class="site-header" aria-label="Site header">
+  <div class="header-brand">
+    <a href="/" class="brand-btn" aria-label="Theoretik home"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 2 L3 9 V23 L16 30" stroke="#011b41" stroke-width="1.8" stroke-linejoin="miter"/>
+      <path d="M16 2 L29 9 V23 L16 30" stroke="#6c4a9c" stroke-width="1.8" stroke-linejoin="miter"/>
+    </svg></a>
+    <span aria-hidden="true">THEORETIK</span>
+  </div>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="/" class:list={[{ current: current === 'home' }]}>Home</a>
+    <a href="/#search">Search</a>
+    <a href="/#account" class:list={[{ current: current === 'account' }]} data-account-link>Account</a>
+  </nav>
+</header>

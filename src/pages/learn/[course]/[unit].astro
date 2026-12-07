@@ -1,0 +1,186 @@
+---
+/* Unit page (one per unit per course). Shows the lesson when src/content/lessons/<unit>.md exists,
+   otherwise a structured "coming soon" template built from the unit's key concepts. */
+import Page from '../../../layouts/Page.astro';
+import { getCollection, render } from 'astro:content';
+import { UNITS, COURSE_ORDER, COURSE_META, plain } from '../../../data/courses.js';
+import { mechanismsForUnit } from '../../../data/mechanisms.js';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return Object.entries(COURSE_ORDER).flatMap(([cid, ids]) =>
+    ids.map((id, ui) => ({ params: { course: cid, unit: id }, props: { cid, ui, lesson: lessons.find((l) => l.data.unit === id) || null } })));
+}
+const { cid, ui, lesson } = Astro.props;
+const course = COURSE_META[cid];
+const ids = COURSE_ORDER[cid];
+const u = UNITS[ids[ui]];
+const other = Object.keys(COURSE_ORDER).find((c) => c !== cid && COURSE_ORDER[c].includes(u.id));
+const canonical = `/learn/${other && COURSE_ORDER.oc1.includes(u.id) ? 'oc1' : cid}/${u.id}/`;
+const mechs = mechanismsForUnit(u.id);
+const prev = ui > 0 ? UNITS[ids[ui - 1]] : null;
+const next = ui < ids.length - 1 ? UNITS[ids[ui + 1]] : null;
+const Content = lesson ? (await render(lesson)).Content : null;
+const desc = `${course.name}, Chapter ${u.ch}: ${u.t}. ${plain(u.s)}`.slice(0, 300);
+const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: `${u.t} (Chapter ${u.ch})`, description: plain(u.s),
+  educationalLevel: 'Undergraduate', inLanguage: 'en', teaches: u.c.map(plain),
+  isPartOf: { '@type': 'Course', name: course.name, provider: { '@type': 'Organization', name: 'Theoretik' } } };
+---
+<Page title={`Ch ${u.ch} ${u.t} · ${course.short}`} description={desc} canonical={canonical} jsonld={ld} ogType="article"
+      crumbs={[{ label: course.name, href: `/learn/${cid}/` }, { label: `Ch ${u.ch} ${u.t}` }]}>
+  <article class="unit" id="unit-root" data-unit={u.id} data-cid={cid} data-ui={ui} data-count={u.c.length} data-title={u.t}>
+    <p class="kicker">{course.name} · Unit {ui + 1} of {ids.length}</p>
+    <h1>{u.t}</h1>
+    <p class="unit-meta">
+      Chapter {u.ch}
+      {other && <Fragment> · <a href={`/learn/${other}/${u.id}/`} class="shared">Also in {COURSE_META[other].name}</a></Fragment>}
+      {u.draft && <span class="badge" title="Key concepts for this chapter are a draft until confirmed">Draft concepts</span>}
+      {lesson && lesson.data.status === 'draft' && <span class="badge">Draft lesson</span>}
+    </p>
+    <p class="lede" set:html={u.s} />
+
+    <div class="unit-actions" data-signed-in hidden>
+      <button type="button" class="btn ghost" id="save-unit" aria-pressed="false">Save unit</button>
+      <span class="muted small" id="unit-count" aria-live="polite"></span>
+    </div>
+    <div class="callout" data-signed-out>
+      <span>Sign in to track your progress, save units and keep notes.</span>
+      <a class="btn" href="/#account">Sign in</a>
+    </div>
+    <p class="map-link"><a class="linkish" href={`/#${cid}/${u.id}`}>See this unit on the course map <span aria-hidden="true">&rarr;</span></a></p>
+
+    <h2 id="concepts-h">Key concepts</h2>
+    {u.c.length ? (
+      <ul class="concepts" aria-labelledby="concepts-h">
+        {u.c.map((c, ci) => (
+          <li class="concept"><label><input type="checkbox" data-ckey={`${u.id}.${ci}`} disabled /><span set:html={c} /></label></li>
+        ))}
+      </ul>
+    ) : <p class="muted">Key concepts for this chapter are coming soon.</p>}
+
+    {mechs.length > 0 && (
+      <section aria-labelledby="mech-h">
+        <h2 id="mech-h">Mechanisms in this unit</h2>
+        <div class="cards">
+          {mechs.map((m) => (
+            <a class="card" href={`/mechanisms/${m.slug}/`} data-mech={m.slug}>
+              <h3 class="card-title" set:html={m.nameHtml} />
+              <p>{m.summary}</p>
+              <span class="go"><span class="viewed" hidden>Opened · </span>Open animation <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {Content ? (
+      <section class="lesson prose" aria-label="Lesson"><Content /></section>
+    ) : (
+      <section aria-labelledby="lessons-h">
+        <h2 id="lessons-h">Lessons</h2>
+        <div class="notice"><p><b>Lessons for this unit are being written.</b> For now, use the key concepts above as your checklist while you study. Each lesson will cover the core idea, a worked example, practice questions and common mistakes.</p></div>
+        {u.c.length > 0 && (
+          <ol class="lesson-stubs">
+            {u.c.map((c, ci) => (
+              <li><span class="n">Lesson {ci + 1}</span><span class="t" set:html={c} /><span class="soon">Coming soon</span></li>
+            ))}
+          </ol>
+        )}
+        <div class="stub-row">
+          <div><h3>Reaction summary</h3><p class="muted small">Coming soon</p></div>
+          <div><h3>Unit check</h3><p class="muted small">Coming soon</p></div>
+        </div>
+      </section>
+    )}
+
+    <section data-signed-in hidden aria-labelledby="notes-h">
+      <h2 id="notes-h">Your notes</h2>
+      <textarea class="notes" id="notes" aria-labelledby="notes-h" placeholder="Write what clicked, what didn’t, and questions for office hours."></textarea>
+      <p class="notes-status" id="notes-status" aria-live="polite"></p>
+    </section>
+
+    <nav class="unit-nav" aria-label="Units">
+      {prev ? <a href={`/learn/${cid}/${prev.id}/`} rel="prev"><span aria-hidden="true">&larr;</span> Ch {prev.ch}: {prev.t}</a> : <span></span>}
+      {next ? <a href={`/learn/${cid}/${next.id}/`} rel="next">Ch {next.ch}: {next.t} <span aria-hidden="true">&rarr;</span></a> : <span></span>}
+    </nav>
+    <p class="report muted small">Spotted a mistake? <a href={`/contact/?topic=mistake&page=${encodeURIComponent(`/learn/${cid}/${u.id}/`)}`}>Let us know</a>.</p>
+  </article>
+</Page>
+
+<style>
+  .unit-meta{margin:8px 0 0;color:var(--muted);font-size:13px}
+  .shared{color:var(--violet)}
+  .unit-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:24px 0 0}
+  .callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;max-width:720px;margin:24px 0 0;padding:13px 15px;background:#f7f5fa;border-radius:2px;color:var(--muted);font-size:14px}
+  .map-link{margin:14px 0 0}
+  .concepts{list-style:none;max-width:760px;margin:0;padding:0;border-top:1px solid var(--hair)}
+  .concept{padding:11px 2px;border-bottom:1px solid var(--hair)}
+  .concept label{display:flex;align-items:flex-start;gap:11px;cursor:pointer;line-height:1.5}
+  .concept input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:var(--violet);cursor:pointer}
+  .concept input:disabled{cursor:default}
+  .lesson-stubs{list-style:none;max-width:760px;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+  .lesson-stubs li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--hair)}
+  .lesson-stubs .n{color:var(--faint);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .lesson-stubs .soon{color:var(--faint);font-size:12px}
+  @media (max-width:520px){.lesson-stubs li{grid-template-columns:minmax(0,1fr)}.lesson-stubs .soon{display:none}}
+  .stub-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px;max-width:760px}
+  .notes{display:block;width:100%;max-width:760px;min-height:130px;resize:vertical;padding:12px 13px;border:1px solid #8f8a96;border-radius:2px;background:#fff;color:var(--navy);font:400 15px/1.55 var(--font)}
+  .notes-status{min-height:1.4em;margin:6px 0 0;color:var(--faint);font-size:12px}
+  .unit-nav{display:flex;justify-content:space-between;gap:16px;max-width:760px;margin-top:52px;padding-top:18px;border-top:1px solid var(--line)}
+  .unit-nav a{color:var(--navy);text-decoration:none;font-size:14px}
+  .unit-nav a:hover{color:var(--violet)}
+  .report{margin-top:28px}
+  .lesson :global(h2){margin-top:44px}
+  .lesson :global(table){border-collapse:collapse;width:100%;font-size:14px}
+  .lesson :global(th),.lesson :global(td){padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+  .lesson :global(details){margin:12px 0;padding:10px 14px;background:#f9f7fb}
+</style>
+
+<script>
+  /* progress, saves and notes for this unit, through the shared account store */
+  const root = document.getElementById('unit-root');
+  const unitId = root.dataset.unit, cid = root.dataset.cid, ui = +root.dataset.ui, total = +root.dataset.count;
+  const $ = (s) => root.querySelector(s);
+  const boxes = [...root.querySelectorAll('input[data-ckey]')];
+  const live = document.getElementById('live');
+  const say = (m) => { if (live) { live.textContent = ''; setTimeout(() => { live.textContent = m; }, 30); } };
+  let notesT;
+
+  function paint() {
+    const S = window.TheoretikStore, u = S && S.user();
+    root.querySelectorAll('[data-signed-in]').forEach((n) => { n.hidden = !u; });
+    root.querySelectorAll('[data-signed-out]').forEach((n) => { n.hidden = !!u; });
+    boxes.forEach((b) => { b.disabled = !u; b.checked = !!(u && u.progress[b.dataset.ckey]); });
+    if (!u) return;
+    const done = boxes.filter((b) => b.checked).length;
+    $('#unit-count').textContent = total ? `${done} of ${total} concepts reviewed` : '';
+    const sv = $('#save-unit'), on = !!u.saved[unitId];
+    sv.setAttribute('aria-pressed', String(on)); sv.textContent = on ? 'Saved' : 'Save unit';
+    const notes = $('#notes'); if (document.activeElement !== notes) notes.value = u.notes[unitId] || '';
+    root.querySelectorAll('[data-mech]').forEach((a) => { a.querySelector('.viewed').hidden = !(u.mechanisms || {})[a.dataset.mech]; });
+  }
+  function touch(u) { u.last = { cid, ui, ts: Date.now() }; }
+
+  root.addEventListener('change', (e) => {
+    const k = e.target.dataset && e.target.dataset.ckey; const S = window.TheoretikStore, u = S && S.user();
+    if (!k || !u) return;
+    if (e.target.checked) u.progress[k] = Date.now(); else delete u.progress[k];
+    touch(u); S.save(); paint();
+  });
+  $('#save-unit').addEventListener('click', () => {
+    const S = window.TheoretikStore, u = S && S.user(); if (!u) return;
+    if (u.saved[unitId]) delete u.saved[unitId]; else u.saved[unitId] = Date.now();
+    S.save(); paint(); say(u.saved[unitId] ? 'Unit saved to your account.' : 'Unit removed from saved.');
+  });
+  $('#notes').addEventListener('input', (e) => {
+    const S = window.TheoretikStore, u = S && S.user(); if (!u) return;
+    const val = e.target.value, st = $('#notes-status'); st.textContent = 'Saving…';
+    clearTimeout(notesT);
+    notesT = setTimeout(() => {
+      if (val.trim()) { u.notes[unitId] = val; u.notesAt = u.notesAt || {}; u.notesAt[unitId] = Date.now(); } else delete u.notes[unitId];
+      touch(u); S.save(); st.textContent = 'Saved to your account';
+    }, 450);
+  });
+  window.addEventListener('theoretik:auth', paint);
+  paint();
+</script>

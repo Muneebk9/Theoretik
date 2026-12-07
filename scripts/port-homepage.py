@@ -1,0 +1,188 @@
+"""Port the approved homepage prototype (Theoretik_Branching_v10.html) into the site.
+
+Writes:
+  public/js/home.js        the prototype's script, with accounts wired to the shared store,
+                           unit-page + mechanism links, deep links and site search added
+  src/styles/home.css      the prototype's CSS (fonts moved to /fonts/*.woff2) + small additions
+  src/components/HomeBody.html   the prototype's markup (+ footer links)
+
+Geometry, chemistry drawing and animation code are copied unchanged. Every edit below is
+an exact find/replace that must match once, so a changed prototype fails loudly instead of
+silently. Usage:  python3 scripts/port-homepage.py /path/to/Theoretik_Branching_v10.html
+"""
+import re, sys, os
+
+src = sys.argv[1]
+here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+s = open(src, encoding='utf-8').read()
+styles = re.findall(r'<style[^>]*>(.*?)</style>', s, re.S)
+js = re.findall(r'<script[^>]*>(.*?)</script>', s, re.S)[0]
+body = re.search(r'<a class="skip".*?(?=<script)', s, re.S).group(0)
+
+
+def rep(text, old, new, count=1):
+    n = text.count(old)
+    if n != count:
+        raise SystemExit(f'expected {count} match(es), found {n}: {old[:90]!r}')
+    return text.replace(old, new)
+
+
+# ------------------------------------------------------------------ JS
+# 1. Course data comes from src/data/courses.js (injected by index.astro), one source for every page.
+a = js.index('var UNITS={')
+b = js.index("Object.keys(UNITS).forEach")
+js = js[:a] + 'var UNITS=window.THEORETIK_DATA.units;   /* from src/data/courses.js */\n' + js[b:]
+a = js.index('var COURSES={')
+b = js.index('/* Chemistry drawn on each course chain')
+js = js[:a] + '''var COURSES={
+  oc1:{id:'oc1',name:'Organic Chemistry I',roman:'I',units:seq(window.THEORETIK_DATA.order.oc1)},
+  oc2:{id:'oc2',name:'Organic Chemistry II',roman:'II',units:seq(window.THEORETIK_DATA.order.oc2)}
+};
+var MECHS=window.THEORETIK_DATA.mechanisms||[];
+function unitHref(cid,u){return '/learn/'+cid+'/'+u.id+'/';}
+''' + js[b:]
+
+# 2. Accounts: the browser-only DB becomes the shared store (Supabase when configured, else this browser).
+a = js.index("var STORE_KEY='theoretik.prototype.v7';")
+b = js.index('function esc(s)')
+js = js[:a] + '''/* accounts + progress live in the shared store (src/lib/store.js): Supabase when configured,
+   otherwise this browser only ("preview mode"). Same user object shape as the prototype. */
+function store(){return window.TheoretikStore||null;}
+function me(){var s=store();return s?s.user():null;}
+function persist(){var s=store();if(s){s.save();}}
+function realAccounts(){var s=store();return !!(s&&s.mode==='supabase');}
+''' + js[b:]
+
+# 3. Unit panel: link to the unit's page and its mechanisms.
+js = rep(js, """      (user?'<h3 class="mini">Your notes</h3>""",
+         """      (function(){var ms=MECHS.filter(function(m){return m.unit===u.id;});
+        return (ms.length?'<h3 class="mini">Mechanisms</h3><ul class="mech-links">'+ms.map(function(m){return '<li><a href="/mechanisms/'+m.slug+'/"><b>'+m.nameHtml+'</b><span>'+esc(m.title.replace(/^[^:]+:\\s*/,''))+'</span></a></li>';}).join('')+'</ul>':'')+
+          '<p class="unit-open"><a class="btn ghost" href="'+unitHref(cid,u)+'">Open unit page <span aria-hidden="true">&rarr;</span></a></p>';})()+
+      (user?'<h3 class="mini">Your notes</h3>""")
+
+# 4. Sign-in / create-account form: real accounts, legal links, forgotten password.
+js = rep(js, "        '<p class=\"proto-note\">Prototype: accounts are stored only in this browser, and passwords are not saved or checked. Real sign-in needs a backend.</p>'+",
+         """        (up?'<p class="legal-note">By creating an account you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. You must be at least 13.</p>':(realAccounts()?'<p class="legal-note"><button type="button" class="linkish" data-act="forgot">Forgot your password?</button></p>':''))+
+        (realAccounts()?'':'<p class="proto-note">Preview mode: accounts are stored only in this browser and passwords are not checked yet. Real accounts switch on when the site is connected to its database.</p>')+""")
+js = rep(js, "    '<p class=\"muted\" style=\"margin:0 0 12px\">Everything is stored in this browser for now. Download a copy any time.</p>'+",
+         "    '<p class=\"muted\" style=\"margin:0 0 12px\">'+(realAccounts()?'Your progress and notes are saved to your Theoretik account. Download a copy any time. See the <a href=\"/privacy/\">Privacy Policy</a>.':'Preview mode: everything is stored in this browser for now. Download a copy any time.')+'</p>'+")
+
+old_submit = js[js.index("    var sum=errSummary(f,errs);if(bad){sum.focus();return;}"):js.index("  if(f.id==='settings-form'){")]
+js = js.replace(old_submit, """    var sum=errSummary(f,errs);if(bad){sum.focus();return;}
+    var st=store(); if(!st){formErr.textContent='Still loading. Please try again in a moment.';return;}
+    var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; var label=btn.textContent; btn.textContent=up?'Creating account…':'Signing in…';
+    var p=up?st.signUp({name:val('name'),email:email,password:f.querySelector('#password').value,school:val('school'),pref:val('pref')||'oc1'})
+            :st.signIn({email:email,password:f.querySelector('#password').value});
+    p.then(function(r){
+      btn.disabled=false; btn.textContent=label;
+      if(!r.ok){formErr.textContent=r.error||'Something went wrong. Please try again.';return;}
+      if(r.confirm){
+        f.innerHTML='<p class="form-ok" role="status">Almost done. We sent a confirmation link to <b>'+esc(email)+'</b>. Open it on this device to finish creating your account.</p>';
+        return;
+      }
+      afterSignIn();
+    },function(){btn.disabled=false;btn.textContent=label;formErr.textContent='We couldn’t reach the server. Check your connection and try again.';});
+    return;
+  }
+""")
+js = rep(js, "    u.name=val('name'); u.school=val('school'); u.pref=val('pref'); persist();\n    renderAccount();\n    var fl=document.getElementById('settings-flash'); if(fl){fl.textContent='Saved';}",
+         "    store().updateProfile({name:val('name'),school:val('school'),pref:val('pref')}).then(function(r){\n      renderAccount();\n      var fl=document.getElementById('settings-flash'); if(fl){fl.textContent=r.ok?'Saved':(r.error||'Could not save');}\n    });")
+js = rep(js, "  if(b.hasAttribute('data-unsave')&&user){delete user.saved[b.getAttribute('data-unsave')];persist();renderAccount();announce('Removed from saved.');return;}",
+         """  if(b.hasAttribute('data-unsave')&&user){delete user.saved[b.getAttribute('data-unsave')];persist();renderAccount();announce('Removed from saved.');return;}
+  if(b.getAttribute('data-act')==='forgot'){
+    var em=(document.getElementById('email')||{}).value||'', fe=document.getElementById('form-error');
+    em=em.trim().toLowerCase();
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em)){setErr('email','Enter your email above, then choose “Forgot your password?”.');document.getElementById('email').focus();return;}
+    setErr('email','');
+    store().resetPassword(em).then(function(r){if(fe){fe.className=r.ok?'form-ok':'form-error';fe.textContent=r.ok?'If that email has an account, a reset link is on its way.':r.error;}});
+    return;
+  }""")
+js = rep(js, "  if(act==='signout'){DB.session=null;persist();V.authTab='signin';renderAccount();announce('Signed out.');}",
+         "  if(act==='signout'){store().signOut().then(function(){V.authTab='signin';renderAccount();refreshFromStore();announce('Signed out.');});}")
+js = rep(js, "  else if(act==='delete-yes'&&user){delete DB.users[user.email];DB.session=null;V.confirmDelete=false;persist();V.authTab='signup';renderAccount();announce('Account deleted from this browser.');}",
+         "  else if(act==='delete-yes'&&user){b.disabled=true;store().deleteAccount().then(function(r){V.confirmDelete=false;if(!r.ok){renderAccount();announce(r.error||'Could not delete the account.');return;}V.authTab='signup';renderAccount();refreshFromStore();announce('Account and all its data deleted.');});}")
+a = js.index("  else if(act==='export'&&user){")
+b = js.index("\n});", a)
+js = js[:a] + "  else if(act==='export'&&user){store().exportData();}" + js[b:]
+
+# 5. Search: mechanisms and site pages too (they navigate to their own pages).
+js = rep(js, "btn.addEventListener('click',function(){searchDialog.close();if(item.unit){",
+         "btn.addEventListener('click',function(){searchDialog.close();if(item.href){location.href=item.href;return;}if(item.unit){")
+js = rep(js, "document.getElementById('nav-account').addEventListener('click',function(){if(V.account){closeAccount();}else{openAccount();}});",
+         """document.getElementById('nav-account').addEventListener('click',function(){if(V.account){closeAccount();}else{openAccount();}});
+MECHS.forEach(function(m){searchItems.push({name:m.title,tag:'Mechanism',href:'/mechanisms/'+m.slug+'/',terms:m.name+' mechanism arrow pushing '+m.summary});});
+searchItems.push({name:'All mechanisms',tag:'Page',href:'/mechanisms/',terms:'mechanisms arrow pushing animations'});
+[['About Theoretik','/about/','about who team mission'],['Contact and feedback','/contact/','contact feedback mistake report email help'],['Privacy Policy','/privacy/','privacy data cookies'],['Terms of Use','/terms/','terms rules']]
+  .forEach(function(p){searchItems.push({name:p[0],tag:'Page',href:p[1],terms:p[2]});});
+
+/* ---------- store events: re-render when the account loads, signs in or out ---------- */
+function refreshFromStore(){
+  var ae=document.activeElement, typing=ae&&ae.closest&&ae.closest('input,textarea,select');
+  if(V.course&&CH[V.course]){drawMarks(V.course);}
+  if(V.panel&&V.course&&!(typing&&unitPanel.contains(ae))){renderDetail();}
+  if(V.account&&!(typing&&accountView.contains(ae))){renderAccount();}
+}
+window.addEventListener('theoretik:auth',function(e){if(e.detail&&e.detail.reason==='profile'){return;}refreshFromStore();});
+
+/* ---------- deep links: /#account, /#signup, /#search, /#oc1, /#oc2/ch19, /?account=welcome ---------- */
+function openFromURL(){
+  var h=decodeURIComponent(location.hash.replace(/^#/,'')), q=location.search;
+  if(/access_token|error_description/.test(h)){h='';}
+  if(/[?&]account=/.test(q)){h='account';}
+  if(!h){return;}
+  var m=h.match(/^(oc[12])(?:\\/(ch\\d+))?$/);
+  if(h==='account'||h==='signin'){openAccount('signin');}
+  else if(h==='signup'){openAccount('signup');}
+  else if(h==='search'){openPanel(searchDialog,document.getElementById('nav-search'));}
+  else if(m){
+    pinned=true;
+    var ui=m[2]?COURSES[m[1]].units.findIndex(function(u){return u.id===m[2];}):-1;
+    if(ui>-1){openUnit(m[1],ui);}else{go(m[1]);}
+  }else{return;}
+  try{history.replaceState(null,'',location.pathname);}catch(_){}
+}
+window.addEventListener('hashchange',openFromURL);""")
+js = rep(js, "function boot(){rebuild();lastW=W;lastH=H;}",
+         "var booted=false;\nfunction boot(){rebuild();lastW=W;lastH=H;if(!booted){booted=true;setTimeout(openFromURL,0);}}")
+
+assert 'DB.' not in js and 'DB=' not in js, 'leftover prototype DB use'
+open(os.path.join(here, 'public/js/home.js'), 'w', encoding='utf-8').write(
+    '/* Theoretik homepage. Ported from Theoretik_Branching_v10.html by scripts/port-homepage.py.\n'
+    '   Geometry and chemistry drawing are unchanged from the approved prototype. */\n' + js)
+
+# ------------------------------------------------------------------ CSS
+css = styles[1]
+css = re.sub(r'@font-face\{.*?\}', '', css, flags=re.S)        # fonts come from /fonts/*.woff2 (Base.astro)
+reset = styles[0]
+css = reset + '\n' + css + '''
+
+/* ================= site additions (not in the prototype) ================= */
+/* footer: site links between the breadcrumb and "Explore subjects" */
+.site-footer{grid-template-columns:minmax(0,1fr) auto auto}
+.foot-links{display:flex;gap:18px;font-size:12px}
+.foot-links a{padding:9px 0;color:var(--navy);text-decoration:none;transition:color 180ms ease}
+.foot-links a:hover{color:var(--violet)}
+.foot-links a:focus-visible{outline:2px solid var(--violet);outline-offset:4px;border-radius:2px}
+.foot-links .wide{display:inline}
+@media (max-width:899px){.foot-links .wide{display:none}}
+@media (max-width:600px){.site-footer{grid-template-columns:minmax(0,1fr) auto auto}.foot-links{gap:12px}}
+/* unit panel: mechanisms + unit page */
+.mech-links{list-style:none;margin:0;padding:0;border-top:1px solid #f0edea}
+.mech-links a{display:flex;align-items:baseline;gap:12px;padding:10px 2px;border-bottom:1px solid #f0edea;color:var(--navy);text-decoration:none;font-weight:500}
+.mech-links a b{font-weight:500;white-space:nowrap}
+.mech-links a span{color:var(--muted);font-weight:400;font-size:13px}
+.mech-links a:hover,.mech-links a:hover span{color:var(--violet)}
+.unit-open{margin:18px 0 0}
+.unit-panel a:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.legal-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+.legal-note a,.view .muted a{color:var(--violet)}
+.form-ok{margin:0;color:var(--violet);font-size:14px;line-height:1.55}
+'''
+open(os.path.join(here, 'src/styles/home.css'), 'w', encoding='utf-8').write(css)
+
+# ------------------------------------------------------------------ markup
+body = rep(body, '''    <button id="restart" class="restart" type="button">''',
+           '''    <nav class="foot-links" aria-label="Site information"><a href="/about/">About</a><a class="wide" href="/mechanisms/">Mechanisms</a><a class="wide" href="/privacy/">Privacy</a><a class="wide" href="/terms/">Terms</a><a class="wide" href="/contact/">Contact</a></nav>
+    <button id="restart" class="restart" type="button">''')
+open(os.path.join(here, 'src/components/HomeBody.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
+print('ported: home.js', len(js), 'home.css', len(css), 'body', len(body))

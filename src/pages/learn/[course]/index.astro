@@ -1,0 +1,39 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { UNITS, COURSE_ORDER, COURSE_META, plain } from '../../../data/courses.js';
+export function getStaticPaths() { return Object.keys(COURSE_ORDER).map((cid) => ({ params: { course: cid } })); }
+const { course: cid } = Astro.params;
+const course = COURSE_META[cid];
+const units = COURSE_ORDER[cid].map((id) => UNITS[id]);
+const other = cid === 'oc1' ? 'oc2' : 'oc1';
+---
+<Page title={course.name} description={`All ${units.length} units of ${course.name} on Theoretik, in lecture order: key concepts, animated mechanisms and progress tracking.`} crumbs={[{ label: course.name }]}>
+  <p class="kicker">Organic Chemistry</p>
+  <h1>{course.name}</h1>
+  <p class="lede">{units.length} units in lecture order. Pick a unit to see its key concepts, mechanisms and lessons. <a href={`/#${cid}`}>Explore it as a carbon chain</a> on the homepage.</p>
+  <ol class="unit-list" id="unit-list">
+    {units.map((u, i) => (
+      <li><a href={`/learn/${cid}/${u.id}/`} data-unit={u.id} data-count={u.c.length}>
+        <span class="n">{String(i + 1).padStart(2, '0')}</span>
+        <span><span class="t">{u.t}</span><span class="s">Chapter {u.ch}{COURSE_ORDER[other].includes(u.id) && ` · Also in ${COURSE_META[other].name}`}</span></span>
+        <span class="c" data-progress>{u.c.length ? `${u.c.length} concepts` : 'Coming soon'}</span>
+      </a></li>
+    ))}
+  </ol>
+  <p class="muted small" style="margin-top:28px">Looking for the other course? <a href={`/learn/${other}/`}>{COURSE_META[other].name}</a></p>
+</Page>
+<style>.unit-list{list-style:none}</style>
+<script>
+  function paint() {
+    const u = window.TheoretikStore && window.TheoretikStore.user();
+    document.querySelectorAll('#unit-list a').forEach((a) => {
+      const n = +a.dataset.count; if (!n) return;
+      const c = a.querySelector('[data-progress]');
+      if (!u) { c.textContent = `${n} concepts`; return; }
+      let d = 0; for (let i = 0; i < n; i++) if (u.progress[`${a.dataset.unit}.${i}`]) d++;
+      c.textContent = `${d} of ${n} reviewed`;
+    });
+  }
+  window.addEventListener('theoretik:auth', paint);
+  paint();
+</script>

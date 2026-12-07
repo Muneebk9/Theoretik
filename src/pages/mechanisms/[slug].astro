@@ -1,0 +1,62 @@
+---
+/* One page per mechanism: the shared engine (public/mechanisms/engine/) + that mechanism's data file.
+   Same output as the approved standalone pages (SN2_v5, SN1_ring_v4, E2_v3, E1_v3), plus a link home,
+   linked breadcrumbs, a site footer and progress saving. */
+import Base from '../../layouts/Base.astro';
+import { MECHANISMS } from '../../data/mechanisms.js';
+import { UNITS, COURSE_ORDER, COURSE_META } from '../../data/courses.js';
+
+export function getStaticPaths() {
+  return MECHANISMS.map((m) => ({ params: { slug: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const unit = UNITS[m.unit];
+const cid = COURSE_ORDER.oc1.includes(m.unit) ? 'oc1' : 'oc2';
+const course = COURSE_META[cid];
+const unitHref = `/learn/${cid}/${unit.id}/`;
+const crumbs = `<a href="/learn/${cid}/">${course.name}</a> &nbsp;›&nbsp; <a href="${unitHref}">Ch ${unit.ch} ${unit.t}</a> &nbsp;›&nbsp; <b>${m.nameHtml} mechanism</b>`;
+const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: m.title, description: m.summary,
+  learningResourceType: 'Interactive animation', educationalLevel: 'Undergraduate', inLanguage: 'en',
+  isPartOf: { '@type': 'Course', name: course.name, provider: { '@type': 'Organization', name: 'Theoretik' } } };
+const cfg = { slug: m.slug, crumbs };
+---
+<Base title={`${m.name} mechanism, step by step`} description={`${m.summary} Interactive arrow-pushing animation with a 3D model, energy diagram and practice mode.`} jsonld={ld} ogType="article">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/mechanisms/engine/engine.css" />
+    <style is:global>
+      .brand-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:3px;margin:-3px;border-radius:50%;color:inherit}
+      .header-brand .brand-btn:hover .brand-mark,.header-brand .brand-btn:focus-visible .brand-mark{transform:rotate(360deg)}
+      .brand-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+      .site-header .crumbs a{color:var(--muted);text-decoration:none}
+      .site-header .crumbs a:hover{color:var(--violet)}
+      .skip{position:fixed;z-index:20;top:8px;left:8px;padding:10px 16px;border-radius:2px;background:var(--navy);color:#fff;font:500 14px var(--font);text-decoration:none;transform:translateY(-200%);transition:transform 150ms ease}
+      .skip:focus{transform:none;outline:2px solid var(--violet);outline-offset:2px}
+      .mech-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:auto;min-height:56px;padding:0 max(28px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(28px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);font-size:12px}
+      .mech-foot a{padding:9px 0;color:var(--navy);text-decoration:none}
+      .mech-foot a:hover{color:var(--violet)}
+      .mech-foot nav{display:flex;flex-wrap:wrap;gap:0 18px}
+      .mech-foot .back{color:var(--muted)}
+      @media (max-width:600px){.mech-foot{padding:6px 16px max(6px,env(safe-area-inset-bottom,0px))}}
+    </style>
+  </Fragment>
+  <a class="skip" href="#mech-main">Skip to main content</a>
+  <div id="app" style="display:contents"></div>
+  <footer class="mech-foot" aria-label="Page footer">
+    <a class="back" href={unitHref}>&larr; Back to Ch {unit.ch}: {unit.t}</a>
+    <nav aria-label="Site information"><a href="/mechanisms/">All mechanisms</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
+  </footer>
+  <script is:inline src="/mechanisms/engine/engine.js"></script>
+  <script is:inline src={`/mechanisms/engine/data/${m.data}.js`}></script>
+  <script is:inline define:vars={{ cfg }}>
+    var M = window.MECHANISM;
+    M.homeHref = '/';
+    M.meta.crumbs = cfg.crumbs;
+    TheoretikMechanism.mount(M);
+    var main = document.querySelector('#app main'); if (main) { main.id = 'mech-main'; main.tabIndex = -1; }
+    /* remember that a signed-in student opened this mechanism */
+    window.addEventListener('theoretik:auth', function () {
+      var s = window.TheoretikStore, u = s && s.user();
+      if (u && !(u.mechanisms || {})[cfg.slug]) { u.mechanisms = u.mechanisms || {}; u.mechanisms[cfg.slug] = Date.now(); s.save(); }
+    });
+  </script>
+</Base>

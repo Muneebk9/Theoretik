@@ -1,0 +1,21 @@
+{
+  "name": "theoretik",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Theoretik: interactive organic chemistry learning site",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "astro": "^5.18.2"
+  }
+}

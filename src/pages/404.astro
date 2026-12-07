@@ -1,0 +1,9 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Page not found" noindex crumbs={[{ label: 'Not found' }]} width="text">
+  <p class="kicker">404</p>
+  <h1>This page broke off the chain</h1>
+  <p class="lede">We couldn’t find that page. It may have moved, or the link may have a typo.</p>
+  <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn" href="/">Back to the map</a><a class="btn ghost" href="/mechanisms/">See mechanisms</a><a class="btn ghost" href="/#search">Search</a></p>
+</Page>

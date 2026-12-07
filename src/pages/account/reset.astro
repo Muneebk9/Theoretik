@@ -1,0 +1,28 @@
+---
+import Page from '../../layouts/Page.astro';
+---
+<Page title="Choose a new password" noindex crumbs={[{ label: 'Account', href: '/#account' }, { label: 'New password' }]} width="text">
+  <p class="kicker">Your account</p>
+  <h1>Choose a new password</h1>
+  <form class="form" id="reset-form" novalidate>
+    <label class="field" id="f-pw">New password<input id="pw" type="password" autocomplete="new-password" minlength="8" required /></label>
+    <label class="field" id="f-pw2">Type it again<input id="pw2" type="password" autocomplete="new-password" minlength="8" required /></label>
+    <p class="form-error" id="r-error" role="alert"></p>
+    <button class="btn" type="submit">Save new password</button>
+  </form>
+  <div id="r-done" class="notice" hidden tabindex="-1"><p><b>Password changed.</b> You’re signed in. <a href="/#account">Go to your account</a>.</p></div>
+</Page>
+<script>
+  const f = document.getElementById('reset-form'), err = document.getElementById('r-error');
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.textContent = '';
+    const a = document.getElementById('pw').value, b = document.getElementById('pw2').value;
+    if (a.length < 8) { err.textContent = 'Use at least 8 characters.'; document.getElementById('pw').focus(); return; }
+    if (a !== b) { err.textContent = 'The two passwords don’t match.'; document.getElementById('pw2').focus(); return; }
+    const S = window.TheoretikStore; if (!S) { err.textContent = 'Still loading. Try again in a moment.'; return; }
+    await S.ready;
+    const r = await S.updatePassword(a);
+    if (!r.ok) { err.textContent = r.error || 'This reset link has expired. Request a new one from the sign-in page.'; return; }
+    f.hidden = true; const d = document.getElementById('r-done'); d.hidden = false; d.focus();
+  });
+</script>

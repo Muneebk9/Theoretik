@@ -1,0 +1,32 @@
+---
+import Page from '../../layouts/Page.astro';
+import { MECHANISMS } from '../../data/mechanisms.js';
+import { UNITS, COURSE_ORDER, COURSE_META } from '../../data/courses.js';
+const byUnit = {};
+for (const m of MECHANISMS) (byUnit[m.unit] ||= []).push(m);
+const groups = Object.keys(byUnit).map((id) => {
+  const cid = COURSE_ORDER.oc1.includes(id) ? 'oc1' : 'oc2';
+  return { unit: UNITS[id], cid, course: COURSE_META[cid], list: byUnit[id] };
+});
+---
+<Page title="Arrow-pushing mechanisms" description="Animated organic chemistry mechanisms you can step through, rotate in 3D and practise by drawing the curved arrows yourself." crumbs={[{ label: 'Mechanisms' }]}>
+  <p class="kicker">Mechanisms</p>
+  <h1>Arrow-pushing, step by step</h1>
+  <p class="lede">Every mechanism plays step by step beside its energy diagram. Rotate the molecule in 3D, show lone pairs and bond polarity, then switch on practice mode and draw the curved arrows yourself.</p>
+  {groups.map((g) => (
+    <section aria-labelledby={`g-${g.unit.id}`}>
+      <h2 id={`g-${g.unit.id}`}>Ch {g.unit.ch}: {g.unit.t} <span class="muted small">· {g.course.name}</span></h2>
+      <div class="cards">
+        {g.list.map((m) => (
+          <a class="card" href={`/mechanisms/${m.slug}/`}>
+            <p class="kicker" style="margin:0 0 6px">Mechanism</p>
+            <h3 class="card-title" set:html={m.nameHtml} />
+            <p>{m.summary}</p>
+            <span class="go" aria-hidden="true">Open &rarr;</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+  <div class="notice" style="margin-top:44px"><p>More mechanisms are on the way, unit by unit. Spotted something that looks wrong? <a href="/contact/?topic=mistake">Tell us</a> and we’ll fix it.</p></div>
+</Page>

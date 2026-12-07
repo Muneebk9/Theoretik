@@ -1,0 +1,23 @@
+---
+/* Footer for content pages: breadcrumb trail on the left, site links on the right. */
+interface Crumb { label: string; href?: string }
+const { crumbs = [] } = Astro.props as { crumbs?: Crumb[] };
+---
+<footer class="site-footer" aria-label="Page footer">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a class="crumb-root" href="/">Theoretik</a>
+    {crumbs.map((c, i) => (
+      <Fragment>
+        <span class="crumb-slash" aria-hidden="true">/</span>
+        {c.href && i < crumbs.length - 1 ? <a class="crumb-link" href={c.href}>{c.label}</a> : <span class="crumb-current" aria-current="page">{c.label}</span>}
+      </Fragment>
+    ))}
+  </nav>
+  <nav class="foot-links" aria-label="Site information">
+    <a href="/mechanisms/">Mechanisms</a>
+    <a href="/about/">About</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+</footer>

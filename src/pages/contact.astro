@@ -1,0 +1,72 @@
+---
+import Page from '../layouts/Page.astro';
+---
+<Page title="Contact and feedback" description="Report a mistake, suggest a feature or ask a question about Theoretik." crumbs={[{ label: 'Contact' }]} width="text">
+  <p class="kicker">Contact</p>
+  <h1>Tell us what you think</h1>
+  <p class="lede">Spotted a chemistry mistake, want a unit sooner, or need help with your account? We read every message.</p>
+  <form class="form" id="contact-form" novalidate>
+    <label class="field" id="f-c-name">Your name (optional)<input id="c-name" name="name" type="text" autocomplete="name" maxlength="120" /></label>
+    <label class="field" id="f-c-email">Email (optional, so we can reply)<input id="c-email" name="email" type="email" autocomplete="email" maxlength="254" /></label>
+    <label class="field">Topic
+      <select id="c-topic" name="topic">
+        <option value="general">General question</option>
+        <option value="mistake">Report a mistake</option>
+        <option value="idea">Idea or feature request</option>
+        <option value="account">Account help</option>
+        <option value="privacy">Privacy or data request</option>
+        <option value="other">Something else</option>
+      </select>
+    </label>
+    <label class="field" id="f-c-message">Message<textarea id="c-message" name="message" required maxlength="5000"></textarea></label>
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+    <p class="form-error" id="c-error" role="alert"></p>
+    <button class="btn" type="submit">Send message</button>
+  </form>
+  <div id="c-done" class="notice" hidden tabindex="-1"><p><b>Thanks, your message was sent.</b> If you left an email, we’ll reply there.</p></div>
+  <p class="muted small" style="margin-top:32px" id="c-mail-line" hidden>Prefer email? Write to <a id="c-mail" href="#"></a>.</p>
+</Page>
+<script>
+  const f = document.getElementById('contact-form');
+  const err = document.getElementById('c-error');
+  const q = new URLSearchParams(location.search);
+  const pageRef = q.get('page') || document.referrer.replace(location.origin, '') || '';
+  if (q.get('topic')) { const sel = document.getElementById('c-topic'); if ([...sel.options].some((o) => o.value === q.get('topic'))) sel.value = q.get('topic'); }
+
+  function mailtoFor(row) {
+    const S = window.TheoretikStore; const to = (S && S.contactEmail) || '';
+    const body = `${row.message}\n\n— ${row.name || 'Theoretik visitor'}${row.page ? `\n(page: ${row.page})` : ''}`;
+    return to ? `mailto:${to}?subject=${encodeURIComponent('Theoretik: ' + row.topic)}&body=${encodeURIComponent(body)}` : '';
+  }
+  function setErr(id, msg) {
+    const box = document.getElementById('f-' + id), input = document.getElementById(id);
+    box.querySelector('.field-error')?.remove();
+    if (msg) { box.setAttribute('data-invalid', ''); const s = document.createElement('span'); s.className = 'field-error'; s.id = 'err-' + id; s.textContent = msg; box.appendChild(s); input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', 'err-' + id); }
+    else { box.removeAttribute('data-invalid'); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+    return !!msg;
+  }
+  function showMail() {
+    const S = window.TheoretikStore; if (!S || !S.contactEmail) return;
+    const a = document.getElementById('c-mail'); a.href = 'mailto:' + S.contactEmail; a.textContent = S.contactEmail;
+    document.getElementById('c-mail-line').hidden = false;
+  }
+  window.addEventListener('theoretik:auth', showMail); showMail();
+
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault(); err.textContent = '';
+    const v = (id) => document.getElementById(id).value.trim();
+    const row = { name: v('c-name'), email: v('c-email').toLowerCase(), topic: v('c-topic'), message: v('c-message'), page: pageRef.slice(0, 300) };
+    let bad = setErr('c-message', row.message.length < 5 ? 'Write a few words so we know what you mean.' : '');
+    bad = setErr('c-email', row.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(row.email) ? 'Check the email address, or leave it empty.' : '') || bad;
+    if (bad) { (document.querySelector('[aria-invalid="true"]'))?.focus(); return; }
+    if (v('c-website')) { f.hidden = true; document.getElementById('c-done').hidden = false; return; }   // bot
+    const S = window.TheoretikStore; const btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    const r = S ? await S.sendFeedback(row) : { ok: false };
+    btn.disabled = false; btn.textContent = 'Send message';
+    if (r.ok) { f.hidden = true; const d = document.getElementById('c-done'); d.hidden = false; d.focus(); return; }
+    const mt = mailtoFor(row);
+    if (mt) { err.innerHTML = ''; err.append('We couldn’t send it online. '); const a = document.createElement('a'); a.href = mt; a.textContent = 'Send it by email instead'; err.append(a, ' (your message is already filled in).'); }
+    else err.textContent = r.error || 'Messages can’t be sent yet. Please try again later.';
+  });
+</script>

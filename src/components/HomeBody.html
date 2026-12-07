@@ -1,0 +1,38 @@
+<a class="skip" href="#main" id="skip">Skip to main content</a>
+<div id="app">
+  <header class="site-header" aria-label="Site header">
+    <div class="header-brand" aria-label="Theoretik">
+      <button type="button" id="brand-btn" class="brand-btn" aria-label="Theoretik home"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <path d="M16 2 L3 9 V23 L16 30" stroke="#011b41" stroke-width="1.8" stroke-linejoin="miter"/>
+        <path d="M16 2 L29 9 V23 L16 30" stroke="#6c4a9c" stroke-width="1.8" stroke-linejoin="miter"/>
+      </svg></button>
+      <span>THEORETIK</span>
+    </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button id="nav-home" class="current" type="button" aria-current="page">Home</button>
+      <button id="nav-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false">Search</button>
+      <button id="nav-account" type="button">Account</button>
+    </nav>
+  </header>
+  <main id="main" style="display:contents">
+  <h1 class="sr">Theoretik</h1>
+  <svg id="stage" role="group" aria-label="Theoretik subject navigation" data-state="home" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="pan-hint" class="pan-hint" aria-hidden="true"></div>
+  <div id="zoom-ctl" class="zoom-ctl" role="group" aria-label="Zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><button type="button" data-z="fit" aria-label="Reset view" class="fit">Reset</button></div>
+  <aside id="unit-panel" class="unit-panel" aria-label="Unit details" aria-hidden="true"></aside>
+  <section id="account-view" class="view" aria-label="Your account" aria-hidden="true"></section>
+  <button id="back" type="button" aria-label="Back to previous choices" tabindex="-1"><span aria-hidden="true">&larr;</span> Back</button>
+  </main>
+  <footer class="site-footer" aria-label="Page footer">
+    <div class="crumbs"><button id="crumb-root" class="crumb-root" type="button" aria-label="Return to Theoretik home">Theoretik</button><span class="crumb-slash" aria-hidden="true">/</span><span id="crumb-current" aria-current="location">Home</span></div>
+    <nav class="foot-links" aria-label="Site information"><a href="/about/">About</a><a class="wide" href="/mechanisms/">Mechanisms</a><a class="wide" href="/privacy/">Privacy</a><a class="wide" href="/terms/">Terms</a><a class="wide" href="/contact/">Contact</a></nav>
+    <button id="restart" class="restart" type="button">Explore subjects <span aria-hidden="true">↗</span></button>
+  </footer>
+  <div id="live" class="sr" role="status" aria-live="polite"></div>
+</div>
+
+<dialog id="search-dialog" class="panel" aria-labelledby="search-title">
+  <div class="panel-top"><div><p class="panel-kicker">Find your path</p><h2 id="search-title">Search Theoretik</h2></div><button type="button" class="panel-close" data-close aria-label="Close search">×</button></div>
+  <label class="search-field">Search subjects, courses, units and concepts<input id="search-input" type="search" autocomplete="off" placeholder="Try stereoisomerism or Diels–Alder" /></label>
+  <div id="search-results" class="search-results" aria-live="polite"></div>
+</dialog>
