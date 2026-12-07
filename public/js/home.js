@@ -481,8 +481,8 @@ var MSG={
   home:'Theoretik home.',
   subjects:'Subjects: Organic Chemistry. Anatomy and Physiology are coming soon.',
   oc:'Organic Chemistry. Choose Organic Chemistry I or Organic Chemistry II.',
-  oc1:'Organic Chemistry I. 14 units, drawn as a carbon chain. Choose a unit.',
-  oc2:'Organic Chemistry II. 14 units, drawn as a carbon chain. Choose a unit.'
+  oc1:'Organic Chemistry I. '+window.THEORETIK_DATA.order.oc1.length+' units, drawn as a carbon chain. Choose a unit.',
+  oc2:'Organic Chemistry II. '+window.THEORETIK_DATA.order.oc2.length+' units, drawn as a carbon chain. Choose a unit.'
 };
 function focusEl(id,expand){
   var n=id==='logo'?logoBtn:document.getElementById(id);

@@ -145,6 +145,8 @@ window.addEventListener('hashchange',openFromURL);""")
 js = rep(js, "function boot(){rebuild();lastW=W;lastH=H;}",
          "var booted=false;\nfunction boot(){rebuild();lastW=W;lastH=H;if(!booted){booted=true;setTimeout(openFromURL,0);}}")
 
+js = rep(js, "  oc1:'Organic Chemistry I. 14 units, drawn as a carbon chain. Choose a unit.',\n  oc2:'Organic Chemistry II. 14 units, drawn as a carbon chain. Choose a unit.'",
+         "  oc1:'Organic Chemistry I. '+window.THEORETIK_DATA.order.oc1.length+' units, drawn as a carbon chain. Choose a unit.',\n  oc2:'Organic Chemistry II. '+window.THEORETIK_DATA.order.oc2.length+' units, drawn as a carbon chain. Choose a unit.'")
 assert 'DB.' not in js and 'DB=' not in js, 'leftover prototype DB use'
 open(os.path.join(here, 'public/js/home.js'), 'w', encoding='utf-8').write(
     '/* Theoretik homepage. Ported from Theoretik_Branching_v10.html by scripts/port-homepage.py.\n'

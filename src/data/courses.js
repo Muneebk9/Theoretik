@@ -51,13 +51,15 @@ export const UNITS={
   ch23:{ch:23,t:'Introduction to Organometallic Compounds',s:'Organolithium, cuprate and Grignard reagents, carbenes and cyclopropanes.',
      c:['Organolithium, organocuprate and Grignard reagents','Using protecting groups','Coupling cuprates with alkyl halides (Corey–House)','Carbenes: preparation and structure','Simmons–Smith cyclopropanation']},
   ch24:{ch:24,t:'Carbohydrates',s:'Learning outcomes for this chapter haven’t been added yet.',c:[]},
-  ch25:{ch:25,t:'Polymers',s:'Learning outcomes for this chapter haven’t been added yet.',c:[]}
+  ch25:{ch:25,t:'Polymers',s:'Learning outcomes for this chapter haven’t been added yet.',c:[]},
+  ch26:{ch:26,t:'Amino Acids, Peptides and Proteins',s:'Amino acid structure, protein structure, and making amino acids and peptides.',
+     c:['Amino acids: configuration, zwitterions, peptides','Protein structure: primary, secondary, tertiary, quaternary','Synthesis of amino acids (α-bromo acids, amidomalonate, Strecker, asymmetric hydrogenation)','Amine protecting groups: Boc and Fmoc','Peptide coupling with DCC']}
 };
 Object.keys(UNITS).forEach((id) => { UNITS[id].id = id; });
 
 export const COURSE_ORDER = {
   oc1: ['ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','ch10','ch11','ch12','ch13','ch16'],
-  oc2: ['ch12','ch13','ch16','ch14','ch15','ch17','ch18','ch19','ch20','ch21','ch22','ch23','ch24','ch25'],
+  oc2: ['ch12','ch13','ch16','ch14','ch15','ch17','ch18','ch19','ch20','ch21','ch22','ch23','ch24','ch25','ch26'],
 };
 export const COURSE_META = {
   oc1: { id: 'oc1', name: 'Organic Chemistry I', short: 'Orgo I', roman: 'I' },
