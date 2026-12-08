@@ -157,5 +157,9 @@ export const GLOSSARY = {
   'dissolving-metal-reduction': { term: 'Dissolving metal reduction', def: 'Na or Li in liquid NH<sub>3</sub>: reduces an alkyne to the trans (E) alkene through a vinyl carbanion.' },
   'enol': { term: 'Enol', def: 'A compound with an OH on a C=C carbon. It tautomerizes to the more stable ketone or aldehyde.' },
   'tautomers': { term: 'Tautomers', def: 'Constitutional isomers that interconvert by moving an H and a double bond, like an enol and its ketone.' },
+  // Ch 10
+  'allylic': { term: 'Allylic', def: 'On the carbon next to a C=C. Allylic radicals and cations are stabilized by resonance.' },
+  'benzylic': { term: 'Benzylic', def: 'On the carbon attached to a benzene ring. Benzylic radicals and cations are stabilized by resonance with the ring.' },
+  'radical-chain-reaction': { term: 'Radical chain reaction', def: 'Initiation makes radicals; propagation steps each use one radical and make another; termination pairs two radicals and stops the chain.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
