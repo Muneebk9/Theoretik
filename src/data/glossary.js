@@ -66,5 +66,19 @@ export const GLOSSARY = {
   'major-contributor': { term: 'Major contributor', def: 'The most stable resonance structure. It looks the most like the real molecule.' },
   'vacancy': { term: 'Vacancy', def: 'An empty orbital, usually on a positively charged atom (or on B, which is neutral).' },
   'functional-group': { term: 'Functional group', def: 'A specific group of atoms (like –OH or C=O) that gives a molecule its typical reactions.' },
+  // Ch 3
+  'lewis-acid': { term: 'Lewis acid', def: 'An electron-pair acceptor: it has an empty orbital (BF₃, H⁺, carbocations, metal cations).' },
+  'lewis-base': { term: 'Lewis base', def: 'An electron-pair donor: it has a lone pair (amines, alkoxides, halide ions, carbanions).' },
+  'nucleophile': { term: 'Nucleophile', def: 'An electron-rich species that attacks an electron-poor atom with its lone pair or π bond.' },
+  'electrophile': { term: 'Electrophile', def: 'An electron-poor species (or atom) that accepts electrons from a nucleophile.' },
+  'bronsted-acid': { term: 'Brønsted acid', def: 'A proton (H⁺) donor.' },
+  'bronsted-base': { term: 'Brønsted base', def: 'A proton (H⁺) acceptor. It needs a lone pair or a π bond to grab the H⁺.' },
+  'conjugate-base': { term: 'Conjugate base', def: 'What is left of an acid after it gives away its H⁺.' },
+  'conjugate-acid': { term: 'Conjugate acid', def: 'What a base becomes after it picks up an H⁺.' },
+  'pka': { term: 'pKa', def: 'A measure of acid strength: pKa = −log Ka. The lower the pKa, the stronger the acid.' },
+  'inductive-effect': { term: 'Inductive effect', def: 'Pulling (or pushing) of electron density through σ bonds by nearby electronegative atoms or groups.' },
+  'electron-withdrawing-group': { term: 'Electron-withdrawing group (EWG)', def: 'A group that pulls electron density toward itself, like –F, –Cl, –CF₃ or –NO₂.' },
+  'leveling-effect': { term: 'Leveling effect', def: 'A base stronger than the solvent’s conjugate base gets protonated by the solvent, so it can’t survive in that solvent.' },
+  's-character': { term: 's character', def: 'The share of a hybrid orbital that comes from s: sp³ 25%, sp² 33%, sp 50%.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

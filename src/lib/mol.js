@@ -12,7 +12,7 @@
      ring PREFIX CX CY N [START_ANGLE]         flat N-ring, atoms PREFIX1..PREFIXn, bonds added
      bond A-B  A=B  A=B+  A=B-  A=B|  A#B  A>B (wedge, narrow at A)  A:B (hash, narrow at A)  A~B (plain, no trim)
      text X Y "TEXT" [num|cap|bold|start|end]  annotation
-     arrow X1 Y1 X2 Y2 [both]                  reaction / relation arrow
+     arrow X1 Y1 X2 Y2 [both|eq]               reaction / relation arrow (eq = equilibrium half-arrows)
      line X1 Y1 X2 Y2 [dash]                   plain line (mirror planes, Fischer frames)
      origin X Y                                shift all later coordinates (to place several molecules)
      mark A [B ...]                            soft violet circle behind atoms (to point at them)
@@ -120,7 +120,7 @@ export function renderMol(src) {
     else if (cmd === 'dot') dots.push(need(nums[0]));
     else if (cmd === 'poly') { const v = nums.filter((x) => !isNaN(+x)).map(Number); const pts = []; for (let i = 0; i + 1 < v.length; i += 2) pts.push([ox + v[i], oy + v[i + 1]]); polys.push({ pts, cls: nums.includes('grey') ? 'grey' : nums.includes('outline') ? 'outline' : 'soft' }); }
     else if (cmd === 'arc') arcs.push({ cx: ox + +nums[0], cy: oy + +nums[1], r: +nums[2], a0: +nums[3], a1: +nums[4] });
-    else if (cmd === 'arrow') { const [[p, q], rest] = readPts(nums, 2); arrows.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, both: rest.includes('both') }); }
+    else if (cmd === 'arrow') { const [[p, q], rest] = readPts(nums, 2); arrows.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, both: rest.includes('both'), eq: rest.includes('eq') }); }
     else if (cmd === 'line') { const [[p, q], rest] = readPts(nums, 2); lines.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, dash: rest.includes('dash') }); }
     else if (cmd === 'lp') { const a = need(nums[0]); nums.slice(1).forEach((g) => lps.push({ a, ang: +g })); }
     else if (cmd === 'charge') charges.push({ a: need(nums[0]), sign: nums[1], ang: nums[2] !== undefined ? +nums[2] : 45 });
@@ -214,6 +214,12 @@ export function renderMol(src) {
     const x1 = r.x1 * B, y1 = -r.y1 * B, x2 = r.x2 * B, y2 = -r.y2 * B; grow(x1, y1, 6); grow(x2, y2, 6);
     const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, nx = -uy, ny = ux; const hl = 0.24 * B, hw = 0.09 * B;
     const head = (x, y, sx) => `<polygon points="${f(x)},${f(y)} ${f(x - sx * ux * hl + nx * hw)},${f(y - sx * uy * hl + ny * hw)} ${f(x - sx * ux * hl - nx * hw)},${f(y - sx * uy * hl - ny * hw)}" class="fill"/>`;
+    if (r.eq) { // equilibrium: two half-headed arrows
+      const g = 0.075 * B, ax = x1 - nx * g, ay = y1 - ny * g, bx = x2 - nx * g, by = y2 - ny * g, cx = x1 + nx * g, cy = y1 + ny * g, dx = x2 + nx * g, dy = y2 + ny * g;
+      out.push(seg(ax, ay, bx, by)); out.push(`<polygon points="${f(bx)},${f(by)} ${f(bx - ux * hl - nx * hw * 1.3)},${f(by - uy * hl - ny * hw * 1.3)} ${f(bx - ux * hl)},${f(by - uy * hl)}" class="fill"/>`);
+      out.push(seg(cx, cy, dx, dy)); out.push(`<polygon points="${f(cx)},${f(cy)} ${f(cx + ux * hl + nx * hw * 1.3)},${f(cy + uy * hl + ny * hw * 1.3)} ${f(cx + ux * hl)},${f(cy + uy * hl)}" class="fill"/>`);
+      continue;
+    }
     out.push(seg(x1 + (r.both ? ux * hl * 0.8 : 0), y1 + (r.both ? uy * hl * 0.8 : 0), x2 - ux * hl * 0.8, y2 - uy * hl * 0.8));
     out.push(head(x2, y2, 1)); if (r.both) out.push(head(x1, y1, -1));
   }
