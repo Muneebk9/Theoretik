@@ -1,0 +1,114 @@
+---
+unit: ch7
+order: 2
+slug: sn2-reactions
+title: SN2 reactions
+summary: One-step backside attack, inversion of configuration, and what speeds up or slows down an SN2.
+status: draft
+updated: 2026-12-08
+---
+
+## The mechanism
+
+- **One step**, second order: rate = k[Nu][R–X].
+- The nucleophile attacks the carbon **from the back**, opposite the leaving group (backside attack).
+- Doubling either concentration doubles the rate.
+
+## Inversion of configuration
+
+Backside attack flips the carbon inside out, like an umbrella in the wind. This is **[[inversion of configuration]]**.
+
+```mol
+alt: (R)-2-Bromobutane with Br on a wedge reacts with NaSH to give butane-2-thiol with SH on a dash, which is (S).
+caption: The Br was on a wedge; the SH ends up on a dash. R becomes S.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from br a2 90 "Br"
+bond a2>br
+text 1.3 -1.0 "(R)" cap
+arrow 3.2 0.3 4.8 0.3
+text 4.0 0.75 "NaSH" num
+origin 5.4 0
+at b1 0 0
+from b2 b1 30
+from b3 b2 330
+from b4 b3 30
+from s b2 90 "SH"
+bond b2:s
+text 1.3 -1.0 "(S)" cap
+```
+
+- The label usually flips too (R → S), **as long as** the nucleophile takes the same priority rank the leaving group had. That is true almost every time, but check.
+
+## What makes S<sub>N</sub>2 faster
+
+**1. A better leaving group.** (I<sup>−</sup> &gt; Br<sup>−</sup> &gt; Cl<sup>−</sup>; sulfonates are excellent.)
+
+**2. Less crowded carbon.** More R groups on the C–X carbon block the backside. This is **[[steric hindrance]]**.
+
+<div class="formula">CH<sub>3</sub>–X &gt; 1° &gt; 2° ⋙ 3° &nbsp;&nbsp;(fastest S<sub>N</sub>2 first)</div>
+
+- Methyl and 1°: S<sub>N</sub>2 **only**, never S<sub>N</sub>1.
+- 3°: **never** S<sub>N</sub>2.
+- 2°: can go either way; the solvent and nucleophile decide.
+- Halides on **sp<sup>2</sup> or sp** carbons (vinyl, aryl) do **neither** S<sub>N</sub>2 nor S<sub>N</sub>1.
+
+**3. A [[polar aprotic solvent|polar-aprotic-solvent]].** Polar, but with **no O–H or N–H**. It doesn't hydrogen-bond to the nucleophile, so the nucleophile stays "naked" and reactive.
+
+```mol
+alt: Common polar aprotic solvents: tetrahydrofuran (THF, a five-membered ring with one oxygen), dimethylformamide (DMF), dimethyl sulfoxide (DMSO), diethyl ether and acetonitrile.
+caption: Polar aprotic solvents: THF, DMF, DMSO, Et<sub>2</sub>O and CH<sub>3</sub>CN. CH<sub>2</sub>Cl<sub>2</sub> (DCM) is another.
+at t1 0 0.85 "O"
+at t2 0.81 0.26
+at t3 0.5 -0.69
+at t4 -0.5 -0.69
+at t5 -0.81 0.26
+bond t1-t2
+bond t2-t3
+bond t3-t4
+bond t4-t5
+bond t5-t1
+text 0 -1.5 "THF" cap
+origin 2.6 0
+at c 0 0
+from o c 90 "O"
+bond c=o
+from h c 210 "H"
+from n c 330 "N"
+from n1 n 30
+from n2 n 270 0.8
+text 0.4 -1.5 "DMF" cap
+origin 5.4 0
+at s 0 0 "S"
+from so s 90 "O"
+bond s=so
+from s1 s 210
+from s2 s 330
+text 0 -1.5 "DMSO" cap
+origin 0 -3.2
+at e1 0 0
+from e2 e1 30
+from eo e2 330 "O"
+from e3 eo 30
+from e4 e3 330
+text 1.7 -1.0 "Et_{2}O (diethyl ether)" cap
+origin 4.6 -3.2
+at a 0 0
+from ab a 0
+from an ab 0 "N"
+bond ab#an
+text 1.0 -1.0 "CH_{3}CN (acetonitrile)" cap
+```
+
+**4. A strong nucleophile.** Usually negatively charged.
+
+| Strong nucleophiles (favor S<sub>N</sub>2) | Weak nucleophiles (favor S<sub>N</sub>1) |
+|---|---|
+| I<sup>−</sup>, Br<sup>−</sup>, Cl<sup>−</sup> | H<sub>2</sub>O |
+| HO<sup>−</sup>, RO<sup>−</sup>, RCO<sub>2</sub><sup>−</sup> | ROH |
+| HS<sup>−</sup>, RS<sup>−</sup>, and also RSH, H<sub>2</sub>S | F<sup>−</sup> |
+| N<sub>3</sub><sup>−</sup>, NC<sup>−</sup>, H<sub>2</sub>N<sup>−</sup>, RHN<sup>−</sup>, R<sub>2</sub>N<sup>−</sup> | |
+
+Charged nucleophiles come as salts with Li<sup>+</sup>, Na<sup>+</sup> or K<sup>+</sup> (e.g. NaCN, KOH).

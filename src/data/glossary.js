@@ -130,5 +130,15 @@ export const GLOSSARY = {
   'endergonic': { term: 'Endergonic', def: 'ΔG° &gt; 0: the reaction is not favored.' },
   'catalyst': { term: 'Catalyst', def: 'Speeds up a reaction by lowering E<sub>a</sub>. It is recovered unchanged and does not appear in the products.' },
   'hammond-postulate': { term: 'Hammond postulate', def: 'A transition state resembles the species (reactants or products) closest to it in energy.' },
+  // Ch 7
+  'alkyl-halide': { term: 'Alkyl halide', def: 'A compound with a halogen (F, Cl, Br, I) on an sp<sup>3</sup> carbon, written R–X.' },
+  'inversion-of-configuration': { term: 'Inversion of configuration', def: 'The flip of a stereocenter in S<sub>N</sub>2: the nucleophile enters opposite the leaving group, like an umbrella turning inside out.' },
+  'steric-hindrance': { term: 'Steric hindrance', def: 'Crowding by nearby groups that blocks an attacking reagent. It slows S<sub>N</sub>2 at more substituted carbons.' },
+  'polar-aprotic-solvent': { term: 'Polar aprotic solvent', def: 'A polar solvent with no O–H or N–H bonds (DMF, DMSO, THF, acetonitrile). Favors S<sub>N</sub>2 and E2.' },
+  'polar-protic-solvent': { term: 'Polar protic solvent', def: 'A polar solvent with O–H or N–H bonds that can hydrogen-bond (water, alcohols, acetic acid). Favors S<sub>N</sub>1 and E1.' },
+  'racemization': { term: 'Racemization', def: 'Turning a single enantiomer into a 50 : 50 mixture of both, as when a nucleophile attacks a flat carbocation from either face.' },
+  'anti-periplanar': { term: 'Anti-periplanar', def: 'Two bonds in the same plane but pointing in opposite directions (180° apart). Required between H and the leaving group in E2.' },
+  'stereospecific': { term: 'Stereospecific', def: 'A reaction where each stereoisomer of the starting material gives one specific stereoisomer of the product.' },
+  'zaitsev-rule': { term: 'Zaitsev rule', def: 'In elimination, the major product is usually the most substituted (most stable) alkene. Bulky bases give more of the less substituted Hofmann product.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
