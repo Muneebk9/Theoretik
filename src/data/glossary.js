@@ -161,5 +161,7 @@ export const GLOSSARY = {
   'allylic': { term: 'Allylic', def: 'On the carbon next to a C=C. Allylic radicals and cations are stabilized by resonance.' },
   'benzylic': { term: 'Benzylic', def: 'On the carbon attached to a benzene ring. Benzylic radicals and cations are stabilized by resonance with the ring.' },
   'radical-chain-reaction': { term: 'Radical chain reaction', def: 'Initiation makes radicals; propagation steps each use one radical and make another; termination pairs two radicals and stops the chain.' },
+  // Ch 11
+  'retrosynthesis': { term: 'Retrosynthesis', def: 'Planning a synthesis backwards: from the target, ask what it could be made from, step by step, until you reach allowed starting materials.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
