@@ -284,5 +284,13 @@ export const GLOSSARY = {
   'aldaric-acid': { term: 'Aldaric acid', def: 'An aldose with both ends oxidized to CO<sub>2</sub>H (HNO<sub>3</sub>, heat).' },
   'wohl-degradation': { term: 'Wohl degradation', def: 'Shortens an aldose by one carbon: oxime (H<sub>2</sub>NOH), nitrile (Ac<sub>2</sub>O, NaOAc), then loss of HCN (NaOMe).' },
   'kiliani-fischer-synthesis': { term: 'Kiliani–Fischer synthesis', def: 'Lengthens an aldose by one carbon: cyanohydrin (NaCN, HCl), then H<sub>2</sub>, Pd/BaSO<sub>4</sub> and H<sub>3</sub>O<sup>+</sup>. Gives two C2 epimers.' },
+  'polymer': { term: 'Polymer', def: 'A very long molecule made of many repeating units joined together.' },
+  'monomer': { term: 'Monomer', def: 'A small molecule that joins with others like it to build a polymer.' },
+  'isotactic': { term: 'Isotactic', def: 'A polymer whose side groups all have the same configuration (all on the same side of the chain).' },
+  'syndiotactic': { term: 'Syndiotactic', def: 'A polymer whose side groups alternate sides along the chain.' },
+  'atactic': { term: 'Atactic', def: 'A polymer whose side groups point to either side at random.' },
+  'copolymer': { term: 'Copolymer', def: 'A polymer made from two or more kinds of monomer: alternating, block, random or graft.' },
+  'chain-growth-polymer': { term: 'Chain-growth polymer', def: 'A polymer built by adding monomers one at a time to a growing chain end (radical, cationic or anionic addition polymerization).' },
+  'step-growth-polymer': { term: 'Step-growth polymer', def: 'A polymer built by monomers reacting with each other into oligomers, which then join; typical of condensation polymers.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

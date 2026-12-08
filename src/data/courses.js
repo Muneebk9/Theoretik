@@ -52,7 +52,8 @@ export const UNITS={
      c:['Grignard, organolithium and cuprate reagents','Polar C–M bonds and protecting groups','Carbenes and cyclopropanes','Palladium cross-coupling: Stille, Suzuki and Negishi','Heck reaction and alkene metathesis']},
   ch24:{ch:24,t:'Carbohydrates',s:'Monosaccharides, Fischer and Haworth projections, anomers, and the reactions of sugars.',
      c:['Monosaccharides, Fischer projections, D and L','Cyclic sugars and anomers','Reactions of monosaccharides','Adding or removing one carbon']},
-  ch25:{ch:25,t:'Polymers',s:'Learning outcomes for this chapter haven’t been added yet.',c:[]},
+  ch25:{ch:25,t:'Polymers',s:'Polymer structure, tacticity and copolymers, and how addition and condensation polymers are made.',
+     c:['Polymer structure and types','Making polymers']},
   ch26:{ch:26,t:'Amino Acids, Peptides and Proteins',s:'Amino acid structure, protein structure, and making amino acids and peptides.',
      c:['Amino acids: configuration, zwitterions, peptides','Protein structure: primary, secondary, tertiary, quaternary','Synthesis of amino acids (α-bromo acids, amidomalonate, Strecker, asymmetric hydrogenation)','Amine protecting groups: Boc and Fmoc','Peptide coupling with DCC']}
 };
