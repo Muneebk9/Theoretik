@@ -33,7 +33,7 @@ export const UNITS={
   ch14:{ch:14,t:'Infrared Spectroscopy and Mass Spectrometry',s:'Molecular weights and fragments from mass spectra, and functional groups from IR.',
      c:['Mass spectrometry basics (EI vs. ESI)','Fragmentation patterns in EI','Reading a mass spectrum (Cl, Br, nitrogen rule)','Infrared (IR) spectroscopy']},
   ch15:{ch:15,t:'NMR Spectroscopy',s:'Solving structures from proton and carbon NMR.',
-     c:['Basics of proton (¹H) NMR','Number of signals in a molecule','Multiplicity, integration and chemical shift (ppm)','Analyzing a spectrum and predicting one from a structure','Basics of carbon (¹³C) NMR','Broadband decoupling','DEPT-90 and DEPT-135']},
+     c:['How NMR works','Number of signals','Chemical shift','Integration and splitting','Reading and predicting a spectrum','Carbon-13 NMR and DEPT','Solving structures with IR, MS and NMR']},
   ch16:{ch:16,t:'Conjugated Pi Systems and Pericyclic Reactions',s:'Conjugated dienes, 1,2- vs 1,4-addition, the Diels–Alder reaction, and electrocyclic and sigmatropic reactions.',
      c:['Dienes and conjugation','Adding to dienes: 1,2 vs. 1,4','The Diels–Alder reaction','Electrocyclic reactions and the Laulhé thumb rule','Sigmatropic rearrangements']},
   ch17:{ch:17,t:'Aromatic Compounds',s:'What makes a ring aromatic, naming benzene derivatives, benzylic reactions and reducing the ring.',
