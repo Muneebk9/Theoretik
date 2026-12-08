@@ -163,5 +163,18 @@ export const GLOSSARY = {
   'radical-chain-reaction': { term: 'Radical chain reaction', def: 'Initiation makes radicals; propagation steps each use one radical and make another; termination pairs two radicals and stops the chain.' },
   // Ch 11
   'retrosynthesis': { term: 'Retrosynthesis', def: 'Planning a synthesis backwards: from the target, ask what it could be made from, step by step, until you reach allowed starting materials.' },
+  'alcohol': { term: 'Alcohol', def: 'A compound with an OH group on an sp<sup>3</sup> carbon. Classed 1°, 2° or 3° by how many carbons are bonded to that carbon.' },
+  'phenol': { term: 'Phenol', def: 'An OH bonded directly to a benzene ring. Far more acidic than an alcohol (pK<sub>a</sub> ≈ 10) because its conjugate base is resonance-stabilized.' },
+  'carbinol-carbon': { term: 'Carbinol carbon', def: 'The carbon that carries the OH group of an alcohol.' },
+  'reduction': { term: 'Reduction', def: 'In organic chemistry, a reaction that adds H atoms (or removes O or other electronegative atoms) at a carbon, e.g. C=O to CH–OH.' },
+  'oxidation': { term: 'Oxidation', def: 'In organic chemistry, a reaction that removes H atoms from a carbon or adds bonds to O (or another electronegative atom), e.g. CH–OH to C=O.' },
+  'hydride-reagent': { term: 'Hydride reagent', def: 'A reagent such as NaBH<sub>4</sub> or LiAlH<sub>4</sub> that delivers H⁻ to the carbon of a C=O.' },
+  'grignard-reagent': { term: 'Grignard reagent', def: 'An organomagnesium compound R–MgX made from R–X and Mg. Its carbon is a strong nucleophile and a strong base.' },
+  'organolithium': { term: 'Organolithium', def: 'A reagent R–Li. Like a Grignard reagent, its carbon is a strong nucleophile and a strong base.' },
+  'umpolung': { term: 'Umpolung', def: 'Reversing the polarity of an atom. The δ+ carbon of R–X becomes the δ− carbon of R–MgX.' },
+  'alkoxide': { term: 'Alkoxide', def: 'The conjugate base of an alcohol, RO⁻.' },
+  'protecting-group': { term: 'Protecting group', def: 'A group that temporarily masks a reactive group (such as an OH) so it survives a reaction, and is removed afterwards.' },
+  'tosylate': { term: 'Tosylate', def: 'An R–OTs (p-toluenesulfonate) ester. Made from an alcohol and Ts–Cl; OTs is an excellent leaving group.' },
+  'pcc': { term: 'PCC', def: 'Pyridinium chlorochromate. A mild oxidant used in CH<sub>2</sub>Cl<sub>2</sub> that stops a 1° alcohol at the aldehyde.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
