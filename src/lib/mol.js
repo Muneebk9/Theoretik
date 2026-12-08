@@ -26,7 +26,8 @@
      rad A ANGLE                               single electron (radical) on atom A
      lobe P ANGLE LENGTH [soft|dark|empty]     p-orbital lobe from point P (dark = filled, empty = outline)
      curve P1 P2 [BEND] [half]                 curved electron-pushing arrow (half = fishhook, one electron)
-   Points (P) in arrow, curve, line and lobe can be numbers "X Y" or "@atom" or "@atom1-atom2" (bond middle).
+   Points (P) in arrow, curve, line and lobe can be numbers "X Y" or "@atom" or "@atom1-atom2" (bond middle)
+   or "@atom/ANGLE" (just outside a lone pair drawn at that angle, to start a curved arrow there).
    Text: _{x} is a subscript and ^{+} a superscript (p_{x}, sp^{3}).
    Labels: digits become subscripts (CH3, H2O). The label is centred on its first non-H element symbol,
    so write "OH" for a bond coming from the left and "HO" for one from the right. To centre on another
@@ -56,6 +57,16 @@ function tokenize(line) {
   return out;
 }
 
+const lwidth = (s) => [...s].reduce((w, ch) => w + cw(ch, /\d/.test(ch)), 0) * FS;
+function splitLabel(label) { // [before, anchor, after]: the label is centred on the anchor part
+  const braced = /^(.*)\{(.+?)\}(.*)$/.exec(label); const first = /^((?:H\d*)*)([A-Z][a-z]?)(.*)$/.exec(label);
+  if (braced) return [braced[1], braced[2], braced[3]];
+  if (first && first[2] !== 'H') return [first[1], first[2], first[3]];
+  if (first) return ['', first[2], first[3]];
+  return ['', label, ''];
+}
+function labelExtent(label) { const [pre, mid, post] = splitLabel(label); const wm = lwidth(mid); return { left: wm / 2 + lwidth(pre), right: wm / 2 + lwidth(post) }; }
+
 export function renderMol(src) {
   const atoms = {}; const order = []; const bonds = new Map(); const texts = []; const arrows = []; const lines = [];
   const rings = []; const marks = []; const dots = []; const polys = []; const arcs = []; const circles = []; const lps = []; const charges = []; const rads = []; const lobes = []; const curves = []; let alt = ''; let caption = ''; let ox = 0, oy = 0;
@@ -69,7 +80,8 @@ export function renderMol(src) {
     while (pts.length < count && i < toks.length) {
       const t = toks[i];
       if (typeof t === 'string' && t[0] === '@') {
-        const ref = t.slice(1); const [a, b] = ref.split('-');
+        const [ref, lpAng] = t.slice(1).split('/'); const [a, b] = ref.split('-');
+        if (lpAng !== undefined) { const A = need(a), r = (+lpAng * Math.PI) / 180, d = A.label ? 0.5 : 0.36; pts.push({ x: A.x + Math.cos(r) * d, y: A.y + Math.sin(r) * d }); i += 1; continue; }
         const A = need(a); if (b) { const Bb = need(b); pts.push({ x: (A.x + Bb.x) / 2, y: (A.y + Bb.y) / 2 }); } else pts.push({ x: A.x, y: A.y, atom: A });
         i += 1;
       } else { pts.push({ x: ox + +toks[i], y: oy + +toks[i + 1] }); i += 2; }
@@ -132,10 +144,17 @@ export function renderMol(src) {
     out.push(`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(L / 2)}" ry="${f(L * 0.27)}" transform="rotate(${f(-l.ang)} ${f(cx)} ${f(cy)})" class="lobe ${l.cls}" stroke-width="${f(LW * 0.8)}"/>`);
   }
   for (const a of marks) { const p = P(a); grow(p.x, p.y, 0.34 * B); out.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(0.3 * B)}" class="mark"/>`); }
+  // how far a bond leaving labelled atom A in screen direction (ux, uy) must stop to clear the whole label
+  const trimFor = (A, ux, uy) => {
+    const { left, right } = labelExtent(A.label); const pad = 0.09 * B, h = 0.36 * FS + 0.1 * B;
+    const tx = ux > 1e-6 ? (right + pad) / ux : ux < -1e-6 ? (left + pad) / -ux : Infinity;
+    const ty = Math.abs(uy) > 1e-6 ? h / Math.abs(uy) : Infinity;
+    return Math.max(TRIM, Math.min(tx, ty));
+  };
   for (const b of bonds.values()) {
     const A = atoms[b.a], Bt = atoms[b.b]; const p = P(A), q = P(Bt);
     const d = Math.hypot(q.x - p.x, q.y - p.y); const ux = (q.x - p.x) / d, uy = (q.y - p.y) / d; const nx = -uy, ny = ux; // left normal (screen)
-    const ta = b.type !== '~' && A.label ? TRIM : 0, tb = b.type !== '~' && Bt.label ? TRIM : 0;
+    const ta = b.type !== '~' && A.label ? trimFor(A, ux, uy) : 0, tb = b.type !== '~' && Bt.label ? trimFor(Bt, -ux, -uy) : 0;
     const s = { x: p.x + ux * ta, y: p.y + uy * ta }, e = { x: q.x - ux * tb, y: q.y - uy * tb };
     grow(p.x, p.y); grow(q.x, q.y);
     if (b.type === '-' || b.type === '~') out.push(seg(s.x, s.y, e.x, e.y));

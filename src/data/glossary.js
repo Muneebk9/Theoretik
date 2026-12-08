@@ -54,5 +54,17 @@ export const GLOSSARY = {
   'dipole-dipole': { term: 'Dipole–dipole interaction', def: 'Attraction between the δ+ end of one polar molecule and the δ− end of another.' },
   'van-der-waals-forces': { term: 'Van der Waals (London) forces', def: 'Weak attractions from short-lived, induced dipoles. Every molecule has them; they grow with surface area.' },
   'polarizability': { term: 'Polarizability', def: 'How easily an atom’s electron cloud is distorted. Bigger atoms (I, Br) are more polarizable.' },
+  // Ch 2
+  'lewis-structure': { term: 'Lewis structure', def: 'A drawing that shows every atom, every bond and every lone pair.' },
+  'condensed-structure': { term: 'Condensed structure', def: 'A formula written in a line with bonds implied, like CH₃CH₂OH.' },
+  'bond-line-structure': { term: 'Bond-line structure', def: 'A skeletal drawing: each corner or line end is a carbon, and H on carbon is not drawn.' },
+  'heteroatom': { term: 'Heteroatom', def: 'Any atom in an organic molecule other than C or H (O, N, S, halogens…).' },
+  'hyperconjugation': { term: 'Hyperconjugation', def: 'Electron donation from neighboring C–H or C–C σ bonds into an empty p orbital. It is why more substituted carbocations are more stable.' },
+  'substitution-degree': { term: 'Primary, secondary, tertiary (1°, 2°, 3°)', def: 'How many carbons are attached to the carbon in question: 1, 2 or 3.' },
+  'resonance-structures': { term: 'Resonance structures', def: 'Drawings of the same molecule with the atoms in the same places but the π and lone-pair electrons placed differently. Joined by ↔ and put in brackets.' },
+  'resonance-hybrid': { term: 'Resonance hybrid', def: 'The real molecule: a blend of all its resonance structures, weighted toward the most stable ones.' },
+  'major-contributor': { term: 'Major contributor', def: 'The most stable resonance structure. It looks the most like the real molecule.' },
+  'vacancy': { term: 'Vacancy', def: 'An empty orbital, usually on a positively charged atom (or on B, which is neutral).' },
+  'functional-group': { term: 'Functional group', def: 'A specific group of atoms (like –OH or C=O) that gives a molecule its typical reactions.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

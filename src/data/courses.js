@@ -6,8 +6,8 @@
 export const UNITS={
   ch1:{ch:1,t:'Review of General Chemistry',s:'Electrons, bonds and molecular properties, reviewed from general chemistry.',
      c:['Atomic orbitals and the filling rules','Hybridization (sp³, sp², sp), σ and π bonds','Lewis structures, degree of unsaturation and formal charge','Molecular shapes and VSEPR','Electronegativity, polarity and intermolecular forces']},
-  ch2:{ch:2,t:'Molecular Representations',s:'Reading and drawing molecules the way organic chemists do, and moving electrons with curved arrows.',draft:true,
-     c:['Bond-line (skeletal) structures','Functional groups','Resonance structures and curved arrows','Localized vs. delocalized lone pairs']},
+  ch2:{ch:2,t:'Molecular Representations',s:'Reading and drawing molecules the way organic chemists do, and moving electrons with curved arrows.',
+     c:['Lewis, condensed and bond-line structures','Hidden hydrogens, charges and carbocation stability','Resonance patterns, curved arrows and the major contributor','Functional groups']},
   ch3:{ch:3,t:'Acids and Bases',s:'Predicting acidity from structure and using pKa to decide which way an equilibrium lies.',draft:true,
      c:['Brønsted–Lowry and Lewis acids and bases','pKa and position of equilibrium','Structural effects on acidity: atom, resonance, induction, orbital','Solvent effects and the leveling effect']},
   ch4:{ch:4,t:'Alkanes and Cycloalkanes',s:'Naming saturated hydrocarbons and analyzing their conformations and ring strain.',draft:true,
