@@ -166,3 +166,39 @@ a.card:hover .card-title{color:var(--violet)}
 .section-body a.term{color:inherit;text-decoration:underline dotted var(--violet);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
 .section-body a.term:hover,.section-body a.term:focus-visible{color:var(--violet)}
 .mol circle.ring{fill:none;stroke:currentColor}
+
+/* interactive widgets (src/lib/widgets.js) */
+.widget{margin:24px 0}
+.widget-fallback{color:var(--muted);font-size:13px}
+.viewer{max-width:560px;padding:12px;border:1px solid var(--line);border-radius:2px;background:#fcfbfd}
+.viewer canvas{display:block;width:100%;touch-action:none;cursor:grab;border-radius:2px;background:#fff}
+.viewer canvas:active{cursor:grabbing}
+.viewer canvas:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.viewer-hint{margin:8px 0 0;color:var(--muted);font-size:12px}
+.viewer-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.viewer-btns .btn{padding:8px 12px;font-size:12px}
+.viewer-btns .btn[aria-pressed="true"]{background:var(--violet-soft);border-color:var(--violet);color:var(--violet)}
+.viewer-say{min-height:1.5em;margin:8px 0 0;font-size:13px;color:var(--navy)}
+.viewer-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0;padding:0;list-style:none;color:var(--muted);font-size:12px}
+.viewer-key span{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:50%;vertical-align:-1px}
+.rst{max-width:600px;padding:18px;border:1px solid var(--line);border-radius:2px;background:#fff}
+.rst-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.rst-q{margin:0;font-size:16px}
+.rst-score{margin:0;color:var(--violet);font-size:13px;font-weight:500}
+.rst-draw .mol-fig{margin:12px 0}
+.rst-btns{display:flex;gap:10px}
+.rst-btns .btn{min-width:72px;font-size:16px}
+.rst-btns .btn:disabled{opacity:.45;cursor:default}
+.rst-btns .btn.picked{opacity:1;outline:2px solid var(--violet);outline-offset:2px}
+.rst-verdict{margin:16px 0 6px;font-size:16px;font-weight:500}
+.rst-verdict.ok{color:#1f7a4d}
+.rst-verdict.no{color:var(--danger)}
+.rst-steps{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+.rst-steps li{margin:4px 0}
+.rst-steps details{margin:4px 0 0;padding:0;background:none;font-size:13px;color:var(--muted)}
+.rst-steps summary{font-weight:400;color:var(--violet)}
+.rst-steps ul{margin:4px 0 0;padding-left:18px}
+.rst-more{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rst-view{margin-top:14px}
+.rst-view.viewer{max-width:none}
+.rst-draw .mol{width:min(100%,380px);height:auto}

@@ -22,7 +22,8 @@
      arc CX CY R START END                     curved arrow; END < START runs clockwise
      circle CX CY R                            open circle (back carbon of a Newman projection)
    Labels: digits become subscripts (CH3, H2O). The label is centred on its first non-H element symbol,
-   so write "OH" for a bond coming from the left and "HO" for one from the right. */
+   so write "OH" for a bond coming from the left and "HO" for one from the right. To centre on another
+   part, wrap it in braces: "HOH2{C}". */
 
 const B = 40;                       // bond length in SVG units
 const LW = 0.042 * B;               // line width (ACS 0.6 pt on a 14.4 pt bond)
@@ -142,8 +143,10 @@ export function renderMol(src) {
   for (const n of order) {
     const a = atoms[n]; if (!a.label) continue; const p = P(a); grow(p.x, p.y, FS * 0.6);
     let pre = '', mid = a.label, post = '';
+    const braced = /^(.*)\{(.+?)\}(.*)$/.exec(a.label);   // "ClH2{C}": centre on the braced part
     const first = /^((?:H\d*)*)([A-Z][a-z]?)(.*)$/.exec(a.label);
-    if (first && first[2] !== 'H') { pre = first[1]; mid = first[2]; post = first[3]; }
+    if (braced) { pre = braced[1]; mid = braced[2]; post = braced[3]; }
+    else if (first && first[2] !== 'H') { pre = first[1]; mid = first[2]; post = first[3]; }
     else if (first) { mid = first[2]; post = first[3]; }
     const width = (s) => [...s].reduce((w, ch) => w + cw(ch, /\d/.test(ch)), 0) * FS;
     const span = (s) => [...s].map((ch) => (/\d/.test(ch) ? `<tspan dy="${f(0.22 * FS)}" font-size="${f(0.7 * FS)}">${ch}</tspan><tspan dy="${f(-0.22 * FS)}">​</tspan>` : esc(ch))).join('');

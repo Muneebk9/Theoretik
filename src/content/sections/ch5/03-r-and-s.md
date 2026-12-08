@@ -32,6 +32,12 @@ text 0.12 1.3 "4" num
 text 3.4 0.25 "= R" bold
 ```
 
+**Turn it yourself.** This is the same molecule in 3D. Drag it around, then press **Put group 4 in the back** to watch the R/S view happen.
+
+```widget
+model3d R-butan-2-ol (R)-butan-2-ol in 3D
+```
+
 ## Step 1: ranking the groups
 
 **Rule 1: higher atomic number wins** (look only at the atoms attached directly to the stereocenter).
@@ -116,3 +122,11 @@ text 1.25 -1.5 "(O, O, H)" bold
 | **None** flipped | same compound | (2*R*,3*S*) vs. (2*R*,3*S*) |
 
 Watch for meso compounds: (2*R*,3*S*)-2,3-dibromobutane and its "enantiomer" (2*S*,3*R*) are the same molecule.
+
+## Practice: R or S?
+
+A new stereocenter every time. Pick R or S, and you'll see each step of the answer. Tap **See it in 3D** to check it by turning the molecule.
+
+```widget
+rs-trainer
+```

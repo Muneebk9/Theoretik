@@ -127,6 +127,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
 </style>
 
 <script>
+  import '../../../../lib/widgets.js';
   /* side-panel tabs */
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
   const select = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); };
