@@ -1,0 +1,100 @@
+---
+unit: ch1
+order: 1
+slug: atoms-and-orbitals
+title: Atomic orbitals and electrons
+summary: The shapes of s, p and d orbitals, the three filling rules, and how many bonds each common atom makes.
+status: draft
+updated: 2026-12-08
+---
+
+## Orbital shapes
+
+An orbital is the region where an electron is likely to be found.
+
+```mol
+alt: Orbital shapes. s is a sphere. The three p orbitals are two lobes each, lying along the x, y and z axes. A d orbital such as d-xy has four lobes.
+caption: s orbitals are spheres. Each p orbital is two lobes along one axis (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>). d orbitals mostly have four lobes.
+circle 0 0 0.5
+poly 0.5 0 0.433 0.25 0.25 0.433 0 0.5 -0.25 0.433 -0.433 0.25 -0.5 0 -0.433 -0.25 -0.25 -0.433 0 -0.5 0.25 -0.433 0.433 -0.25 soft
+text 0 -1.25 "s" bold
+text 0 -1.7 "sphere" cap
+origin 2.4 0
+line -0.9 0 0.9 0 dash
+lobe 0 0 0 0.9 soft
+lobe 0 0 180 0.9 soft
+text 0 -1.25 "p_{x}" bold
+text 0 -1.7 "along x" cap
+origin 4.6 0
+line 0 -0.9 0 0.9 dash
+lobe 0 0 90 0.9 soft
+lobe 0 0 270 0.9 soft
+text 0 -1.25 "p_{y}" bold
+text 0 -1.7 "along y" cap
+origin 6.8 0
+line -0.6 -0.5 0.6 0.5 dash
+lobe 0 0 40 0.9 soft
+lobe 0 0 220 0.9 soft
+text 0 -1.25 "p_{z}" bold
+text 0 -1.7 "along z" cap
+origin 9.2 0
+lobe 0 0 45 0.75 soft
+lobe 0 0 135 0.75 soft
+lobe 0 0 225 0.75 soft
+lobe 0 0 315 0.75 soft
+text 0 -1.25 "d_{xy}" bold
+text 0 -1.7 "four lobes" cap
+```
+
+- **s**: one orbital per shell, a sphere.
+- **p**: three per shell (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>), same energy, at 90° to each other.
+- **d**: five per shell: d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>, d<sub>x²−y²</sub> and d<sub>z²</sub>. Four have four lobes; d<sub>z²</sub> is two lobes with a ring around the middle.
+
+## Three filling rules
+
+| Rule | What it says |
+|---|---|
+| [[Pauli exclusion principle]] | Max **2 electrons** per orbital, with **opposite spins** (↑↓). |
+| [[Aufbau principle]] | Fill the **lowest-energy** orbital first (1s → 2s → 2p …). |
+| [[Hund's rule]] | Orbitals of equal energy (like the three 2p): **one electron in each** before any pairing. |
+
+```mol
+alt: Orbital boxes for carbon. 1s has two paired electrons, 2s has two paired electrons, and two of the three 2p boxes hold one electron each with the third empty. A wrong version pairs both 2p electrons in one box.
+caption: Carbon (6 electrons). Aufbau fills 1s and 2s first. Hund's rule puts the two 2p electrons in separate boxes.
+text -0.3 0 "C" bold
+text 0.6 0.75 "1s" cap
+poly 0.25 -0.35 0.95 -0.35 0.95 0.35 0.25 0.35 outline
+text 0.6 0 "↑↓"
+text 1.6 0.75 "2s" cap
+poly 1.25 -0.35 1.95 -0.35 1.95 0.35 1.25 0.35 outline
+text 1.6 0 "↑↓"
+text 3.3 0.75 "2p" cap
+poly 2.25 -0.35 2.95 -0.35 2.95 0.35 2.25 0.35 outline
+poly 2.95 -0.35 3.65 -0.35 3.65 0.35 2.95 0.35 outline
+poly 3.65 -0.35 4.35 -0.35 4.35 0.35 3.65 0.35 outline
+text 2.6 0 "↑"
+text 3.3 0 "↑"
+text 3.3 -0.85 "one per box first ✓" cap
+origin 6.2 0
+text 0.75 0.75 "2p (wrong)" cap
+poly 0 -0.35 0.7 -0.35 0.7 0.35 0 0.35 outline
+poly 0.7 -0.35 1.4 -0.35 1.4 0.35 0.7 0.35 outline
+poly 1.4 -0.35 2.1 -0.35 2.1 0.35 1.4 0.35 outline
+text 0.35 0 "↑↓"
+text 1.05 -0.85 "paired too early ✗" cap
+```
+
+## Valence electrons and bonds
+
+Only the [[valence electrons]] (outer shell) form bonds. The number of bonds a neutral atom makes = the electrons it still needs to fill its shell.
+
+| Atom | Valence e⁻ | Bonds (neutral) | Example |
+|---|---|---|---|
+| H | 1 | **1** | H–H |
+| B | 3 | **3** | BF<sub>3</sub> |
+| C | 4 | **4** | CH<sub>4</sub> |
+| N | 5 | **3** (+ 1 lone pair) | NH<sub>3</sub> |
+| O | 6 | **2** (+ 2 lone pairs) | H<sub>2</sub>O |
+| F, Cl, Br, I | 7 | **1** (+ 3 lone pairs) | HCl |
+
+**Shortcut:** for C, N, O and the halogens, bonds = 8 − valence electrons.

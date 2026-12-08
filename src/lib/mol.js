@@ -18,9 +18,16 @@
      mark A [B ...]                            soft violet circle behind atoms (to point at them)
      color A [B ...]                           violet atom labels (to track a group between drawings)
      dot A                                     small filled dot at an atom (attachment point)
-     poly X1 Y1 X2 Y2 ... [soft|grey]          filled shape drawn behind everything (e.g. a mountain silhouette)
+     poly X1 Y1 X2 Y2 ... [soft|grey|outline]  shape drawn behind everything (mountain silhouette, orbital boxes)
      arc CX CY R START END                     curved arrow; END < START runs clockwise
      circle CX CY R                            open circle (back carbon of a Newman projection)
+     lp A ANGLE [ANGLE ...]                    lone pair(s) on atom A, in the given directions
+     charge A + [ANGLE]  /  charge A - [ANGLE] circled charge next to atom A (default angle 45)
+     rad A ANGLE                               single electron (radical) on atom A
+     lobe P ANGLE LENGTH [soft|dark|empty]     p-orbital lobe from point P (dark = filled, empty = outline)
+     curve P1 P2 [BEND] [half]                 curved electron-pushing arrow (half = fishhook, one electron)
+   Points (P) in arrow, curve, line and lobe can be numbers "X Y" or "@atom" or "@atom1-atom2" (bond middle).
+   Text: _{x} is a subscript and ^{+} a superscript (p_{x}, sp^{3}).
    Labels: digits become subscripts (CH3, H2O). The label is centred on its first non-H element symbol,
    so write "OH" for a bond coming from the left and "HO" for one from the right. To centre on another
    part, wrap it in braces: "HOH2{C}". */
@@ -51,12 +58,24 @@ function tokenize(line) {
 
 export function renderMol(src) {
   const atoms = {}; const order = []; const bonds = new Map(); const texts = []; const arrows = []; const lines = [];
-  const rings = []; const marks = []; const dots = []; const polys = []; const arcs = []; const circles = []; let alt = ''; let caption = ''; let ox = 0, oy = 0;
+  const rings = []; const marks = []; const dots = []; const polys = []; const arcs = []; const circles = []; const lps = []; const charges = []; const rads = []; const lobes = []; const curves = []; let alt = ''; let caption = ''; let ox = 0, oy = 0;
   const key = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
   const addAtom = (n, x, y, label) => { if (atoms[n]) throw new Error(`mol: atom ${n} defined twice`); atoms[n] = { n, x, y, label: label || '' }; order.push(n); };
   const need = (n) => { if (!atoms[n]) throw new Error(`mol: unknown atom "${n}"`); return atoms[n]; };
   const setBond = (a, b, type, side) => { need(a); need(b); bonds.set(key(a, b), { a, b, type, side }); };
 
+  const readPts = (toks, count) => { // returns [points..., rest tokens]
+    const pts = []; let i = 0;
+    while (pts.length < count && i < toks.length) {
+      const t = toks[i];
+      if (typeof t === 'string' && t[0] === '@') {
+        const ref = t.slice(1); const [a, b] = ref.split('-');
+        const A = need(a); if (b) { const Bb = need(b); pts.push({ x: (A.x + Bb.x) / 2, y: (A.y + Bb.y) / 2 }); } else pts.push({ x: A.x, y: A.y, atom: A });
+        i += 1;
+      } else { pts.push({ x: ox + +toks[i], y: oy + +toks[i + 1] }); i += 2; }
+    }
+    return [pts, toks.slice(i)];
+  };
   for (const raw of src.split('\n')) {
     const line = raw.replace(/\s*\/\/.*$/, '').trim(); // "// comment" to end of line
     if (!line) continue;
@@ -87,10 +106,15 @@ export function renderMol(src) {
     else if (cmd === 'color') nums.forEach((n) => { need(n).hl = true; });
     else if (cmd === 'circle') circles.push({ x: ox + +nums[0], y: oy + +nums[1], r: +nums[2] });
     else if (cmd === 'dot') dots.push(need(nums[0]));
-    else if (cmd === 'poly') { const v = nums.filter((x) => !isNaN(+x)).map(Number); const pts = []; for (let i = 0; i + 1 < v.length; i += 2) pts.push([ox + v[i], oy + v[i + 1]]); polys.push({ pts, cls: nums.includes('grey') ? 'grey' : 'soft' }); }
+    else if (cmd === 'poly') { const v = nums.filter((x) => !isNaN(+x)).map(Number); const pts = []; for (let i = 0; i + 1 < v.length; i += 2) pts.push([ox + v[i], oy + v[i + 1]]); polys.push({ pts, cls: nums.includes('grey') ? 'grey' : nums.includes('outline') ? 'outline' : 'soft' }); }
     else if (cmd === 'arc') arcs.push({ cx: ox + +nums[0], cy: oy + +nums[1], r: +nums[2], a0: +nums[3], a1: +nums[4] });
-    else if (cmd === 'arrow') arrows.push({ x1: ox + +nums[0], y1: oy + +nums[1], x2: ox + +nums[2], y2: oy + +nums[3], both: nums.includes('both') });
-    else if (cmd === 'line') lines.push({ x1: ox + +nums[0], y1: oy + +nums[1], x2: ox + +nums[2], y2: oy + +nums[3], dash: nums.includes('dash') });
+    else if (cmd === 'arrow') { const [[p, q], rest] = readPts(nums, 2); arrows.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, both: rest.includes('both') }); }
+    else if (cmd === 'line') { const [[p, q], rest] = readPts(nums, 2); lines.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, dash: rest.includes('dash') }); }
+    else if (cmd === 'lp') { const a = need(nums[0]); nums.slice(1).forEach((g) => lps.push({ a, ang: +g })); }
+    else if (cmd === 'charge') charges.push({ a: need(nums[0]), sign: nums[1], ang: nums[2] !== undefined ? +nums[2] : 45 });
+    else if (cmd === 'rad') rads.push({ a: need(nums[0]), ang: +nums[1] });
+    else if (cmd === 'lobe') { const [[p], rest] = readPts(nums, 1); lobes.push({ p, ang: +rest[0], len: +rest[1], cls: rest[2] || 'soft' }); }
+    else if (cmd === 'curve') { const [[p, q], rest] = readPts(nums, 2); const num = rest.find((x) => !isNaN(+x)); curves.push({ p, q, bend: num !== undefined ? +num : 0.35, half: rest.includes('half') }); }
     else throw new Error(`mol: unknown command "${cmd}"`);
   }
 
@@ -101,6 +125,12 @@ export function renderMol(src) {
   const seg = (x1, y1, x2, y2, w = LW, cls = '') => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke-width="${f(w)}"${cls ? ` class="${cls}"` : ''}/>`;
 
   for (const pg of polys) { pg.pts.forEach(([x, y]) => grow(x * B, -y * B)); out.push(`<polygon points="${pg.pts.map(([x, y]) => `${f(x * B)},${f(-y * B)}`).join(' ')}" class="${pg.cls}"/>`); }
+  for (const l of lobes) {
+    const r = (l.ang * Math.PI) / 180, L = l.len * B; const g = l.p.atom && l.p.atom.label ? 0.24 * B : 0; // clear the atom label
+    const cx = l.p.x * B + Math.cos(r) * (g + L / 2), cy = -l.p.y * B - Math.sin(r) * (g + L / 2);
+    grow(cx, cy, L / 2);
+    out.push(`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(L / 2)}" ry="${f(L * 0.27)}" transform="rotate(${f(-l.ang)} ${f(cx)} ${f(cy)})" class="lobe ${l.cls}" stroke-width="${f(LW * 0.8)}"/>`);
+  }
   for (const a of marks) { const p = P(a); grow(p.x, p.y, 0.34 * B); out.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(0.3 * B)}" class="mark"/>`); }
   for (const b of bonds.values()) {
     const A = atoms[b.a], Bt = atoms[b.b]; const p = P(A), q = P(Bt);
@@ -169,6 +199,32 @@ export function renderMol(src) {
     out.push(head(x2, y2, 1)); if (r.both) out.push(head(x1, y1, -1));
   }
   for (const c of circles) { grow(c.x * B, -c.y * B, c.r * B); out.push(`<circle cx="${f(c.x * B)}" cy="${f(-c.y * B)}" r="${f(c.r * B)}" class="ring" stroke-width="${f(LW)}"/>`); }
+  const off = (a, ang, d) => { const p = P(a), r = (ang * Math.PI) / 180; return { x: p.x + Math.cos(r) * d, y: p.y - Math.sin(r) * d, ux: Math.cos(r), uy: -Math.sin(r) }; };
+  for (const e of lps) {
+    const c = off(e.a, e.ang, (e.a.label ? 0.36 : 0.22) * B); const px = -c.uy * 0.075 * B, py = c.ux * 0.075 * B; grow(c.x, c.y, 0.1 * B);
+    for (const k of [1, -1]) out.push(`<circle cx="${f(c.x + px * k)}" cy="${f(c.y + py * k)}" r="${f(0.036 * B)}" class="fill"/>`);
+  }
+  for (const e of rads) { const c = off(e.a, e.ang, (e.a.label ? 0.36 : 0.22) * B); grow(c.x, c.y, 0.1 * B); out.push(`<circle cx="${f(c.x)}" cy="${f(c.y)}" r="${f(0.04 * B)}" class="fill"/>`); }
+  for (const e of charges) {
+    const c = off(e.a, e.ang, (e.a.label ? 0.42 : 0.3) * B), R = 0.12 * B, h = 0.065 * B; grow(c.x, c.y, R + 2);
+    out.push(`<circle cx="${f(c.x)}" cy="${f(c.y)}" r="${f(R)}" class="ring" stroke-width="${f(LW * 0.7)}"/>`);
+    out.push(seg(c.x - h, c.y, c.x + h, c.y, LW * 0.7));
+    if (e.sign === '+') out.push(seg(c.x, c.y - h, c.x, c.y + h, LW * 0.7));
+  }
+  for (const c of curves) {
+    let p = { x: c.p.x * B, y: -c.p.y * B }, q = { x: c.q.x * B, y: -c.q.y * B };
+    const d = Math.hypot(q.x - p.x, q.y - p.y) || 1, ux = (q.x - p.x) / d, uy = (q.y - p.y) / d;
+    const nx = uy, ny = -ux; // left of p->q in math orientation
+    const ctrl = { x: (p.x + q.x) / 2 + nx * c.bend * d, y: (p.y + q.y) / 2 + ny * c.bend * d };
+    const trimEnd = c.q.atom && c.q.atom.label ? 0.28 * B : 0.06 * B; const trimStart = c.p.atom && c.p.atom.label ? 0.22 * B : 0;
+    const tq = { x: q.x - ctrl.x, y: q.y - ctrl.y }; const tl = Math.hypot(tq.x, tq.y) || 1; q = { x: q.x - (tq.x / tl) * trimEnd, y: q.y - (tq.y / tl) * trimEnd };
+    const tp = { x: ctrl.x - p.x, y: ctrl.y - p.y }; const pl = Math.hypot(tp.x, tp.y) || 1; p = { x: p.x + (tp.x / pl) * trimStart, y: p.y + (tp.y / pl) * trimStart };
+    const hx = (q.x - ctrl.x) / tl, hy = (q.y - ctrl.y) / tl, hl = 0.22 * B, hw = 0.085 * B; const bx = q.x - hx * hl, by = q.y - hy * hl;
+    grow(p.x, p.y); grow(q.x, q.y); grow(ctrl.x, ctrl.y);
+    out.push(`<path d="M${f(p.x)} ${f(p.y)} Q${f(ctrl.x)} ${f(ctrl.y)} ${f(bx + hx * hl * 0.3)} ${f(by + hy * hl * 0.3)}" class="arcl" stroke-width="${f(LW)}"/>`);
+    out.push(c.half ? `<polygon points="${f(q.x)},${f(q.y)} ${f(bx + hy * hw * 1.2)},${f(by - hx * hw * 1.2)} ${f(bx)},${f(by)}" class="fill accent"/>`
+      : `<polygon points="${f(q.x)},${f(q.y)} ${f(bx + hy * hw)},${f(by - hx * hw)} ${f(bx - hy * hw)},${f(by + hx * hw)}" class="fill accent"/>`);
+  }
   for (const a of dots) { const p = P(a); out.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(0.07 * B)}" class="fill"/>`); }
   for (const c of arcs) {
     const pt = (deg) => { const r = (deg * Math.PI) / 180; return { x: (c.cx + c.r * Math.cos(r)) * B, y: -(c.cy + c.r * Math.sin(r)) * B }; };
@@ -185,8 +241,8 @@ export function renderMol(src) {
     const cls = o.includes('num') ? 'num' : o.includes('cap') ? 'cap' : o.includes('bold') ? 'bold' : 'note';
     const size = cls === 'num' ? 0.36 * B : 0.38 * B;
     const anchor = o.includes('start') ? 'start' : o.includes('end') ? 'end' : 'middle';
-    const est = t.s.length * size * 0.55; grow(anchor === 'start' ? x + est : anchor === 'end' ? x - est : x - est / 2, y, size * 0.7); grow(anchor === 'middle' ? x + est / 2 : x, y, size * 0.7);
-    out.push(`<text x="${f(x)}" y="${f(y + size * 0.35)}" text-anchor="${anchor}" font-size="${f(size)}" class="${cls}">${esc(t.s)}</text>`);
+    const est = t.s.replace(/[_^]\{|\}/g, '').length * size * 0.55; grow(anchor === 'start' ? x + est : anchor === 'end' ? x - est : x - est / 2, y, size * 0.7); grow(anchor === 'middle' ? x + est / 2 : x, y, size * 0.7);
+    out.push(`<text x="${f(x)}" y="${f(y + size * 0.35)}" text-anchor="${anchor}" font-size="${f(size)}" class="${cls}">${esc(t.s).replace(/([_^])\{([^}]*)\}/g, (m, k, v) => { const d = f((k === '_' ? 0.25 : -0.38) * size); return `<tspan dy="${d}" font-size="${f(0.7 * size)}">${v}</tspan><tspan dy="${f(-d)}">\u200b</tspan>`; })}</text>`);
   }
 
   const pad = 0.3 * B; const vx = box.x0 - pad, vy = box.y0 - pad, vw = box.x1 - box.x0 + 2 * pad, vh = box.y1 - box.y0 + 2 * pad;

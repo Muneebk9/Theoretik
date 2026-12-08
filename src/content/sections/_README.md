@@ -13,3 +13,4 @@ Each chapter page lists its sections; each section is its own page at `/learn/<c
   it helps. Show examples as drawings (highlight atoms with `mark`, colour groups with `color`), not paragraphs.
 - Key terms: mark a term with `[[term]]` or `[[shown text|term]]`. Definitions live in `src/data/glossary.js`
   (shared by all chapters); each page lists the terms it marks in its Key terms panel. Unknown terms fail the build.
+  Inside a table write `[[shown\|key]]` (escaped pipe). Term marks do not work inside ```mol captions.

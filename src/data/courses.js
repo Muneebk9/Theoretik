@@ -4,8 +4,8 @@
    Orgo I Ch 1-11 key concepts are a draft (draft:true) until confirmed.
    `c` = key concepts (may contain <sub>/<sup> HTML). */
 export const UNITS={
-  ch1:{ch:1,t:'Review of General Chemistry',s:'Electrons, bonds and molecular properties, reviewed from general chemistry.',draft:true,
-     c:['Atomic structure and electron configuration','Lewis structures and formal charge','Hybridization (sp³, sp², sp) and VSEPR geometry','Bond polarity, dipoles and intermolecular forces']},
+  ch1:{ch:1,t:'Review of General Chemistry',s:'Electrons, bonds and molecular properties, reviewed from general chemistry.',
+     c:['Atomic orbitals and the filling rules','Hybridization (sp³, sp², sp), σ and π bonds','Lewis structures, degree of unsaturation and formal charge','Molecular shapes and VSEPR','Electronegativity, polarity and intermolecular forces']},
   ch2:{ch:2,t:'Molecular Representations',s:'Reading and drawing molecules the way organic chemists do, and moving electrons with curved arrows.',draft:true,
      c:['Bond-line (skeletal) structures','Functional groups','Resonance structures and curved arrows','Localized vs. delocalized lone pairs']},
   ch3:{ch:3,t:'Acids and Bases',s:'Predicting acidity from structure and using pKa to decide which way an equilibrium lies.',draft:true,

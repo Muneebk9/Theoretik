@@ -202,3 +202,7 @@ a.card:hover .card-title{color:var(--violet)}
 .rst-view{margin-top:14px}
 .rst-view.viewer{max-width:none}
 .rst-draw .mol{width:min(100%,380px);height:auto}
+.mol ellipse.lobe.soft{fill:var(--violet-soft);stroke:var(--violet)}
+.mol ellipse.lobe.dark{fill:#8f86a8;stroke:#5d5478}
+.mol ellipse.lobe.empty{fill:#fff;stroke:currentColor}
+.mol polygon.outline{fill:#fff;stroke:currentColor;stroke-width:1.4}
