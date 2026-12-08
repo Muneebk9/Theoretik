@@ -184,5 +184,17 @@ export const GLOSSARY = {
   'disulfide': { term: 'Disulfide', def: 'R–S–S–R, formed by oxidizing two thiols.' },
   'sulfoxide': { term: 'Sulfoxide', def: 'R–S(=O)–R, a sulfide oxidized once (e.g. with NaIO<sub>4</sub>).' },
   'sulfone': { term: 'Sulfone', def: 'R–S(=O)<sub>2</sub>–R, a sulfide oxidized twice (e.g. with 2 equiv H<sub>2</sub>O<sub>2</sub>).' },
+  'mass-spectrometry': { term: 'Mass spectrometry', def: 'A technique that ionizes molecules and sorts the ions by mass-to-charge ratio (m/z), giving the molecular weight and fragment masses.' },
+  'electron-ionization': { term: 'Electron ionization (EI)', def: 'High-energy ionization (used in GC-MS) that knocks out an electron to give the radical cation [M]<sup>•+</sup>, which often fragments.' },
+  'electrospray-ionization': { term: 'Electrospray ionization (ESI)', def: 'Mild ionization (used in LC-MS) that protonates or deprotonates the molecule, giving [M+H]<sup>+</sup> or [M−H]<sup>−</sup>.' },
+  'molecular-ion': { term: 'Molecular ion', def: 'The ion of the whole molecule, [M]<sup>•+</sup> in EI. Its m/z gives the molecular weight.' },
+  'base-peak': { term: 'Base peak', def: 'The tallest peak in a mass spectrum, set to 100% relative abundance.' },
+  'alpha-cleavage': { term: 'α-Cleavage', def: 'A fragmentation where the bond next to the carbon bearing a heteroatom (O, N) or C=O breaks, leaving a resonance-stabilized cation.' },
+  'mclafferty-rearrangement': { term: 'McLafferty rearrangement', def: 'Fragmentation of a carbonyl with a γ-H: the H moves to O and the α,β bond breaks, losing an alkene and leaving an enol radical cation.' },
+  'acylium-ion': { term: 'Acylium ion', def: 'R–C≡O<sup>+</sup>, a stable cation formed by α-cleavage of carbonyl compounds such as esters.' },
+  'tropylium-ion': { term: 'Tropylium ion', def: 'C<sub>7</sub>H<sub>7</sub><sup>+</sup>, an aromatic seven-membered ring cation. Gives the m/z 91 peak of benzyl compounds.' },
+  'nitrogen-rule': { term: 'Nitrogen rule', def: 'An odd-mass molecular ion means an odd number of N atoms; an even mass means an even number (including zero).' },
+  'ir-spectroscopy': { term: 'IR spectroscopy', def: 'Infrared spectroscopy. Bonds absorb IR light at the frequencies of their vibrations, revealing which functional groups are present.' },
+  'wavenumber': { term: 'Wavenumber', def: 'The unit on an IR spectrum, in cm<sup>−1</sup>. Higher wavenumber means higher energy (faster vibration).' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
