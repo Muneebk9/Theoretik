@@ -292,5 +292,13 @@ export const GLOSSARY = {
   'copolymer': { term: 'Copolymer', def: 'A polymer made from two or more kinds of monomer: alternating, block, random or graft.' },
   'chain-growth-polymer': { term: 'Chain-growth polymer', def: 'A polymer built by adding monomers one at a time to a growing chain end (radical, cationic or anionic addition polymerization).' },
   'step-growth-polymer': { term: 'Step-growth polymer', def: 'A polymer built by monomers reacting with each other into oligomers, which then join; typical of condensation polymers.' },
+  'zwitterion': { term: 'Zwitterion', def: 'A neutral molecule carrying both a + and a − charge, e.g. an amino acid as NH<sub>3</sub><sup>+</sup>/CO<sub>2</sub><sup>−</sup> at physiological pH.' },
+  'amphoteric': { term: 'Amphoteric', def: 'Able to react as both an acid and a base, like an amino acid.' },
+  'peptide': { term: 'Peptide', def: 'Two or more amino acids joined by amide (peptide) bonds, with one N-terminus and one C-terminus.' },
+  'strecker-synthesis': { term: 'Strecker synthesis', def: 'Aldehyde + NH<sub>3</sub>·HCl + NaCN → α-aminonitrile; then H<sub>3</sub>O<sup>+</sup> → amino acid (racemic).' },
+  'enamide': { term: 'Enamide', def: 'An alkene carbon bonded to the N of an amide (C=C–NH–C(=O)R). Hydrogenating it with a chiral catalyst gives one enantiomer of an amino acid.' },
+  'boc': { term: 'Boc group', def: 'tert-Butoxycarbonyl, an amine protecting group. Added with (Boc)<sub>2</sub>O, removed with TFA (acid).' },
+  'fmoc': { term: 'Fmoc group', def: 'Fluorenylmethoxycarbonyl, an amine protecting group. Added with Fmoc–Cl, removed with piperidine (base).' },
+  'dcc': { term: 'DCC', def: 'Dicyclohexylcarbodiimide (Cy–N=C=N–Cy). Couples a CO<sub>2</sub>H and an NH<sub>2</sub> into an amide bond under mild conditions.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

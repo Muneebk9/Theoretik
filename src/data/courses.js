@@ -55,7 +55,7 @@ export const UNITS={
   ch25:{ch:25,t:'Polymers',s:'Polymer structure, tacticity and copolymers, and how addition and condensation polymers are made.',
      c:['Polymer structure and types','Making polymers']},
   ch26:{ch:26,t:'Amino Acids, Peptides and Proteins',s:'Amino acid structure, protein structure, and making amino acids and peptides.',
-     c:['Amino acids: configuration, zwitterions, peptides','Protein structure: primary, secondary, tertiary, quaternary','Synthesis of amino acids (α-bromo acids, amidomalonate, Strecker, asymmetric hydrogenation)','Amine protecting groups: Boc and Fmoc','Peptide coupling with DCC']}
+     c:['Amino acids and peptides','Protein structure','Making amino acids','Protecting groups and peptide synthesis']}
 };
 Object.keys(UNITS).forEach((id) => { UNITS[id].id = id; });
 
