@@ -246,5 +246,15 @@ export const GLOSSARY = {
   'carboxyl-group': { term: 'Carboxyl group', def: 'A C=O carbon that also carries a heteroatom group Z (Cl, OCOR, OR, OH, NR<sub>2</sub>). Found in acids and their derivatives.' },
   'saponification': { term: 'Saponification', def: 'Hydrolysis of an ester with hydroxide (NaOH, H<sub>2</sub>O), followed by acid, to give a carboxylic acid and an alcohol.' },
   'lactam': { term: 'Lactam', def: 'A cyclic amide.' },
+  'enolate': { term: 'Enolate', def: 'The anion formed when a base removes an α-H from a carbonyl compound. The charge is shared between the α-carbon and the O.' },
+  'kinetic-enolate': { term: 'Kinetic enolate', def: 'The enolate from removing the less hindered α-H (less substituted side). Formed with a bulky base such as LDA at −78 °C.' },
+  'thermodynamic-enolate': { term: 'Thermodynamic enolate', def: 'The more stable enolate, with the more substituted C=C. Formed with a small base such as NaH at room temperature.' },
+  'beta-keto-ester': { term: 'β-Keto ester', def: 'An ester with a ketone C=O on the β-carbon (R–CO–CH<sub>2</sub>–CO<sub>2</sub>R). The product of a Claisen condensation.' },
+  'decarboxylation': { term: 'Decarboxylation', def: 'Loss of CO<sub>2</sub>. A carboxylic acid with a C=O on its β-carbon loses CO<sub>2</sub> easily on heating.' },
+  'malonic-ester-synthesis': { term: 'Malonic ester synthesis', def: 'Alkylating diethyl malonate, then hydrolysis and decarboxylation, to make a substituted carboxylic acid.' },
+  'acetoacetic-ester-synthesis': { term: 'Acetoacetic ester synthesis', def: 'Alkylating ethyl acetoacetate, then hydrolysis and decarboxylation, to make a substituted methyl ketone.' },
+  'conjugate-addition': { term: 'Conjugate addition (1,4-addition)', def: 'A nucleophile adds to the β-carbon of an α,β-unsaturated carbonyl, giving an enolate.' },
+  'michael-donor': { term: 'Michael donor', def: 'The nucleophile in a Michael reaction, usually a stabilized enolate such as that of a 1,3-dicarbonyl.' },
+  'michael-acceptor': { term: 'Michael acceptor', def: 'An α,β-unsaturated carbonyl (or nitrile, nitro compound) whose β-carbon is attacked in a Michael reaction.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
