@@ -191,7 +191,7 @@ export const GLOSSARY = {
   'base-peak': { term: 'Base peak', def: 'The tallest peak in a mass spectrum, set to 100% relative abundance.' },
   'alpha-cleavage': { term: 'α-Cleavage', def: 'A fragmentation where the bond next to the carbon bearing a heteroatom (O, N) or C=O breaks, leaving a resonance-stabilized cation.' },
   'mclafferty-rearrangement': { term: 'McLafferty rearrangement', def: 'Fragmentation of a carbonyl with a γ-H: the H moves to O and the α,β bond breaks, losing an alkene and leaving an enol radical cation.' },
-  'acylium-ion': { term: 'Acylium ion', def: 'R–C≡O<sup>+</sup>, a stable cation formed by α-cleavage of carbonyl compounds such as esters.' },
+  'acylium-ion': { term: 'Acylium ion', def: 'R–C≡O<sup>+</sup>, a resonance-stabilized cation. Seen as a mass spectrum fragment (α-cleavage) and as the electrophile in Friedel–Crafts acylation.' },
   'tropylium-ion': { term: 'Tropylium ion', def: 'C<sub>7</sub>H<sub>7</sub><sup>+</sup>, an aromatic seven-membered ring cation. Gives the m/z 91 peak of benzyl compounds.' },
   'nitrogen-rule': { term: 'Nitrogen rule', def: 'An odd-mass molecular ion means an odd number of N atoms; an even mass means an even number (including zero).' },
   'ir-spectroscopy': { term: 'IR spectroscopy', def: 'Infrared spectroscopy. Bonds absorb IR light at the frequencies of their vibrations, revealing which functional groups are present.' },
@@ -217,5 +217,12 @@ export const GLOSSARY = {
   'nonaromatic': { term: 'Nonaromatic', def: 'Fails the cyclic, planar or fully conjugated test. Behaves like an ordinary alkene.' },
   'molecular-orbital': { term: 'Molecular orbital (MO)', def: 'An orbital spread over a whole molecule, made by combining atomic orbitals. n atomic orbitals give n MOs.' },
   'frost-circle': { term: 'Frost circle', def: 'A ring polygon drawn vertex-down inside a circle; where they touch gives the relative energies of the ring’s π MOs.' },
+  'electrophilic-aromatic-substitution': { term: 'Electrophilic aromatic substitution (EAS)', def: 'An electrophile replaces an H on an aromatic ring: addition gives the arenium ion, then loss of H<sup>+</sup> restores aromaticity.' },
+  'arenium-ion': { term: 'Arenium ion (σ complex)', def: 'The resonance-stabilized carbocation formed when an electrophile adds to an aromatic ring. Forming it is the slow step of EAS.' },
+  'electron-donating-group': { term: 'Electron-donating group (EDG)', def: 'A substituent that pushes electron density into the ring. EDGs activate the ring toward EAS and direct ortho/para.' },
+  'meisenheimer-complex': { term: 'Meisenheimer complex', def: 'The negatively charged intermediate in S<sub>N</sub>Ar, formed when a nucleophile adds to the ring carbon bearing the leaving group.' },
+  'benzyne': { term: 'Benzyne', def: 'A very reactive intermediate with a strained triple bond in a benzene ring, made by elimination of HX from an aryl halide with a strong base.' },
+  'aryl-diazonium-salt': { term: 'Aryl diazonium salt', def: 'Ar–N<sub>2</sub><sup>+</sup> X<sup>−</sup>, made from a 1° arylamine with NaNO<sub>2</sub> and acid. N<sub>2</sub> leaves easily, so many groups can replace it.' },
+  'sandmeyer-reaction': { term: 'Sandmeyer reaction', def: 'Replacing the N<sub>2</sub><sup>+</sup> group of an aryl diazonium salt using a copper(I) salt such as CuCl, CuBr or CuCN.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
