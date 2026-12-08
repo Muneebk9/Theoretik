@@ -32,12 +32,6 @@ text 0.12 1.3 "4" num
 text 3.4 0.25 "= R" bold
 ```
 
-**Turn it yourself.** This is the same molecule in 3D. Drag it around, then press **Put group 4 in the back** to watch the R/S view happen.
-
-```widget
-model3d R-butan-2-ol (R)-butan-2-ol in 3D
-```
-
 ## Step 1: ranking the groups
 
 **Rule 1: higher atomic number wins** (look only at the atoms attached directly to the stereocenter).
