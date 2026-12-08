@@ -176,5 +176,13 @@ export const GLOSSARY = {
   'protecting-group': { term: 'Protecting group', def: 'A group that temporarily masks a reactive group (such as an OH) so it survives a reaction, and is removed afterwards.' },
   'tosylate': { term: 'Tosylate', def: 'An R–OTs (p-toluenesulfonate) ester. Made from an alcohol and Ts–Cl; OTs is an excellent leaving group.' },
   'pcc': { term: 'PCC', def: 'Pyridinium chlorochromate. A mild oxidant used in CH<sub>2</sub>Cl<sub>2</sub> that stops a 1° alcohol at the aldehyde.' },
+  'ether': { term: 'Ether', def: 'A compound R–O–R′: an oxygen bonded to two carbon groups.' },
+  'ether-cleavage': { term: 'Ether cleavage', def: 'Breaking an ether with a strong acid that has a good nucleophile (HI or HBr), giving an alkyl halide and an alcohol.' },
+  'sharpless-epoxidation': { term: 'Sharpless epoxidation', def: 'Enantioselective epoxidation of an allylic alcohol with (CH<sub>3</sub>)<sub>3</sub>COOH, Ti[OCH(CH<sub>3</sub>)<sub>2</sub>]<sub>4</sub> and (+)- or (−)-diethyl tartrate.' },
+  'thiol': { term: 'Thiol', def: 'R–SH, the sulfur version of an alcohol. More acidic (pK<sub>a</sub> ≈ 11) than an alcohol.' },
+  'sulfide': { term: 'Sulfide', def: 'R–S–R′, the sulfur version of an ether. Also called a thioether.' },
+  'disulfide': { term: 'Disulfide', def: 'R–S–S–R, formed by oxidizing two thiols.' },
+  'sulfoxide': { term: 'Sulfoxide', def: 'R–S(=O)–R, a sulfide oxidized once (e.g. with NaIO<sub>4</sub>).' },
+  'sulfone': { term: 'Sulfone', def: 'R–S(=O)<sub>2</sub>–R, a sulfide oxidized twice (e.g. with 2 equiv H<sub>2</sub>O<sub>2</sub>).' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
