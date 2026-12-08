@@ -9,3 +9,7 @@ Each chapter page lists its sections; each section is its own page at `/learn/<c
 - Draw structures with a ```mol code block (spec documented at the top of `src/lib/mol.js`). Follow the drawing
   rules: flat rings, wedge = toward the viewer, dash = away, ACS proportions. Check every stereocentre.
 - Shared chapters (Ch 12, 13, 16) appear in both courses automatically.
+- Style (MONEY, Dec 7): short and direct like the workbook. Bullets and one-line rules, a short "why" only where
+  it helps. Show examples as drawings (highlight atoms with `mark`, colour groups with `color`), not paragraphs.
+- Key terms: mark a term with `[[term]]` or `[[shown text|term]]`. Definitions live in `src/data/glossary.js`
+  (shared by all chapters); each page lists the terms it marks in its Key terms panel. Unknown terms fail the build.

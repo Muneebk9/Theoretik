@@ -8,17 +8,17 @@ status: draft
 updated: 2026-12-08
 ---
 
-## What the cross means
+## Reading a Fischer projection
 
-A **Fischer projection** is a flat shorthand for a chain of stereocenters, used a lot for sugars and amino acids. Each stereocenter is drawn as the crossing point of two lines, and the carbon itself is not written.
+A **[[Fischer projection]]** draws each stereocenter as a cross. The carbon sits where the lines cross.
 
-- **Horizontal** lines are bonds coming **toward** you (as if on wedges).
-- **Vertical** lines are bonds going **away** from you (as if on dashes).
-- The main carbon chain runs **vertically**, usually with the most oxidized carbon (C1) at the top.
+- **Horizontal** bonds → **toward** you (wedges).
+- **Vertical** bonds → **away** from you (dashes).
+- The carbon chain runs **top to bottom**.
 
 ```mol
-alt: (R)-glyceraldehyde drawn two ways: as a wedge and dash structure with CHO and CH2OH going back on dashes and H and OH coming forward on wedges, and as the equivalent Fischer projection cross.
-caption: The same molecule, (R)-glyceraldehyde, drawn with wedges and dashes (left) and as a Fischer projection (right).
+alt: (R)-glyceraldehyde drawn two ways: with wedges and dashes, and as the equivalent Fischer projection.
+caption: The same molecule, (R)-glyceraldehyde, with wedges and dashes (left) and as a Fischer projection (right).
 at c 0 0
 from t c 90 "CHO"
 from bt c -90 "CH2OH"
@@ -34,24 +34,24 @@ from fl f 180 "H"
 from fr f 0 "OH"
 ```
 
-**Rules for handling a Fischer projection without changing the molecule:**
+**Moves that keep the same molecule:**
 
-- Rotating the whole drawing by **180°** in the plane of the page is allowed.
-- Rotating it by **90°** is **not** allowed: it turns forward bonds into back bonds and inverts every stereocenter.
-- Swapping **two** groups on one stereocenter inverts it. Swapping twice puts it back.
+- Rotate the whole drawing **180°** ✓
+- Rotate it **90°** ✗ (inverts every stereocenter)
+- Swap **two** groups ✗ (inverts that stereocenter). Swap twice ✓
 
-**Assigning R and S directly:** rank the groups as usual. If group 4 is on a **vertical** line (pointing away), read 1 → 2 → 3 as drawn. If group 4 is on a **horizontal** line (pointing at you, the usual case for H), read 1 → 2 → 3 and **reverse** the answer. In the glyceraldehyde above, H is horizontal; OH → CHO → CH<sub>2</sub>OH runs counter-clockwise, so the stereocenter is *R*.
+**R/S straight from the cross:** group 4 on a **vertical** line → read as drawn. Group 4 on a **horizontal** line (the usual spot for H) → read 1 → 2 → 3 and **flip** it. Glyceraldehyde above: OH → CHO → CH<sub>2</sub>OH is counter-clockwise with H horizontal, so it is ***R***.
 
 ## Erythro and threo
 
-For a chain with two neighboring stereocenters that carry similar groups, two names describe the arrangement in a Fischer projection:
+For two neighboring stereocenters with similar groups:
 
-- **Erythro:** the similar groups are on the **same side** of the vertical line.
-- **Threo:** the similar groups are on **opposite sides**.
+- **[[Erythro]]**: similar groups on the **same side**.
+- **[[Threo]]**: similar groups on **opposite sides**.
 
 ```mol
-alt: Two Fischer projections of 3-chlorobutan-2-ol. In the erythro isomer the Cl and OH are both on the right. In the threo isomer the Cl is on the left and the OH on the right.
-caption: 3-Chlorobutan-2-ol. Erythro (left): Cl and OH on the same side. Threo (right): opposite sides.
+alt: Two Fischer projections of 3-chlorobutan-2-ol. Erythro: Cl and OH both on the right. Threo: Cl on the left and OH on the right.
+caption: 3-Chlorobutan-2-ol: erythro (same side) and threo (opposite sides).
 at p1 0 0.5
 from pt p1 90 "CH3"
 from pl1 p1 180 "H"
@@ -60,7 +60,8 @@ from p2 p1 -90
 from pl2 p2 180 "H"
 from pr2 p2 0 "OH"
 from pb p2 -90 "CH3"
-text 0 -2.15 "erythro" cap
+color pr1 pr2
+text 0 -2.1 "erythro" cap
 origin 4 0
 at q1 0 0.5
 from qt q1 90 "CH3"
@@ -70,24 +71,45 @@ from q2 q1 -90
 from ql2 q2 180 "H"
 from qr2 q2 0 "OH"
 from qb q2 -90 "CH3"
-text 0 -2.15 "threo" cap
+color ql1 qr2
+text 0 -2.1 "threo" cap
 ```
 
-When the two stereocenters carry *identical* sets of groups (as in 2,3-dibromobutane), the erythro form is the meso compound and the threo form is the chiral pair.
+If both stereocenters carry the **same** groups (like 2,3-dibromobutane), erythro = **meso** and threo = **chiral**.
 
-## From bond-line drawing to Fischer projection: summits and valleys
+## Bond-line → Fischer: summits and valleys
 
-Converting a zigzag drawing into a Fischer projection by mentally rotating the molecule is slow and easy to get wrong. With the zigzag chain drawn left to right, a shortcut does it in one pass:
-
-1. The **left end** of the zigzag goes to the **bottom** of the Fischer projection and the **right end** goes to the **top**.
-2. Each stereocenter in the chain sits either at a **summit** (a peak of the zigzag) or in a **valley** (a low point).
-3. At a **summit**: a group on a **wedge** goes to the **right** of the Fischer line, and a group on a **dash** goes to the **left**.
-4. In a **valley**: it's the other way round. A **wedge** goes to the **left** and a **dash** goes to the **right**.
-5. The H on each stereocenter (usually not drawn) takes the remaining side.
+Picture the zigzag chain as a row of mountains.
 
 ```mol
-alt: 3-Chlorobutan-2-ol as a zigzag with the OH on a wedge at a summit and the Cl on a wedge in a valley, converted to a Fischer projection with Cl on the left of the upper carbon and OH on the right of the lower carbon.
-caption: C2 sits on a summit, so its wedged OH goes right. C3 sits in a valley, so its wedged Cl goes left. The left end (C1) is at the bottom. The result is the threo isomer.
+alt: A zigzag chain drawn as a row of shaded mountains. The peaks are labelled summit and the low point between them is labelled valley.
+caption: Every carbon on a peak is a summit. Every carbon at a low point is a valley.
+poly 0 0 1.3 0.75 2.6 0 3.9 0.75 5.2 0 5.2 -0.8 0 -0.8
+at a 0 0
+from b a 30 1.5
+from c b -30 1.5
+from d c 30 1.5
+from e d -30 1.5
+text 1.3 1.15 "summit" bold
+text 3.9 1.15 "summit" bold
+text 2.6 -0.4 "valley" bold
+```
+
+**The rule:**
+
+1. **Left** end of the chain → **bottom** of the Fischer projection. **Right** end → **top**.
+2. Put each stereocenter's groups on the side the table gives:
+
+| | Wedge goes | Dash goes |
+|---|---|---|
+| **[[Summit]]** | right | left |
+| **[[Valley]]** | left | right |
+
+3. H fills the empty side.
+
+```mol
+alt: 3-Chlorobutan-2-ol as a zigzag with OH on a wedge at the summit C2 and Cl on a wedge at the valley C3, converted to a Fischer projection: C4 at the top, then Cl on the left of C3, then OH on the right of C2, then C1 at the bottom.
+caption: C2 is a summit, so its wedged OH goes right. C3 is a valley, so its wedged Cl goes left. The left end (C1) goes to the bottom.
 at a 0 0
 from b a 30
 from c b -30
@@ -95,9 +117,12 @@ from d c 30
 from o b 90 "OH"
 from cl c -90 "Cl"
 bond b>o c>cl
-text 0.866 -0.35 "summit" cap
-text 1.732 0.75 "valley" cap
-arrow 3.2 0 4.4 0
+color o cl
+text -0.05 -0.4 "C1" num
+text 0.866 0.08 "C2" num
+text 1.732 0.42 "C3" num
+text 2.75 0.85 "C4" num
+arrow 3.3 0 4.4 0
 origin 6 0
 at q1 0 0.5
 from qt q1 90 "CH3"
@@ -107,6 +132,11 @@ from q2 q1 -90
 from ql2 q2 180 "H"
 from qr2 q2 0 "OH"
 from qb q2 -90 "CH3"
+color ql1 qr2
+text 2.0 1.5 "C4" num start
+text 2.0 0.5 "C3 · valley" num start
+text 2.0 -0.5 "C2 · summit" num start
+text 2.0 -1.5 "C1" num start
 ```
 
-You can check any conversion by assigning *R*/*S* in both drawings: every stereocenter should get the same label. Here C2 is *R* and C3 is *R* in both.
+Check it: both drawings give (2*R*,3*R*), and the result is the threo isomer.

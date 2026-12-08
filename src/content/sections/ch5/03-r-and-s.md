@@ -8,53 +8,15 @@ status: draft
 updated: 2026-12-08
 ---
 
-## Why we need labels
+## The three steps
 
-"The OH is on a wedge" describes a drawing, not a molecule: rotate the drawing and the wedge becomes a dash. The **Cahn–Ingold–Prelog (CIP) system** gives every stereocenter a label, ***R*** (from Latin *rectus*, right) or ***S*** (*sinister*, left), that stays the same however the molecule is drawn or turned.
-
-## Step 1: rank the four groups
-
-Give each group on the stereocenter a priority from 1 (highest) to 4 (lowest).
-
-**Rule A: look at the atoms bonded directly to the stereocenter. Higher atomic number wins.**
-
-Some common atoms, from highest to lowest: I > Br > Cl > S > F > O > N > C > H.
-
-**Rule B: if two of those atoms are the same, move outward and compare what they are attached to.**
-
-For each tied atom, list the three atoms attached to it (not counting the path you came from), from highest to lowest. Then compare the two lists one atom at a time. The first difference decides.
-
-> Example: –CH<sub>2</sub>OH vs. –CH(CH<sub>3</sub>)<sub>2</sub>. Both start with C, a tie. Now list each carbon's substituents: –CH<sub>2</sub>OH gives **(O, H, H)**; –CH(CH<sub>3</sub>)<sub>2</sub> gives **(C, C, H)**. Compare the first entries: O beats C, so –CH<sub>2</sub>OH wins, even though the isopropyl group has more carbons. One higher atom beats any number of lower ones.
-
-If the lists are still identical, keep moving outward along the highest-ranked branches until something differs.
-
-**Rule C: isotopes.** When two atoms have the same atomic number, the one with the **higher mass number** ranks higher: deuterium (²H) beats ordinary hydrogen (¹H), and ¹³C beats ¹²C.
-
-**Rule D: multiple bonds.** Treat a double bond as if each atom were bonded to *two* copies of its partner, and a triple bond as three copies.
-
-| Group | Counts as | Substituent list on the first carbon |
-|---|---|---|
-| –CH=O (aldehyde) | C bonded to O, O, H | (O, O, H) |
-| –CH=CH<sub>2</sub> (vinyl) | C bonded to C, C, H | (C, C, H) |
-| –C≡CH (ethynyl) | C bonded to C, C, C | (C, C, C) |
-| –C≡N (nitrile) | C bonded to N, N, N | (N, N, N) |
-
-So –CH=O outranks –CH<sub>2</sub>OH, whose list is only (O, H, H).
-
-## Step 2: point the lowest priority away from you
-
-Turn the molecule (on paper or in your head) so that **group 4 points straight back**, away from you, on a dash.
-
-## Step 3: trace 1 → 2 → 3
-
-Follow the path from group 1 to group 2 to group 3, skipping group 4.
-
-- **Clockwise:** the stereocenter is ***R***.
-- **Counter-clockwise:** the stereocenter is ***S***.
+1. **Rank** the four groups on the stereocenter, 1 (highest) to 4 (lowest), by [[CIP priority]].
+2. **Point group 4 away** from you (on a dash).
+3. **Trace 1 → 2 → 3.** Clockwise = **[[R|R configuration]]**. Counter-clockwise = **[[S|S configuration]]**.
 
 ```mol
-alt: (R)-butan-2-ol drawn with the OH on a wedge and the H on a dash, with priority numbers: OH 1, ethyl carbon 2, methyl carbon 3, H 4.
-caption: (R)-Butan-2-ol. OH (1) beats the two carbons; ethyl (2) beats methyl (3) at the next atom out, since its list is (C, H, H) against (H, H, H). H (4) is already on the dash, and 1 → 2 → 3 runs clockwise: R.
+alt: (R)-butan-2-ol with priorities: OH 1, ethyl carbon 2, methyl carbon 3, H 4 on a dash. A curved arrow runs clockwise from 1 to 2 to 3.
+caption: (R)-Butan-2-ol. H (4) is on the dash. 1 → 2 → 3 runs clockwise, so it is R.
 at a 0 0
 from b a 30
 from c b -30
@@ -62,28 +24,95 @@ from d c 30
 from o b 65 "OH"
 from h b 115 0.85 "H"
 bond b>o b:h
+arc 0.866 0.5 0.5 40 -140
 text 2.05 1.42 "1" num
 text 2.0 -0.35 "2" num
 text -0.25 -0.35 "3" num
 text 0.12 1.3 "4" num
+text 3.4 0.25 "= R" bold
 ```
 
-## Shortcuts when group 4 is not in the back
+## Step 1: ranking the groups
 
-You do not have to redraw the molecule every time.
+**Rule 1: higher atomic number wins** (look only at the atoms attached directly to the stereocenter).
 
-- **Group 4 on a wedge (pointing at you):** read 1 → 2 → 3 as drawn, then **reverse** the answer. Clockwise means *S*, counter-clockwise means *R*.
-- **Swapping any two groups inverts the stereocenter.** Swap group 4 with whatever is on the dash, read the label, then flip it back.
-- **Use the mirror image.** If the molecule is awkward to rotate, draw its mirror image instead, assign that, and give the original the opposite label. A stereocenter that is *R* in one enantiomer is always *S* in the other.
+<div class="formula">I &gt; Br &gt; Cl &gt; S &gt; F &gt; O &gt; N &gt; C &gt; H</div>
 
-## Comparing molecules with more than one stereocenter
+**Rule 2: tie? Move one atom out.** List the three atoms on each tied atom, highest first, and compare the lists entry by entry. The first difference wins.
 
-Once every stereocenter has a label, the relationship between two stereoisomers falls out directly (number the atoms the same way in both):
+```mol
+alt: Two groups attached to a stereocenter (shown as a dot). Left: CH2OH, whose carbon carries O, H, H, circled. Right: CH(CH3)2, whose carbon carries C, C, H, circled. O beats C at the first entry, so CH2OH ranks higher.
+caption: Both groups start with C (a tie), so compare what each carbon carries. The first entries are O vs. C, and O wins. –CH<sub>2</sub>OH outranks –CH(CH<sub>3</sub>)<sub>2</sub>, even with fewer carbons.
+at s1 0 0
+dot s1
+from c1 s1 0 "C"
+from o1 c1 90 "OH"
+from ha c1 0 "H"
+from hb c1 -90 "H"
+mark o1 ha hb
+text 1.25 -1.75 "(O, H, H)" bold
+text 1.25 -2.25 "–CH₂OH" cap
+text 3.05 -1.75 "vs." cap
+text 3.05 -2.95 "first entries: O > C, so –CH₂OH ranks higher" bold
+origin 4.6 0
+at s2 0 0
+dot s2
+from c2 s2 0 "C"
+from x1 c2 90 "CH3"
+from x2 c2 0 "CH3"
+from hc c2 -90 "H"
+mark x1 x2 hc
+text 1.25 -1.75 "(C, C, H)" bold
+text 1.25 -2.25 "–CH(CH₃)₂" cap
+```
+
+Still tied? Keep moving outward along the highest-ranked branch.
+
+**Rule 3: isotopes.** Same element? Higher mass wins: D (²H) > H.
+
+**Rule 4: double and triple bonds count twice or three times.** Pretend each end of a double bond carries an extra copy of the atom at the other end.
+
+```mol
+alt: An aldehyde group CH=O attached to a stereocenter is treated as a carbon carrying O, a duplicate O, and H.
+caption: –CH=O is ranked as a carbon carrying (O, O, H). The violet (O) is the duplicate.
+at s1 0 0
+dot s1
+from c1 s1 0 "C"
+from o1 c1 60 "O"
+from h1 c1 -60 "H"
+bond c1=o1
+arrow 2.1 0 3.2 0
+text 2.65 0.35 "counts as" cap
+origin 3.8 0
+at s2 0 0
+dot s2
+from c2 s2 0 "C"
+from o2 c2 60 "O"
+from o3 c2 0 "(O)"
+from h2 c2 -60 "H"
+color o3
+text 1.25 -1.5 "(O, O, H)" bold
+```
+
+| Group | Ranked as | List |
+|---|---|---|
+| –CH=O | C with O, O, H | (O, O, H) |
+| –CH=CH<sub>2</sub> | C with C, C, H | (C, C, H) |
+| –C≡CH | C with C, C, C | (C, C, C) |
+| –C≡N | C with N, N, N | (N, N, N) |
+
+## When group 4 isn't on a dash
+
+- **Group 4 on a wedge** (toward you): read 1 → 2 → 3, then **flip** the answer.
+- **Swap any two groups** and the label flips. Swap 4 onto the dash, read it, flip back.
+- **Draw the mirror image**, assign it, and give the original the **opposite** label.
+
+## Comparing two molecules by their labels
 
 | Labels | Relationship | Example |
 |---|---|---|
-| Every stereocenter is inverted | Enantiomers | (2*R*,3*R*) and (2*S*,3*S*) |
-| Some stereocenters are inverted, at least one is the same | Diastereomers | (2*R*,3*R*) and (2*R*,3*S*) |
-| Every label is the same | The same compound | (2*R*,3*S*) and (2*R*,3*S*) |
+| **All** stereocenters flipped | [[enantiomers]] | (2*R*,3*R*) vs. (2*S*,3*S*) |
+| **Some** flipped, some kept | [[diastereomers]] | (2*R*,3*R*) vs. (2*R*,3*S*) |
+| **None** flipped | same compound | (2*R*,3*S*) vs. (2*R*,3*S*) |
 
-Careful with meso compounds: for a meso compound such as (2*R*,3*S*)-2,3-dibromobutane, the "enantiomer" (2*S*,3*R*) turns out to be the same molecule, because of its internal mirror plane.
+Watch for meso compounds: (2*R*,3*S*)-2,3-dibromobutane and its "enantiomer" (2*S*,3*R*) are the same molecule.

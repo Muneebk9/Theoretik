@@ -8,70 +8,114 @@ status: draft
 updated: 2026-12-08
 ---
 
-## Same formula, different molecule
-
-**Isomers** are different compounds that share the same molecular formula. That is the widest possible definition: if two structures have the same atoms in the same numbers but are not the same compound, they are isomers. Everything in this chapter is about sorting isomers into more specific families.
-
-The first question to ask is always: *are the atoms connected in the same order?*
-
-- If the connectivity is different, the compounds are **constitutional isomers** (also called structural isomers).
-- If the connectivity is the same and only the arrangement of the atoms in space differs, they are **stereoisomers**.
+## The family tree
 
 ```mol
-alt: Ethanol and dimethyl ether, both C2H6O. Ethanol has a C–C–O chain ending in OH; dimethyl ether has an oxygen between two carbons.
-caption: Both are C<sub>2</sub>H<sub>6</sub>O. The oxygen is bonded to a different set of atoms, so these are constitutional isomers.
+alt: Family tree of isomers. Isomers split into constitutional isomers and stereoisomers. Stereoisomers split into configurational isomers and conformers. Configurational isomers split into enantiomers and diastereomers.
+text 3 0 "Isomers" bold
+line 3 -0.3 3 -0.6
+line 0.6 -0.6 5.4 -0.6
+line 0.6 -0.6 0.6 -0.9
+line 5.4 -0.6 5.4 -0.9
+text 0.6 -1.2 "Constitutional isomers" bold
+text 5.4 -1.2 "Stereoisomers" bold
+line 5.4 -1.5 5.4 -1.8
+line 3.9 -1.8 6.9 -1.8
+line 3.9 -1.8 3.9 -2.1
+line 6.9 -1.8 6.9 -2.1
+text 3.9 -2.4 "Configurational" bold
+text 6.9 -2.4 "Conformers" bold
+line 3.9 -2.7 3.9 -3.0
+line 2.6 -3.0 5.2 -3.0
+line 2.6 -3.0 2.6 -3.3
+line 5.2 -3.0 5.2 -3.3
+text 2.6 -3.6 "Enantiomers" bold
+text 5.2 -3.6 "Diastereomers" bold
+```
+
+- **[[Isomers]]**: different compounds, **same molecular formula**.
+- **[[Constitutional isomers]]**: atoms connected in a **different order**.
+- **[[Stereoisomers]]**: **same connections**, different arrangement **in space**.
+  - **[[Conformers]]**: interconvert by **rotating a single bond**. Same compound, different shape.
+  - **[[Configurational isomers]]**: interconvert only by **breaking a bond**. Different compounds.
+    - **[[Enantiomers]]**: **mirror images**, not superimposable.
+    - **[[Diastereomers]]**: **not** mirror images.
+
+## Examples
+
+**Constitutional isomers:** same formula, different connections.
+
+```mol
+alt: Ethanol and dimethyl ether, both C2H6O.
+caption: Both C<sub>2</sub>H<sub>6</sub>O. In ethanol O is on the end of the chain; in dimethyl ether it sits between the carbons.
 at a 0 0
 from b a 30
 from o b -30 "OH"
-text 0.85 -1.05 "ethanol" cap
+text 0.85 -1.0 "ethanol" cap
 origin 4 0
 at c 0 0
 from o2 c 30 "O"
 from d o2 -30
-text 0.85 -1.05 "dimethyl ether" cap
+text 0.85 -1.0 "dimethyl ether" cap
 ```
 
+**Conformers:** same molecule, turned around a single bond.
+
 ```mol
-alt: cis- and trans-1,2-dimethylcyclohexane. In the cis isomer both methyl groups are on wedges; in the trans isomer one is on a wedge and the other on a dash.
-caption: Same atoms, same connections, but the methyl groups point to the same face of the ring (cis) or opposite faces (trans). These are stereoisomers.
+alt: Two Newman projections of butane looking down the C2–C3 bond. Left, anti: the two methyl groups are 180 degrees apart. Right, gauche: they are 60 degrees apart.
+caption: Butane viewed down the C2–C3 bond. Rotating the back carbon by 120° turns anti into gauche. No bond breaks.
+at f 0 0
+from f1 f 90 0.95 "CH3"
+from f2 f 210 0.95 "H"
+from f3 f 330 0.95 "H"
+circle 0 0 0.45
+at k1 0 -0.45
+from kk1 k1 270 0.5 "CH3"
+at k2 0.39 0.225
+from kk2 k2 30 0.5 "H"
+at k3 -0.39 0.225
+from kk3 k3 150 0.5 "H"
+text 0 -1.65 "anti" cap
+origin 4.2 0
+at g 0 0
+from g1 g 90 0.95 "CH3"
+from g2 g 210 0.95 "H"
+from g3 g 330 0.95 "H"
+circle 0 0 0.45
+at m1 0 -0.45
+from mm1 m1 270 0.5 "H"
+at m2 0.39 0.225
+from mm2 m2 30 0.5 "CH3"
+at m3 -0.39 0.225
+from mm3 m3 150 0.5 "H"
+text 0 -1.65 "gauche" cap
+```
+
+**Configurational isomers:** a bond would have to break to swap them.
+
+```mol
+alt: cis- and trans-1,2-dimethylcyclohexane. In cis both methyls are on wedges; in trans one is on a wedge and one on a dash.
+caption: cis and trans 1,2-dimethylcyclohexane. No rotation moves a methyl to the other face of the ring. They are not mirror images, so they are diastereomers.
 ring r 0 0 6 90
 from m1 r1 90
 from m2 r2 30
 bond r1>m1 r2>m2
-text 0 -1.75 "cis" cap
+text 0 -1.6 "cis" cap
 origin 4.2 0
 ring s 0 0 6 90
 from n1 s1 90
 from n2 s2 30
 bond s1>n1 s2:n2
-text 0 -1.75 "trans" cap
+text 0 -1.6 "trans" cap
 ```
 
-A quick way to tell the two apart: try to name both structures. Constitutional isomers have different parent names or locants (ethanol vs. methoxymethane). Stereoisomers have the same name apart from a stereo descriptor such as *cis/trans*, *R/S* or *E/Z*.
+## Quick test
 
-## Two kinds of stereoisomers
-
-Stereoisomers split again, depending on what it would take to turn one into the other.
-
-- **Conformers** (conformational isomers) interconvert just by rotating around single bonds. No bond is broken, and at room temperature the rotation is fast, so conformers are different shapes of the *same* compound. The staggered and eclipsed forms of butane from Chapter 4 are conformers, and so are the two chairs of a cyclohexane.
-- **Configurational isomers** can only be interconverted by *breaking* a bond and re-forming it. Rotation is not enough. They are genuinely different compounds that can be separated and stored in different bottles. The cis and trans dimethylcyclohexanes above are configurational isomers: no amount of rotation moves a methyl group from the top face of the ring to the bottom.
-
-## Enantiomers and diastereomers
-
-Configurational isomers come in two kinds, and the test is the mirror.
-
-- **Enantiomers** are mirror images of each other that cannot be superimposed, like a left and a right hand.
-- **Diastereomers** are configurational isomers that are *not* mirror images of each other.
-
-Every pair of configurational isomers is one or the other. There is no third option, which makes the question "are these enantiomers or diastereomers?" a simple yes/no test: draw the mirror image of one and see whether it is the other.
-
-## The family tree
-
-| Question | Yes | No |
+| Ask | Yes | No |
 |---|---|---|
-| Same molecular formula? | Isomers | Not isomers |
-| Same connectivity? | Stereoisomers | Constitutional isomers |
-| Interconvert by bond rotation alone? | Conformers | Configurational isomers |
-| Non-superimposable mirror images? | Enantiomers | Diastereomers |
+| Same formula? | isomers | not isomers |
+| Same connections? | stereoisomers | constitutional isomers |
+| Just a bond rotation apart? | conformers | configurational isomers |
+| Mirror images? | enantiomers | diastereomers |
 
-Work down the table from the top. A "No" in any of the first three rows gives you the answer; if you get all the way to the last row, that row decides between enantiomers and diastereomers. Section 3 shows a faster shortcut for molecules with stereocenters: compare their *R* and *S* labels.
+> Shortcut: constitutional isomers have **different names**. Stereoisomers share a name except for a descriptor (*cis/trans*, *R/S*, *E/Z*).

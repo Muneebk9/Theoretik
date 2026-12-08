@@ -27,6 +27,7 @@ const sections = defineCollection({
     slug: z.string(),                 // URL part, e.g. "r-and-s"
     title: z.string(),
     summary: z.string(),              // one line, shown in the chapter's section list
+    terms: z.array(z.string()).default([]), // extra glossary keys for Key terms (terms marked [[like this]] are added automatically)
     status: z.enum(['draft', 'reviewed']).default('draft'),
     updated: z.coerce.date().optional(),
   }),

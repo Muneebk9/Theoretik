@@ -8,26 +8,27 @@ status: draft
 updated: 2026-12-08
 ---
 
-## Double bonds are stereo too
+## Why E/Z?
 
-A C=C double bond can't rotate, so the groups on each end are locked on one side or the other. When **each** alkene carbon carries two **different** groups, the alkene has two stereoisomers, and they are diastereomers (not mirror images).
+A C=C can't rotate, so an alkene with **two different groups on each carbon** has two stereoisomers (they are diastereomers).
 
-**Cis** and **trans** work when the alkene is disubstituted, one group and one H on each carbon: *cis* if the two non-H groups are on the same side, *trans* if they are on opposite sides. With three or four substituents, "same side as what?" has no clear answer. The **E/Z** system always works.
+- ***cis / trans***: only works for **disubstituted** alkenes (one H on each carbon).
+- ***E / Z***: **always** works.
 
-- ***Z*** (German *zusammen*, together): the two higher-priority groups are on the **same** side.
-- ***E*** (German *entgegen*, opposite): the two higher-priority groups are on **opposite** sides.
+| Label | Priority-1 groups are… | From German |
+|---|---|---|
+| **[[Z|Z alkene]]** | on the **same** side | *zusammen*, together |
+| **[[E|E alkene]]** | on **opposite** sides | *entgegen*, opposite |
 
-## How to assign E or Z
+## How to assign it
 
-1. Look at **one** alkene carbon. Rank its two groups with the CIP rules from Section 3 (higher atomic number first, then move outward to break ties). Call the winner priority 1.
-2. Do the same, separately, for the **other** alkene carbon.
-3. Compare where the two priority-1 groups sit. Same side: *Z*. Opposite sides: *E*.
-
-The two carbons are ranked **independently**. You never compare a group on one carbon with a group on the other.
+1. On the **left** alkene carbon, rank its two groups ([[CIP rules|CIP priority]]). Mark the winner **1**.
+2. Do the same on the **right** alkene carbon, **on its own**.
+3. Both **1**s on the same side → ***Z***. Opposite sides → ***E***.
 
 ```mol
-alt: (Z)- and (E)-3-methylpent-2-ene. In the Z isomer the methyl on C2 and the ethyl on C3 are on the same side; in the E isomer they are on opposite sides.
-caption: 3-Methylpent-2-ene. On C2, CH<sub>3</sub> beats H. On C3, ethyl beats methyl at the second atom out. Priority-1 groups on the same side: Z (left). Opposite sides: E (right).
+alt: (Z)- and (E)-3-methylpent-2-ene with priority numbers. On C2, CH3 is 1. On C3, ethyl is 1 and methyl is 2. In Z both priority-1 groups are up; in E one is up and one is down.
+caption: 3-Methylpent-2-ene. On C2, CH<sub>3</sub> beats H. On C3, ethyl beats methyl (one atom further out, C beats H).
 at c2 0 0
 at c3 1 0
 bond c2=c3
@@ -38,8 +39,8 @@ from m c3 -60
 text -0.75 1.1 "1" num
 text 1.95 1.2 "1" num
 text 1.95 -1.0 "2" num
-text 0.5 -1.35 "(Z)" cap
-origin 4.6 0
+text 0.5 -1.4 "Z: 1s on the same side" cap
+origin 4.8 0
 at e2 0 0
 at e3 1 0
 bond e2=e3
@@ -50,12 +51,14 @@ from e5 e4 0
 text -0.75 1.1 "1" num
 text 1.95 1.0 "2" num
 text 1.95 -1.2 "1" num
-text 0.5 -1.35 "(E)" cap
+text 0.5 -1.4 "E: 1s on opposite sides" cap
 ```
 
-*E* is not always *trans*, and *Z* is not always *cis*. The labels come from priorities, not from the main chain, so in a trisubstituted alkene the main chain can run *trans* while the label is *Z*. When a name includes the descriptor, put it in parentheses at the front: (*E*)-3-methylpent-2-ene.
+- Never compare a group on one carbon with a group on the other.
+- *E* ≠ always *trans*, *Z* ≠ always *cis*. The label follows priorities, not the main chain.
+- Written in parentheses at the front: (*E*)-3-methylpent-2-ene.
 
 ## Rings and double bonds
 
-- In small rings, the ring atoms on a double bond have to be *cis* to each other. A *trans* double bond only becomes possible in rings of about **eight** carbons or more, so cyclohexene and cyclopentene exist only as the *cis* (*Z*) form and no *E*/*Z* label is needed.
-- **Bredt's rule:** in a bridged bicyclic compound, a bridgehead carbon cannot be part of a double bond unless the rings are large (one ring of at least about eight atoms). The bridgehead geometry can't become flat, so the p orbitals can't overlap.
+- Rings smaller than about **8 carbons** can only hold a *cis* (*Z*) double bond. Cyclohexene needs no *E*/*Z* label.
+- **[[Bredt’s rule]]**: a bridgehead carbon of a small bicyclic ring can't be part of a double bond, because the bridgehead can't become flat. Rings of about 8 or more atoms are the exception.
