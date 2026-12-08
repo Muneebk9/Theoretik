@@ -1,9 +1,9 @@
-/* Remark plugin: turns [[term]] / [[shown text|term]] in Markdown into glossary links, and records the
+/* Remark plugin: turns [[term]] / [[shown text|term]] in Markdown into glossary links (_{x} in shown text is a subscript), and records the
    terms a page uses (in order) as frontmatter.termsUsed for its "Key terms" panel. Unknown terms fail the build. */
 import { GLOSSARY, termKey } from '../data/glossary.js';
 
 const RE = /\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g;
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/_\{([^}]*)\}/g, '<sub>$1</sub>'); // S_{N}1 -> S<sub>N</sub>1
 
 export default function remarkTerms() {
   return (tree, file) => {
