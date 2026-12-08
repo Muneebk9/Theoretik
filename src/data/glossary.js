@@ -140,5 +140,13 @@ export const GLOSSARY = {
   'anti-periplanar': { term: 'Anti-periplanar', def: 'Two bonds in the same plane but pointing in opposite directions (180° apart). Required between H and the leaving group in E2.' },
   'stereospecific': { term: 'Stereospecific', def: 'A reaction where each stereoisomer of the starting material gives one specific stereoisomer of the product.' },
   'zaitsev-rule': { term: 'Zaitsev rule', def: 'In elimination, the major product is usually the most substituted (most stable) alkene. Bulky bases give more of the less substituted Hofmann product.' },
+  // Ch 8
+  'markovnikov-rule': { term: "Markovnikov's rule", def: 'In an addition, the more stable carbocation forms, so the nucleophile ends up on the more substituted carbon.' },
+  'anti-markovnikov': { term: 'Anti-Markovnikov', def: 'The nucleophile (e.g. Br or OH) ends up on the less substituted carbon of the former C=C.' },
+  'syn-addition': { term: 'Syn addition', def: 'Both new groups add to the same face of the C=C.' },
+  'anti-addition': { term: 'Anti addition', def: 'The two new groups add to opposite faces of the C=C.' },
+  'halonium-ion': { term: 'Halonium ion', def: 'A three-membered ring with a positive halogen (bromonium, chloronium) bridging two carbons. It forces anti addition.' },
+  'halohydrin': { term: 'Halohydrin', def: 'A compound with a halogen and an OH on neighboring carbons.' },
+  'epoxide': { term: 'Epoxide', def: 'A three-membered ring containing one oxygen and two carbons. Strained and reactive.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

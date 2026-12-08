@@ -16,3 +16,4 @@ Each chapter page lists its sections; each section is its own page at `/learn/<c
   Inside a table write `[[shown\|key]]` (escaped pipe). Term marks do not work inside ```mol captions.
 - Write ≈ for "about", never ~ (a single ~ can turn into strikethrough).
 - In a term mark, `_{x}` in the shown text becomes a subscript: `[[S_{N}1|sn1]]`.
+- Changed a remark/rehype plugin or mol.js and the pages did not change? Astro caches rendered Markdown in node_modules/.astro/data-store.json. Delete that file and build again.
