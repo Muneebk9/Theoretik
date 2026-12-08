@@ -243,5 +243,8 @@ export const GLOSSARY = {
   'enamine': { term: 'Enamine', def: 'An amine N attached to a C=C, made from an aldehyde or ketone and a 2° amine with acid catalysis.' },
   'lactone': { term: 'Lactone', def: 'A cyclic ester. Baeyer–Villiger oxidation of a cyclic ketone gives one.' },
   'migratory-aptitude': { term: 'Migratory aptitude', def: 'How readily a group moves in a rearrangement. In Baeyer–Villiger: H > 3° > 2° > phenyl > 1° > methyl.' },
+  'carboxyl-group': { term: 'Carboxyl group', def: 'A C=O carbon that also carries a heteroatom group Z (Cl, OCOR, OR, OH, NR<sub>2</sub>). Found in acids and their derivatives.' },
+  'saponification': { term: 'Saponification', def: 'Hydrolysis of an ester with hydroxide (NaOH, H<sub>2</sub>O), followed by acid, to give a carboxylic acid and an alcohol.' },
+  'lactam': { term: 'Lactam', def: 'A cyclic amide.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
