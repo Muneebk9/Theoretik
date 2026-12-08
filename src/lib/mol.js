@@ -1,0 +1,166 @@
+/* Theoretik structure drawer: turns a small text spec into an inline SVG skeletal structure.
+   Used at build time by the ```mol code blocks in lesson sections (see remark-mol.js).
+   Proportions follow the Theoretik drawing rules (fractions of bond length B, ACS-based):
+   atom labels 0.46B, bonds stop ~0.1B short of labels, double bonds 0.18B apart,
+   wedges widen to 0.14B, hashes ~0.17B apart. Rings are flat polygons, never chairs.
+   Wedge = bond toward the viewer, hash = bond away from the viewer.
+
+   Spec, one command per line (coordinates in bond lengths, y points up, angles in degrees, 0 = right):
+     alt: text read to screen readers          caption: text shown under the figure
+     at NAME X Y ["LABEL"]                     place an atom
+     from NAME REF ANGLE [LENGTH] ["LABEL"]    place an atom bonded from REF (adds a single bond)
+     ring PREFIX CX CY N [START_ANGLE]         flat N-ring, atoms PREFIX1..PREFIXn, bonds added
+     bond A-B  A=B  A=B+  A=B-  A=B|  A#B  A>B (wedge, narrow at A)  A:B (hash, narrow at A)  A~B (plain, no trim)
+     text X Y "TEXT" [num|cap|bold|start|end]  annotation
+     arrow X1 Y1 X2 Y2 [both]                  reaction / relation arrow
+     line X1 Y1 X2 Y2 [dash]                   plain line (mirror planes, Fischer frames)
+     origin X Y                                shift all later coordinates (to place several molecules)
+   Labels: digits become subscripts (CH3, H2O). The label is centred on its first non-H element symbol,
+   so write "OH" for a bond coming from the left and "HO" for one from the right. */
+
+const B = 40;                       // bond length in SVG units
+const LW = 0.042 * B;               // line width (ACS 0.6 pt on a 14.4 pt bond)
+const FS = 0.46 * B;                // atom label size
+const TRIM = 0.27 * B;              // bond end clearance at a labelled atom
+const DBL = 0.18 * B;               // double bond spacing
+const WEDGE = 0.14 * B;             // wedge / hash end width
+const HASH_GAP = 0.17 * B;
+const SHORT = 0.11 * B;             // inner double-bond line shortening
+
+const W = { // Arial advance widths (em) for label layout
+  A: .667, B: .667, C: .722, D: .722, E: .667, F: .611, G: .778, H: .722, I: .278, K: .667, L: .556, M: .833, N: .722,
+  O: .778, P: .667, R: .722, S: .667, T: .611, X: .667, Y: .667, Z: .611,
+  a: .556, e: .556, h: .556, i: .222, l: .222, n: .556, o: .556, r: .333, s: .5, t: .278, u: .556, '+': .584, '−': .584, '-': .333,
+};
+const cw = (ch, sub) => (W[ch] ?? (/\d/.test(ch) ? .556 : .6)) * (sub ? 0.7 : 1);
+const f = (n) => Math.round(n * 10) / 10;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function tokenize(line) {
+  const out = []; const re = /"([^"]*)"|(\S+)/g; let m;
+  while ((m = re.exec(line))) out.push(m[1] !== undefined ? { q: m[1] } : m[2]);
+  return out;
+}
+
+export function renderMol(src) {
+  const atoms = {}; const order = []; const bonds = new Map(); const texts = []; const arrows = []; const lines = [];
+  const rings = []; let alt = ''; let caption = ''; let ox = 0, oy = 0;
+  const key = (a, b) => (a < b ? `${a}|${b}` : `${b}|${a}`);
+  const addAtom = (n, x, y, label) => { if (atoms[n]) throw new Error(`mol: atom ${n} defined twice`); atoms[n] = { n, x, y, label: label || '' }; order.push(n); };
+  const need = (n) => { if (!atoms[n]) throw new Error(`mol: unknown atom "${n}"`); return atoms[n]; };
+  const setBond = (a, b, type, side) => { need(a); need(b); bonds.set(key(a, b), { a, b, type, side }); };
+
+  for (const raw of src.split('\n')) {
+    const line = raw.replace(/\s*\/\/.*$/, '').trim(); // "// comment" to end of line
+    if (!line) continue;
+    if (/^alt:/i.test(line)) { alt = line.slice(4).trim(); continue; }
+    if (/^caption:/i.test(line)) { caption = line.slice(8).trim(); continue; }
+    const t = tokenize(line); const cmd = t[0];
+    const lab = () => { const q = t.find((x) => typeof x === 'object'); return q ? q.q : ''; };
+    const nums = t.slice(1).filter((x) => typeof x === 'string');
+    if (cmd === 'origin') { ox = +nums[0]; oy = +nums[1]; }
+    else if (cmd === 'at') addAtom(nums[0], ox + +nums[1], oy + +nums[2], lab());
+    else if (cmd === 'from') {
+      const [n, ref, ang, len] = nums; const r = need(ref); const L = len !== undefined ? +len : 1; const a = (+ang * Math.PI) / 180;
+      addAtom(n, r.x + L * Math.cos(a), r.y + L * Math.sin(a), lab()); setBond(ref, n, '-');
+    } else if (cmd === 'ring') {
+      const [p, cx, cy, nn, st] = nums; const N = +nn; const R = 1 / (2 * Math.sin(Math.PI / N));
+      const s0 = st !== undefined ? +st : 90; const names = [];
+      for (let i = 0; i < N; i++) { const a = ((s0 - (360 / N) * i) * Math.PI) / 180; const n = `${p}${i + 1}`; addAtom(n, ox + +cx + R * Math.cos(a), oy + +cy + R * Math.sin(a), ''); names.push(n); }
+      names.forEach((n, i) => setBond(n, names[(i + 1) % N], '-'));
+      rings.push({ names, cx: ox + +cx, cy: oy + +cy });
+    } else if (cmd === 'bond') {
+      for (const spec of t.slice(1)) {
+        const m = /^([^-=#>:~]+)([-=#>:~])([^+\-|]+)([+\-|]?)$/.exec(spec);
+        if (!m) throw new Error(`mol: bad bond "${spec}"`);
+        setBond(m[1], m[3], m[2], m[4] || '');
+      }
+    } else if (cmd === 'text') texts.push({ x: ox + +nums[0], y: oy + +nums[1], s: lab(), opts: nums.slice(2) });
+    else if (cmd === 'arrow') arrows.push({ x1: ox + +nums[0], y1: oy + +nums[1], x2: ox + +nums[2], y2: oy + +nums[3], both: nums.includes('both') });
+    else if (cmd === 'line') lines.push({ x1: ox + +nums[0], y1: oy + +nums[1], x2: ox + +nums[2], y2: oy + +nums[3], dash: nums.includes('dash') });
+    else throw new Error(`mol: unknown command "${cmd}"`);
+  }
+
+  const P = (a) => ({ x: a.x * B, y: -a.y * B });
+  const neighbours = (n) => [...bonds.values()].filter((b) => b.a === n || b.b === n).map((b) => (b.a === n ? b.b : b.a));
+  const out = []; const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  const grow = (x, y, r = 0) => { box.x0 = Math.min(box.x0, x - r); box.y0 = Math.min(box.y0, y - r); box.x1 = Math.max(box.x1, x + r); box.y1 = Math.max(box.y1, y + r); };
+  const seg = (x1, y1, x2, y2, w = LW, cls = '') => `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke-width="${f(w)}"${cls ? ` class="${cls}"` : ''}/>`;
+
+  for (const b of bonds.values()) {
+    const A = atoms[b.a], Bt = atoms[b.b]; const p = P(A), q = P(Bt);
+    const d = Math.hypot(q.x - p.x, q.y - p.y); const ux = (q.x - p.x) / d, uy = (q.y - p.y) / d; const nx = -uy, ny = ux; // left normal (screen)
+    const ta = b.type !== '~' && A.label ? TRIM : 0, tb = b.type !== '~' && Bt.label ? TRIM : 0;
+    const s = { x: p.x + ux * ta, y: p.y + uy * ta }, e = { x: q.x - ux * tb, y: q.y - uy * tb };
+    grow(p.x, p.y); grow(q.x, q.y);
+    if (b.type === '-' || b.type === '~') out.push(seg(s.x, s.y, e.x, e.y));
+    else if (b.type === '#') { out.push(seg(s.x, s.y, e.x, e.y)); for (const k of [1, -1]) out.push(seg(s.x + nx * DBL * k, s.y + ny * DBL * k, e.x + nx * DBL * k, e.y + ny * DBL * k)); }
+    else if (b.type === '=') {
+      let side = b.side === '+' ? 1 : b.side === '-' ? -1 : 0; let auto = !b.side;
+      if (auto) {
+        const ring = rings.find((r) => r.names.includes(b.a) && r.names.includes(b.b));
+        if (ring) { const c = { x: ring.cx * B, y: -ring.cy * B }; const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2; side = (c.x - mx) * nx + (c.y - my) * ny > 0 ? 1 : -1; }
+        else {
+          const others = [...neighbours(b.a).filter((n) => n !== b.b), ...neighbours(b.b).filter((n) => n !== b.a)];
+          const terminal = !neighbours(b.a).some((n) => n !== b.b) || !neighbours(b.b).some((n) => n !== b.a) || A.label || Bt.label;
+          if (!terminal) { let sc = 0; for (const n of others) { const o = P(atoms[n]); sc += (o.x - (p.x + q.x) / 2) * nx + (o.y - (p.y + q.y) / 2) * ny; } side = sc >= 0 ? 1 : -1; }
+        }
+      }
+      if (!side) { const h = DBL / 2; for (const k of [1, -1]) out.push(seg(s.x + nx * h * k, s.y + ny * h * k, e.x + nx * h * k, e.y + ny * h * k)); }
+      else {
+        out.push(seg(s.x, s.y, e.x, e.y));
+        const sa = ta ? 0 : SHORT, sb = tb ? 0 : SHORT;
+        out.push(seg(s.x + ux * sa + nx * DBL * side, s.y + uy * sa + ny * DBL * side, e.x - ux * sb + nx * DBL * side, e.y - uy * sb + ny * DBL * side));
+      }
+    } else if (b.type === '>') {
+      const h = WEDGE / 2;
+      out.push(`<polygon points="${f(s.x)},${f(s.y)} ${f(e.x + nx * h)},${f(e.y + ny * h)} ${f(e.x - nx * h)},${f(e.y - ny * h)}" class="fill"/>`);
+    } else if (b.type === ':') {
+      const L = Math.hypot(e.x - s.x, e.y - s.y); const n = Math.max(3, Math.round(L / HASH_GAP));
+      for (let i = 0; i <= n; i++) {
+        const u = i / n; const w = Math.max(0.03 * B, WEDGE * u) / 2; const cx = s.x + (e.x - s.x) * u, cy = s.y + (e.y - s.y) * u;
+        out.push(seg(cx + nx * w, cy + ny * w, cx - nx * w, cy - ny * w, LW * 0.8));
+      }
+    }
+  }
+
+  // atom labels
+  for (const n of order) {
+    const a = atoms[n]; if (!a.label) continue; const p = P(a); grow(p.x, p.y, FS * 0.6);
+    let pre = '', mid = a.label, post = '';
+    const first = /^((?:H\d*)*)([A-Z][a-z]?)(.*)$/.exec(a.label);
+    if (first && first[2] !== 'H') { pre = first[1]; mid = first[2]; post = first[3]; }
+    else if (first) { mid = first[2]; post = first[3]; }
+    const width = (s) => [...s].reduce((w, ch) => w + cw(ch, /\d/.test(ch)), 0) * FS;
+    const span = (s) => [...s].map((ch) => (/\d/.test(ch) ? `<tspan dy="${f(0.22 * FS)}" font-size="${f(0.7 * FS)}">${ch}</tspan><tspan dy="${f(-0.22 * FS)}">​</tspan>` : esc(ch))).join('');
+    const y = p.y + 0.36 * FS; const wm = width(mid);
+    out.push(`<text x="${f(p.x)}" y="${f(y)}" text-anchor="middle" class="atom">${span(mid)}</text>`);
+    if (pre) { out.push(`<text x="${f(p.x - wm / 2)}" y="${f(y)}" text-anchor="end" class="atom">${span(pre)}</text>`); grow(p.x - wm / 2 - width(pre), p.y, FS * 0.5); }
+    if (post) { out.push(`<text x="${f(p.x + wm / 2)}" y="${f(y)}" text-anchor="start" class="atom">${span(post)}</text>`); grow(p.x + wm / 2 + width(post), p.y, FS * 0.5); }
+  }
+
+  for (const l of lines) {
+    const x1 = l.x1 * B, y1 = -l.y1 * B, x2 = l.x2 * B, y2 = -l.y2 * B; grow(x1, y1); grow(x2, y2);
+    out.push(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke-width="${f(LW)}" class="${l.dash ? 'dash' : 'aux'}"/>`);
+  }
+  for (const r of arrows) {
+    const x1 = r.x1 * B, y1 = -r.y1 * B, x2 = r.x2 * B, y2 = -r.y2 * B; grow(x1, y1, 6); grow(x2, y2, 6);
+    const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, nx = -uy, ny = ux; const hl = 0.24 * B, hw = 0.09 * B;
+    const head = (x, y, sx) => `<polygon points="${f(x)},${f(y)} ${f(x - sx * ux * hl + nx * hw)},${f(y - sx * uy * hl + ny * hw)} ${f(x - sx * ux * hl - nx * hw)},${f(y - sx * uy * hl - ny * hw)}" class="fill"/>`;
+    out.push(seg(x1 + (r.both ? ux * hl * 0.8 : 0), y1 + (r.both ? uy * hl * 0.8 : 0), x2 - ux * hl * 0.8, y2 - uy * hl * 0.8));
+    out.push(head(x2, y2, 1)); if (r.both) out.push(head(x1, y1, -1));
+  }
+  for (const t of texts) {
+    const x = t.x * B, y = -t.y * B; const o = t.opts;
+    const cls = o.includes('num') ? 'num' : o.includes('cap') ? 'cap' : o.includes('bold') ? 'bold' : 'note';
+    const size = cls === 'num' ? 0.36 * B : 0.38 * B;
+    const anchor = o.includes('start') ? 'start' : o.includes('end') ? 'end' : 'middle';
+    const est = t.s.length * size * 0.55; grow(anchor === 'start' ? x + est : anchor === 'end' ? x - est : x - est / 2, y, size * 0.7); grow(anchor === 'middle' ? x + est / 2 : x, y, size * 0.7);
+    out.push(`<text x="${f(x)}" y="${f(y + size * 0.35)}" text-anchor="${anchor}" font-size="${f(size)}" class="${cls}">${esc(t.s)}</text>`);
+  }
+
+  const pad = 0.3 * B; const vx = box.x0 - pad, vy = box.y0 - pad, vw = box.x1 - box.x0 + 2 * pad, vh = box.y1 - box.y0 + 2 * pad;
+  const scale = 0.85; // 1 bond ≈ 34 CSS px
+  const svg = `<svg class="mol" viewBox="${f(vx)} ${f(vy)} ${f(vw)} ${f(vh)}" width="${f(vw * scale)}" height="${f(vh * scale)}" role="img" aria-label="${esc(alt || caption || 'Chemical structure')}" font-size="${f(FS)}">${out.join('')}</svg>`;
+  return `<figure class="mol-fig">${svg}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+}

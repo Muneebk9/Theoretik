@@ -16,4 +16,20 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { lessons };
+// Chapter sections: the full chapter content, one subpage per section, in the course workbook's order.
+// File: src/content/sections/<chapter id>/<NN>-<slug>.md  ->  page /learn/<course>/<chapter id>/<slug>/
+// Written in our own words with our own drawings (```mol blocks). See src/content/sections/_README.md.
+const sections = defineCollection({
+  loader: glob({ pattern: '*/[^_]*.md', base: './src/content/sections', generateId: ({ entry }) => entry.replace(/\.md$/, '') }),
+  schema: z.object({
+    unit: z.string(),                 // chapter id, e.g. "ch5"
+    order: z.number(),                // position within the chapter
+    slug: z.string(),                 // URL part, e.g. "r-and-s"
+    title: z.string(),
+    summary: z.string(),              // one line, shown in the chapter's section list
+    status: z.enum(['draft', 'reviewed']).default('draft'),
+    updated: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { lessons, sections };

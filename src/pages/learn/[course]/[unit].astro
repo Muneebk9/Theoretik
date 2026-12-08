@@ -8,10 +8,12 @@ import { mechanismsForUnit } from '../../../data/mechanisms.js';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
+  const sections = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
   return Object.entries(COURSE_ORDER).flatMap(([cid, ids]) =>
-    ids.map((id, ui) => ({ params: { course: cid, unit: id }, props: { cid, ui, lesson: lessons.find((l) => l.data.unit === id) || null } })));
+    ids.map((id, ui) => ({ params: { course: cid, unit: id }, props: { cid, ui, lesson: lessons.find((l) => l.data.unit === id) || null,
+      secs: sections.filter((x) => x.data.unit === id).map((x) => x.data) } })));
 }
-const { cid, ui, lesson } = Astro.props;
+const { cid, ui, lesson, secs } = Astro.props;
 const course = COURSE_META[cid];
 const ids = COURSE_ORDER[cid];
 const u = UNITS[ids[ui]];
@@ -49,6 +51,18 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
     </div>
     <p class="map-link"><a class="linkish" href={`/#${cid}/${u.id}`}>See this unit on the course map <span aria-hidden="true">&rarr;</span></a></p>
 
+    {secs.length > 0 && (
+      <section aria-labelledby="secs-h">
+        <h2 id="secs-h">Sections</h2>
+        <ol class="sec-list">
+          {secs.map((x, i) => (
+            <li><a href={`/learn/${cid}/${u.id}/${x.slug}/`}><span class="n">{i + 1}</span><span class="t">{x.title}</span><span class="s">{x.summary}</span></a></li>
+          ))}
+        </ol>
+        <a class="btn" href={`/learn/${cid}/${u.id}/${secs[0].slug}/`}>Start reading <span aria-hidden="true">&rarr;</span></a>
+      </section>
+    )}
+
     <h2 id="concepts-h">Key concepts</h2>
     {u.c.length ? (
       <ul class="concepts" aria-labelledby="concepts-h">
@@ -73,7 +87,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
       </section>
     )}
 
-    {Content ? (
+    {secs.length > 0 && !Content ? null : Content ? (
       <section class="lesson prose" aria-label="Lesson"><Content /></section>
     ) : (
       <section aria-labelledby="lessons-h">
@@ -123,6 +137,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
   .lesson-stubs .n{color:var(--faint);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
   .lesson-stubs .soon{color:var(--faint);font-size:12px}
   @media (max-width:520px){.lesson-stubs li{grid-template-columns:minmax(0,1fr)}.lesson-stubs .soon{display:none}}
+  .sec-list{list-style:none;max-width:760px;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
+  .sec-list a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:13px 2px;border-bottom:1px solid var(--hair);color:var(--navy);text-decoration:none}
+  .sec-list a:hover .t{color:var(--violet)}
+  .sec-list .n{grid-row:span 2;color:var(--faint);font-size:12px;letter-spacing:.08em;padding-top:3px}
+  .sec-list .t{font-size:16px;transition:color 160ms ease}
+  .sec-list .s{color:var(--muted);font-size:13px;line-height:1.5}
   .stub-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px;max-width:760px}
   .notes{display:block;width:100%;max-width:760px;min-height:130px;resize:vertical;padding:12px 13px;border:1px solid #8f8a96;border-radius:2px;background:#fff;color:var(--navy);font:400 15px/1.55 var(--font)}
   .notes-status{min-height:1.4em;margin:6px 0 0;color:var(--faint);font-size:12px}

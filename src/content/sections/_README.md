@@ -1,0 +1,11 @@
+# Chapter sections
+
+Each chapter page lists its sections; each section is its own page at `/learn/<course>/<chapter id>/<slug>/`.
+
+- One folder per chapter id (`ch5/`), one file per section: `01-types-of-isomers.md`, `02-...`.
+- Frontmatter: `unit`, `order`, `slug`, `title`, `summary` (one line), `status` (`draft` until a founder checks it), `updated`.
+- Sections follow the course workbook's order and cover the same material in the same depth, but are written
+  in our own words with our own drawings. Never copy the workbook's text, figures or problems.
+- Draw structures with a ```mol code block (spec documented at the top of `src/lib/mol.js`). Follow the drawing
+  rules: flat rings, wedge = toward the viewer, dash = away, ACS proportions. Check every stereocentre.
+- Shared chapters (Ch 12, 13, 16) appear in both courses automatically.

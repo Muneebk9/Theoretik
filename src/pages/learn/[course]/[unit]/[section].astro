@@ -1,0 +1,81 @@
+---
+/* Chapter section page: one subpage per section of a chapter (src/content/sections/<unit>/*.md).
+   Shared chapters (Ch 12, 13, 16) get the page in both courses; the Orgo I copy is canonical. */
+import Page from '../../../../layouts/Page.astro';
+import { getCollection, render } from 'astro:content';
+import { UNITS, COURSE_ORDER, COURSE_META } from '../../../../data/courses.js';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
+  return Object.entries(COURSE_ORDER).flatMap(([cid, ids]) => ids.flatMap((id) => {
+    const secs = all.filter((s) => s.data.unit === id);
+    return secs.map((s, si) => ({ params: { course: cid, unit: id, section: s.data.slug }, props: { cid, unitId: id, si, secs } }));
+  }));
+}
+const { cid, unitId, si, secs } = Astro.props;
+const course = COURSE_META[cid];
+const u = UNITS[unitId];
+const sec = secs[si];
+const { Content } = await render(sec);
+const base = `/learn/${cid}/${unitId}/`;
+const canonicalCid = COURSE_ORDER.oc1.includes(unitId) ? 'oc1' : cid;
+const canonical = `/learn/${canonicalCid}/${unitId}/${sec.data.slug}/`;
+const prev = si > 0 ? secs[si - 1] : null;
+const next = si < secs.length - 1 ? secs[si + 1] : null;
+const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: sec.data.title, description: sec.data.summary,
+  educationalLevel: 'Undergraduate', inLanguage: 'en',
+  isPartOf: { '@type': 'Course', name: course.name, provider: { '@type': 'Organization', name: 'Theoretik' } } };
+---
+<Page title={`${sec.data.title} · Ch ${u.ch} ${u.t}`} description={sec.data.summary} canonical={canonical} jsonld={ld} ogType="article"
+      crumbs={[{ label: course.name, href: `/learn/${cid}/` }, { label: `Ch ${u.ch} ${u.t}`, href: base }, { label: sec.data.title }]}>
+  <div class="sec-layout">
+    <article class="sec-main">
+      <p class="kicker"><a href={base}>Ch {u.ch} · {u.t}</a> · Section {si + 1} of {secs.length}</p>
+      <h1>{sec.data.title}{sec.data.status === 'draft' && <span class="badge" title="Written by the Theoretik team and still being checked">Draft</span>}</h1>
+      <p class="lede">{sec.data.summary}</p>
+      <div class="section-body prose"><Content /></div>
+
+      <nav class="sec-nav" aria-label="Sections">
+        {prev ? <a href={`${base}${prev.data.slug}/`} rel="prev"><span class="dir"><span aria-hidden="true">&larr;</span> Previous</span><span class="t">{prev.data.title}</span></a> : <a href={base}><span class="dir"><span aria-hidden="true">&larr;</span> Chapter</span><span class="t">{u.t} overview</span></a>}
+        {next ? <a href={`${base}${next.data.slug}/`} rel="next" class="nx"><span class="dir">Next <span aria-hidden="true">&rarr;</span></span><span class="t">{next.data.title}</span></a> : <a href={base} class="nx"><span class="dir">Done <span aria-hidden="true">&rarr;</span></span><span class="t">Back to the chapter</span></a>}
+      </nav>
+      <p class="report muted small">Spotted a mistake? <a href={`/contact/?topic=mistake&page=${encodeURIComponent(canonical)}`}>Let us know</a>.</p>
+    </article>
+
+    <aside class="sec-toc" aria-labelledby="toc-h">
+      <p class="mini" id="toc-h">In this chapter</p>
+      <ol>
+        {secs.map((s, i) => (
+          <li><a href={`${base}${s.data.slug}/`} aria-current={i === si ? 'page' : undefined}><span class="n">{i + 1}</span>{s.data.title}</a></li>
+        ))}
+      </ol>
+      <a class="linkish" href={base}>Chapter overview <span aria-hidden="true">&rarr;</span></a>
+    </aside>
+  </div>
+</Page>
+
+<style>
+  .sec-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px;align-items:start}
+  .sec-main{min-width:0}
+  .kicker a{color:inherit;text-decoration:none}
+  .kicker a:hover{text-decoration:underline}
+  .sec-toc{position:sticky;top:calc(var(--topbar) + 24px);padding-top:4px}
+  .sec-toc .mini{margin-top:0}
+  .sec-toc ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
+  .sec-toc li{border-bottom:1px solid var(--hair)}
+  .sec-toc li a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:9px 2px;color:var(--navy);text-decoration:none;font-size:14px;line-height:1.4}
+  .sec-toc li a:hover{color:var(--violet)}
+  .sec-toc li a[aria-current="page"]{color:var(--violet);font-weight:500}
+  .sec-toc .n{color:var(--faint);font-size:12px;padding-top:1px}
+  .sec-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:68ch;margin-top:52px;padding-top:18px;border-top:1px solid var(--line)}
+  .sec-nav a{display:flex;flex-direction:column;gap:3px;color:var(--navy);text-decoration:none}
+  .sec-nav a.nx{text-align:right}
+  .sec-nav .dir{color:var(--faint);font-size:12px;letter-spacing:.06em}
+  .sec-nav .t{font-size:15px}
+  .sec-nav a:hover .t{color:var(--violet)}
+  .report{margin-top:28px}
+  @media (max-width:900px){
+    .sec-layout{grid-template-columns:minmax(0,1fr);gap:8px}
+    .sec-toc{position:static;margin-top:36px}
+  }
+</style>
