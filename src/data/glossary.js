@@ -273,5 +273,16 @@ export const GLOSSARY = {
   'negishi-reaction': { term: 'Negishi reaction', def: 'Pd-catalyzed coupling of an organozinc R–ZnX with an organohalide R<sub>1</sub>–X → R–R<sub>1</sub>. R can be alkyl.' },
   'heck-reaction': { term: 'Heck reaction', def: 'Pd-catalyzed coupling of an alkene with an organohalide R<sub>1</sub>–X, with a base. R<sub>1</sub> replaces an H on the alkene carbon.' },
   'alkene-metathesis': { term: 'Alkene metathesis', def: 'Two C=C bonds swap partners with a Ru or Mo catalyst, giving new alkenes (E and Z) and often ethylene. Used for ring-closing, ring-opening and polymerization.' },
+  'monosaccharide': { term: 'Monosaccharide', def: 'A simple sugar: 3 to 7 carbons, one C=O (aldehyde or ketone) and OH groups on the other carbons.' },
+  'aldose': { term: 'Aldose', def: 'A monosaccharide with an aldehyde at C1.' },
+  'ketose': { term: 'Ketose', def: 'A monosaccharide with a ketone at C2.' },
+  'anomeric-carbon': { term: 'Anomeric carbon', def: 'The hemiacetal (or acetal) carbon of a cyclic sugar: the old C=O carbon, C1 in an aldose. It is a new stereocenter.' },
+  'anomer': { term: 'Anomer', def: 'Cyclic sugar stereoisomers that differ only at the anomeric carbon. α: C1–OH trans to CH<sub>2</sub>OH (down). β: cis (up).' },
+  'glycoside': { term: 'Glycoside', def: 'A sugar acetal: the anomeric carbon carries an OR group. Made with ROH, HCl; H<sub>3</sub>O<sup>+</sup> reverses it.' },
+  'alditol': { term: 'Alditol', def: 'The polyalcohol from reducing a sugar’s C=O with NaBH<sub>4</sub>.' },
+  'aldonic-acid': { term: 'Aldonic acid', def: 'An aldose with only C1 oxidized to CO<sub>2</sub>H (Ag<sub>2</sub>O/NH<sub>4</sub>OH, Br<sub>2</sub>/H<sub>2</sub>O or Cu<sup>2+</sup>).' },
+  'aldaric-acid': { term: 'Aldaric acid', def: 'An aldose with both ends oxidized to CO<sub>2</sub>H (HNO<sub>3</sub>, heat).' },
+  'wohl-degradation': { term: 'Wohl degradation', def: 'Shortens an aldose by one carbon: oxime (H<sub>2</sub>NOH), nitrile (Ac<sub>2</sub>O, NaOAc), then loss of HCN (NaOMe).' },
+  'kiliani-fischer-synthesis': { term: 'Kiliani–Fischer synthesis', def: 'Lengthens an aldose by one carbon: cyanohydrin (NaCN, HCl), then H<sub>2</sub>, Pd/BaSO<sub>4</sub> and H<sub>3</sub>O<sup>+</sup>. Gives two C2 epimers.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
