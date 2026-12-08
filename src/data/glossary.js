@@ -262,5 +262,16 @@ export const GLOSSARY = {
   'reductive-amination': { term: 'Reductive amination', def: 'Aldehyde or ketone + amine + H<sup>+</sup>, then NaBH<sub>3</sub>CN: the C=O becomes a C–N, giving a 1°, 2° or 3° amine.' },
   'hofmann-elimination': { term: 'Hofmann elimination', def: 'Excess CH<sub>3</sub>I, then Ag<sub>2</sub>O, H<sub>2</sub>O, heat: an amine becomes a trimethylammonium salt and eliminates to give the less substituted (Hofmann) alkene as the major product.' },
   'n-nitrosamine': { term: 'N-Nitrosamine', def: 'R<sub>2</sub>N–N=O, formed when a 2° amine reacts with nitrous acid (NaNO<sub>2</sub>, HCl).' },
+  'organocuprate': { term: 'Organocuprate (Gilman reagent)', def: 'R<sub>2</sub>CuLi, made from 2 R–Li + CuX. A softer nucleophile than a Grignard: adds one R to acyl chlorides, 1,4 to enones, and couples with alkyl halides.' },
+  'simmons-smith-reaction': { term: 'Simmons–Smith reaction', def: 'Alkene + CH<sub>2</sub>I<sub>2</sub>, Zn(Cu) → cyclopropane. Stereospecific: cis stays cis, trans stays trans.' },
+  'carbene': { term: 'Carbene', def: 'A neutral carbon with two bonds and one lone pair, so only six valence electrons. Adds to alkenes to make cyclopropanes (e.g. :CCl<sub>2</sub> from HCCl<sub>3</sub> + KOt-Bu).' },
+  'oxidative-addition': { term: 'Oxidative addition', def: 'A metal inserts into a bond such as R–X. The metal is oxidized, e.g. Pd(0) → Pd(II). Step 1 of cross-coupling.' },
+  'transmetallation': { term: 'Transmetallation', def: 'An R group moves from one metal to another (e.g. from Sn, B or Zn to Pd). No change in oxidation state. Step 2 of cross-coupling.' },
+  'reductive-elimination': { term: 'Reductive elimination', def: 'Two groups on a metal join and leave as one molecule. The metal is reduced, e.g. Pd(II) → Pd(0). Last step of cross-coupling.' },
+  'stille-reaction': { term: 'Stille reaction', def: 'Pd-catalyzed coupling of an organostannane R–SnBu<sub>3</sub> with an organohalide R<sub>1</sub>–X → R–R<sub>1</sub>. R cannot be a plain alkyl chain.' },
+  'suzuki-reaction': { term: 'Suzuki reaction', def: 'Pd-catalyzed coupling of an organoboron R–B(Y)<sub>2</sub> with an organohalide R<sub>1</sub>–X → R–R<sub>1</sub>. Needs a base.' },
+  'negishi-reaction': { term: 'Negishi reaction', def: 'Pd-catalyzed coupling of an organozinc R–ZnX with an organohalide R<sub>1</sub>–X → R–R<sub>1</sub>. R can be alkyl.' },
+  'heck-reaction': { term: 'Heck reaction', def: 'Pd-catalyzed coupling of an alkene with an organohalide R<sub>1</sub>–X, with a base. R<sub>1</sub> replaces an H on the alkene carbon.' },
+  'alkene-metathesis': { term: 'Alkene metathesis', def: 'Two C=C bonds swap partners with a Ru or Mo catalyst, giving new alkenes (E and Z) and often ethylene. Used for ring-closing, ring-opening and polymerization.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
