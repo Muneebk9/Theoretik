@@ -47,7 +47,7 @@ export const UNITS={
   ch21:{ch:21,t:'Alpha Carbon Functionalization',s:'Enols and enolates, α-halogenation and alkylation, aldol and Claisen reactions, and conjugate additions.',
      c:['Enols and enolates','α-Halogenation and alkylation','Aldol reactions','Claisen condensations','Malonic ester and acetoacetic ester synthesis','Conjugate addition']},
   ch22:{ch:22,t:'Amines',s:'Structure, basicity, synthesis and reactions of amines.',
-     c:['Classifying amines by substitution','Basicity compared with other bases','Physical properties and structure','Methods of amine preparation','Exhaustive alkylation of ammonia','Gabriel synthesis of primary amines','Primary, secondary and tertiary amines by reaction conditions','Reductive amination','Substituted aromatics via diazonium salts','Azo coupling','Amines in IR spectra']},
+     c:['Amines as bases and nucleophiles, naming and spectroscopy','Making amines by reduction','Alkylation, Gabriel synthesis and reductive amination','Reactions of amines']},
   ch23:{ch:23,t:'Introduction to Organometallic Compounds',s:'Organolithium, cuprate and Grignard reagents, carbenes and cyclopropanes.',
      c:['Organolithium, organocuprate and Grignard reagents','Using protecting groups','Coupling cuprates with alkyl halides (Corey–House)','Carbenes: preparation and structure','Simmons–Smith cyclopropanation']},
   ch24:{ch:24,t:'Carbohydrates',s:'Learning outcomes for this chapter haven’t been added yet.',c:[]},

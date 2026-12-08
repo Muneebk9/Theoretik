@@ -256,5 +256,11 @@ export const GLOSSARY = {
   'conjugate-addition': { term: 'Conjugate addition (1,4-addition)', def: 'A nucleophile adds to the β-carbon of an α,β-unsaturated carbonyl, giving an enolate.' },
   'michael-donor': { term: 'Michael donor', def: 'The nucleophile in a Michael reaction, usually a stabilized enolate such as that of a 1,3-dicarbonyl.' },
   'michael-acceptor': { term: 'Michael acceptor', def: 'An α,β-unsaturated carbonyl (or nitrile, nitro compound) whose β-carbon is attacked in a Michael reaction.' },
+  'quaternary-ammonium-salt': { term: 'Quaternary ammonium salt', def: 'R<sub>4</sub>N<sup>+</sup> X<sup>−</sup>: a nitrogen bonded to four carbons. It carries a + charge and has no lone pair.' },
+  'phthalimide': { term: 'Phthalimide', def: 'A benzene ring fused to a ring holding N–H between two C=O groups. The acidic N–H makes it the nitrogen source in the Gabriel synthesis.' },
+  'iminium-ion': { term: 'Iminium ion', def: 'A C=N<sup>+</sup> group, formed from an aldehyde or ketone and an amine under acid. NaBH<sub>3</sub>CN reduces it in reductive amination.' },
+  'reductive-amination': { term: 'Reductive amination', def: 'Aldehyde or ketone + amine + H<sup>+</sup>, then NaBH<sub>3</sub>CN: the C=O becomes a C–N, giving a 1°, 2° or 3° amine.' },
+  'hofmann-elimination': { term: 'Hofmann elimination', def: 'Excess CH<sub>3</sub>I, then Ag<sub>2</sub>O, H<sub>2</sub>O, heat: an amine becomes a trimethylammonium salt and eliminates to give the less substituted (Hofmann) alkene as the major product.' },
+  'n-nitrosamine': { term: 'N-Nitrosamine', def: 'R<sub>2</sub>N–N=O, formed when a 2° amine reacts with nitrous acid (NaNO<sub>2</sub>, HCl).' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
