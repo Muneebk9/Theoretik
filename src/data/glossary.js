@@ -211,5 +211,11 @@ export const GLOSSARY = {
   'sigmatropic-rearrangement': { term: 'Sigmatropic rearrangement', def: 'A concerted reaction in which a σ bond moves across a π system while the π bonds shift.' },
   'cope-rearrangement': { term: 'Cope rearrangement', def: 'A heat-driven sigmatropic rearrangement of a 1,5-diene in which a C–C σ bond migrates.' },
   'claisen-rearrangement': { term: 'Claisen rearrangement', def: 'A heat-driven sigmatropic rearrangement of an allyl vinyl ether into a γ,δ-unsaturated carbonyl compound.' },
+  'aromatic': { term: 'Aromatic', def: 'Cyclic, planar, fully conjugated and with 4n+2 π electrons. Aromatic rings are unusually stable.' },
+  'huckels-rule': { term: 'Hückel’s rule', def: 'A cyclic, planar, fully conjugated system is aromatic if it has 4n+2 π electrons (2, 6, 10 …).' },
+  'antiaromatic': { term: 'Antiaromatic', def: 'Cyclic, planar and fully conjugated but with 4n π electrons. Unusually unstable.' },
+  'nonaromatic': { term: 'Nonaromatic', def: 'Fails the cyclic, planar or fully conjugated test. Behaves like an ordinary alkene.' },
+  'molecular-orbital': { term: 'Molecular orbital (MO)', def: 'An orbital spread over a whole molecule, made by combining atomic orbitals. n atomic orbitals give n MOs.' },
+  'frost-circle': { term: 'Frost circle', def: 'A ring polygon drawn vertex-down inside a circle; where they touch gives the relative energies of the ring’s π MOs.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
