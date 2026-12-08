@@ -148,5 +148,14 @@ export const GLOSSARY = {
   'halonium-ion': { term: 'Halonium ion', def: 'A three-membered ring with a positive halogen (bromonium, chloronium) bridging two carbons. It forces anti addition.' },
   'halohydrin': { term: 'Halohydrin', def: 'A compound with a halogen and an OH on neighboring carbons.' },
   'epoxide': { term: 'Epoxide', def: 'A three-membered ring containing one oxygen and two carbons. Strained and reactive.' },
+  // Ch 9
+  'alkyne': { term: 'Alkyne', def: 'A hydrocarbon with a C≡C triple bond (one σ + two π bonds). The alkyne carbons are sp and linear.' },
+  'acetylide-ion': { term: 'Acetylide ion', def: 'The anion R–C≡C<sup>−</sup> made by deprotonating a terminal alkyne (pKa ≈ 25). A strong nucleophile and base.' },
+  'vicinal-dihalide': { term: 'Vicinal dihalide', def: 'A compound with two halogens on neighboring carbons.' },
+  'geminal-dihalide': { term: 'Geminal dihalide', def: 'A compound with two halogens on the same carbon.' },
+  'lindlar-catalyst': { term: "Lindlar's catalyst", def: 'Pd/CaCO<sub>3</sub> poisoned with Pb(OAc)<sub>2</sub> and quinoline. With H<sub>2</sub> it reduces an alkyne to the cis (Z) alkene and stops there.' },
+  'dissolving-metal-reduction': { term: 'Dissolving metal reduction', def: 'Na or Li in liquid NH<sub>3</sub>: reduces an alkyne to the trans (E) alkene through a vinyl carbanion.' },
+  'enol': { term: 'Enol', def: 'A compound with an OH on a C=C carbon. It tautomerizes to the more stable ketone or aldehyde.' },
+  'tautomers': { term: 'Tautomers', def: 'Constitutional isomers that interconvert by moving an H and a double bond, like an enol and its ketone.' },
 };
 export const termKey = (s) => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
