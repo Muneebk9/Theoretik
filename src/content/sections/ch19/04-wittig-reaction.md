@@ -55,7 +55,6 @@ text 16.4 0.1 "+" bold
 at po 17.6 0 "Ph3{P}"
 from pq po 0 "O"
 bond po=pq
-text 17.9 -1.6 "phosphine oxide" cap
 ```
 
 ## Making the ylide
