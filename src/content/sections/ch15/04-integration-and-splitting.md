@@ -26,10 +26,10 @@ from t3 tc 270
 from to tc 0 "O"
 from tm to 330
 origin 0 0
-text 4.6 8.0 "a" bold
-text 3.2 6.6 "a" bold
-text 4.6 5.2 "a" bold
-text 6.85 6.1 "b" bold
+text 4.6 8.0 "H_{a}" bold blue
+text 3.2 6.6 "H_{a}" bold blue
+text 4.6 5.2 "H_{a}" bold blue
+text 6.85 6.1 "H_{b}" bold orange
 line 0 0 10 0
 line 0.0 0 0.0 -0.12
 line 2.5 0 2.5 -0.12
@@ -42,12 +42,12 @@ text 5.0 -0.45 "2" num
 text 7.5 -0.45 "1" num
 text 10.0 -0.45 "0" num
 text 5.0 -0.95 "δ (ppm)" num
-line 2.0 0 2.0 0.6
-text 2.0 0.9 "b" bold
-text 2.0 1.32 "3H, s" num
-line 7.0 0 7.0 1.8
-text 7.0 2.1 "a" bold
-text 7.0 2.52 "9H, s" num
+line 2.0 0 2.0 0.6 orange
+text 2.0 0.9 "H_{b}" bold orange
+text 2.0 1.32 "3H, s" num orange
+line 7.0 0 7.0 1.8 blue
+text 7.0 2.1 "H_{a}" bold blue
+text 7.0 2.52 "9H, s" num blue
 line 0.2 2.9 1.75 2.9
 line 1.75 2.9 2.25 3.29
 line 2.25 3.29 6.75 3.29

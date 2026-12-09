@@ -33,8 +33,10 @@ from me q 120 0.9
 from cl q 60 "Cl"
 bond q:me
 bond q>cl
-arrow 3.0 0 4.4 0
-text 3.7 0.4 "−Cl^{−}" num
+color cl red
+tint red q-cl
+arrow 2.85 0 4.05 0
+text 3.45 0.4 "−Cl^{−}" num red
 origin 6.0 0
 at k 0 0
 from k1 k 210
@@ -56,6 +58,8 @@ from xm x 120 0.9
 from xo x 60 "OH"
 bond x:xm
 bond x>xo
+color xo blue
+tint blue x-xo
 text 0.4 -1.2 "OH from the front" cap
 text 3.4 0 "+" bold
 origin 5.6 -3.6
@@ -69,6 +73,8 @@ from wm w 120 0.9
 from wo w 60 "OH"
 bond w>wm
 bond w:wo
+color wo blue
+tint blue w-wo
 text 0.4 -1.2 "OH from the back" cap
 ```
 
@@ -91,8 +97,10 @@ from c b 330
 from d c 30
 from m c 270 0.8
 from h c 90 0.8 "H"
+color h green
+tint green c-h
 charge b + 90
-curve @c-h @b -1.0
+curve @c-h @b -1.0 green
 text 0.9 -1.3 "2°" cap
 arrow 3.2 0 4.6 0
 text 3.9 0.4 "1,2-H shift" num
@@ -103,6 +111,8 @@ from c2 b2 330
 from d2 c2 30
 from m2 c2 270 0.8
 from h2 b2 90 0.8 "H"
+color h2 green
+tint green b2-h2
 charge c2 + 90
 text 0.9 -1.3 "3° (more stable)" cap
 origin 0 -3.4
@@ -111,9 +121,10 @@ from f e 30
 from g f 330
 from i g 30
 from gm1 g 90 0.8
+tint green g-gm1
 from gm2 g 270 0.8
 charge f + 90
-curve @g-gm1 @f -1.0
+curve @g-gm1 @f -1.0 green
 text 0.9 -1.3 "2°" cap
 arrow 3.2 0 4.6 0
 text 3.9 0.4 "1,2-CH_{3} shift" num
@@ -123,6 +134,7 @@ from f2 e2 30
 from g2 f2 330
 from i2 g2 30
 from fm f2 90 0.8
+tint green f2-fm
 from gm3 g2 270 0.8
 charge g2 + 90
 text 0.9 -1.3 "3° (more stable)" cap

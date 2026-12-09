@@ -18,6 +18,8 @@ updated: 2026-12-08
 5. **Splitting** → neighbors. Build fragments (ethyl, isopropyl, CH<sub>3</sub> singlet...).
 6. **Join the fragments**, using up every atom in the formula. Check that **every signal fits**.
 
+- In the drawings, each kind of H has its own letter and colour, and **its peak in the spectrum has the same colour**.
+
 ## Worked example 1: C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>
 
 Signals: 4.12 (2H, q), 2.04 (3H, s), 1.26 (3H, t)
@@ -40,9 +42,9 @@ from e5 e4 330
 from eo e2 90 "O"
 bond e2=eo
 origin 0 0
-text 3.2 3.6 "b" bold
-text 6.198 4.55 "a" bold
-text 7.46 3.6 "c" bold
+text 3.2 3.6 "H_{b}" bold orange
+text 6.198 4.55 "H_{a}" bold blue
+text 7.46 3.6 "H_{c}" bold green
 line 0 0 11 0
 line 0.0 0 0.0 -0.12
 line 2.2 0 2.2 -0.12
@@ -57,20 +59,20 @@ text 6.6 -0.45 "2" num
 text 8.8 -0.45 "1" num
 text 11.0 -0.45 "0" num
 text 5.5 -0.95 "δ (ppm)" num
-line 1.741 0 1.741 0.33
-line 1.871 0 1.871 0.99
-line 2.001 0 2.001 0.99
-line 2.131 0 2.131 0.33
-text 1.936 1.29 "a" bold
-text 1.936 1.71 "2H, q" num
-line 6.512 0 6.512 1.8
-text 6.512 2.1 "b" bold
-text 6.512 2.52 "3H, s" num
-line 8.098 0 8.098 0.675
-line 8.228 0 8.228 1.35
-line 8.358 0 8.358 0.675
-text 8.228 1.65 "c" bold
-text 8.228 2.07 "3H, t" num
+line 1.741 0 1.741 0.33 blue
+line 1.871 0 1.871 0.99 blue
+line 2.001 0 2.001 0.99 blue
+line 2.131 0 2.131 0.33 blue
+text 1.936 1.29 "H_{a}" bold blue
+text 1.936 1.71 "2H, q" num blue
+line 6.512 0 6.512 1.8 orange
+text 6.512 2.1 "H_{b}" bold orange
+text 6.512 2.52 "3H, s" num orange
+line 8.098 0 8.098 0.675 green
+line 8.228 0 8.228 1.35 green
+line 8.358 0 8.358 0.675 green
+text 8.228 1.65 "H_{c}" bold green
+text 8.228 2.07 "3H, t" num green
 ```
 
 ## Worked example 2: C<sub>3</sub>H<sub>7</sub>Br
@@ -91,9 +93,9 @@ from g2 g1 30
 from g3 g2 330
 from gb g2 90 "Br"
 origin 0 0
-text 4.2 3.4 "b" bold
-text 6.73 3.4 "b" bold
-text 5.85 4.12 "a" bold
+text 4.2 3.4 "H_{b}" bold orange
+text 6.73 3.4 "H_{b}" bold orange
+text 5.85 4.12 "H_{a}" bold blue
 line 0 0 11 0
 line 0.0 0 0.0 -0.12
 line 2.2 0 2.2 -0.12
@@ -108,19 +110,19 @@ text 6.6 -0.45 "2" num
 text 8.8 -0.45 "1" num
 text 11.0 -0.45 "0" num
 text 5.5 -0.95 "δ (ppm)" num
-line 1.15 0 1.15 0.038
-line 1.28 0 1.28 0.227
-line 1.41 0 1.41 0.567
-line 1.54 0 1.54 0.756
-line 1.67 0 1.67 0.567
-line 1.8 0 1.8 0.227
-line 1.93 0 1.93 0.038
-text 1.54 1.056 "a" bold
-text 1.54 1.476 "1H, septet" num
-line 7.195 0 7.195 1.8
-line 7.325 0 7.325 1.8
-text 7.26 2.1 "b" bold
-text 7.26 2.52 "6H, d" num
+line 1.15 0 1.15 0.038 blue
+line 1.28 0 1.28 0.227 blue
+line 1.41 0 1.41 0.567 blue
+line 1.54 0 1.54 0.756 blue
+line 1.67 0 1.67 0.567 blue
+line 1.8 0 1.8 0.227 blue
+line 1.93 0 1.93 0.038 blue
+text 1.54 1.056 "H_{a}" bold blue
+text 1.54 1.476 "1H, septet" num blue
+line 7.195 0 7.195 1.8 orange
+line 7.325 0 7.325 1.8 orange
+text 7.26 2.1 "H_{b}" bold orange
+text 7.26 2.52 "6H, d" num orange
 ```
 
 ## Predicting a spectrum from a structure
@@ -146,9 +148,9 @@ from k4 k3 30
 from ko k2 90 "O"
 bond k2=ko
 origin 0 0
-text 3.8 3.6 "a" bold
-text 5.932 3.18 "b" bold
-text 7.15 4.1 "c" bold
+text 3.8 3.6 "H_{a}" bold blue
+text 5.932 3.18 "H_{b}" bold orange
+text 7.15 4.1 "H_{c}" bold green
 line 0 0 11 0
 line 0.0 0 0.0 -0.12
 line 2.2 0 2.2 -0.12
@@ -163,18 +165,18 @@ text 6.6 -0.45 "2" num
 text 8.8 -0.45 "1" num
 text 11.0 -0.45 "0" num
 text 5.5 -0.95 "δ (ppm)" num
-line 5.437 0 5.437 0.33
-line 5.567 0 5.567 0.99
-line 5.697 0 5.697 0.99
-line 5.827 0 5.827 0.33
-text 5.182 1.29 "b" bold
-text 5.182 1.71 "2H, q" num
-line 6.292 0 6.292 1.8
-text 6.642 2.1 "a" bold
-text 6.642 2.52 "3H, s" num
-line 8.538 0 8.538 0.675
-line 8.668 0 8.668 1.35
-line 8.798 0 8.798 0.675
-text 8.668 1.65 "c" bold
-text 8.668 2.07 "3H, t" num
+line 5.437 0 5.437 0.33 orange
+line 5.567 0 5.567 0.99 orange
+line 5.697 0 5.697 0.99 orange
+line 5.827 0 5.827 0.33 orange
+text 5.182 1.29 "H_{b}" bold orange
+text 5.182 1.71 "2H, q" num orange
+line 6.292 0 6.292 1.8 blue
+text 6.642 2.1 "H_{a}" bold blue
+text 6.642 2.52 "3H, s" num blue
+line 8.538 0 8.538 0.675 green
+line 8.668 0 8.668 1.35 green
+line 8.798 0 8.798 0.675 green
+text 8.668 1.65 "H_{c}" bold green
+text 8.668 2.07 "3H, t" num green
 ```

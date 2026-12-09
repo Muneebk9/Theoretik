@@ -18,6 +18,8 @@ updated: 2026-12-08
 
 Backside attack flips the carbon inside out, like an umbrella in the wind. This is **[[inversion of configuration]]**.
 
+> **Colour key** for reaction drawings: <span style="color:#b3261e">red</span> = leaving group, <span style="color:#1d5bb8">blue</span> = nucleophile and the bond it forms, <span style="color:#b04a00">orange</span> = the H a base removes, <span style="color:#1e7b45">green</span> = a group that moves, <span style="color:#6b509c">violet</span> = the new π bond.
+
 ```mol
 alt: (R)-2-Bromobutane with Br on a wedge reacts with NaSH to give butane-2-thiol with SH on a dash, which is (S).
 caption: The Br was on a wedge; the SH ends up on a dash. R becomes S.
@@ -27,9 +29,11 @@ from a3 a2 330
 from a4 a3 30
 from br a2 90 "Br"
 bond a2>br
+color br red
+tint red a2-br
 text 1.3 -1.0 "(R)" cap
 arrow 3.2 0.3 4.8 0.3
-text 4.0 0.75 "NaSH" num
+text 4.0 0.75 "NaSH" num blue
 origin 5.4 0
 at b1 0 0
 from b2 b1 30
@@ -37,6 +41,8 @@ from b3 b2 330
 from b4 b3 30
 from s b2 90 "SH"
 bond b2:s
+color s blue
+tint blue b2-s
 text 1.3 -1.0 "(S)" cap
 ```
 

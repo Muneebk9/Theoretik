@@ -17,3 +17,9 @@ Each chapter page lists its sections; each section is its own page at `/learn/<c
 - Write ≈ for "about", never ~ (a single ~ can turn into strikethrough).
 - In a term mark, `_{x}` in the shown text becomes a subscript: `[[S_{N}1|sn1]]`.
 - Changed a remark/rehype plugin or mol.js and the pages did not change? Astro caches rendered Markdown in node_modules/.astro/data-store.json. Delete that file and build again.
+- Meaning colours (MONEY, Dec 9): drawings use colour to show what is what, before and after a reaction. In ```mol: `color ATOM.. red`,
+  `tint red A-B` (bond), and a colour word at the end of text, line, arrow, curve and mark. Key: red = leaving group and the bond
+  that breaks; blue = nucleophile / incoming group and the bond it forms; orange = an H added or removed (acid/base, the β-H in an
+  elimination); green = a group being tracked or that moves (shifts, spectators); violet = the reacting carbon / new π bond.
+  NMR: each kind of H (or C) has its own colour, in order a blue, b orange, c green, d red, e violet; its peak uses the same colour.
+  Always keep a text label as well (letters, names), so colour is never the only cue.

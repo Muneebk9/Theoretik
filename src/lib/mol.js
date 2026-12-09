@@ -16,7 +16,10 @@
      line X1 Y1 X2 Y2 [dash]                   plain line (mirror planes, Fischer frames)
      origin X Y                                shift all later coordinates (to place several molecules)
      mark A [B ...]                            soft violet circle behind atoms (to point at them)
-     color A [B ...]                           violet atom labels (to track a group between drawings)
+     color A [B ...] [COLOUR]                  coloured atom labels (default violet; to track a group between drawings)
+     tint COLOUR A-B [C-D ...]                 colour bonds (the bond line, wedge or hash)
+   COLOUR is one of red, blue, green, orange, violet (meanings in src/content/sections/_README.md).
+   text, line, arrow, curve and mark also take a COLOUR word at the end.
      dot A                                     small filled dot at an atom (attachment point)
      poly X1 Y1 X2 Y2 ... [soft|grey|outline]  shape drawn behind everything (mountain silhouette, orbital boxes)
      arc CX CY R START END                     curved arrow; END < START runs clockwise
@@ -47,6 +50,8 @@ const W = { // Arial advance widths (em) for label layout
   O: .778, P: .667, R: .722, S: .667, T: .611, X: .667, Y: .667, Z: .611,
   '(': .333, ')': .333, '*': .389, a: .556, e: .556, h: .556, i: .222, l: .222, n: .556, o: .556, r: .333, s: .5, t: .278, u: .556, '+': .584, '−': .584, '-': .333,
 };
+const COLOURS = ['red', 'blue', 'green', 'orange', 'violet'];
+const colourOf = (toks) => toks.find((x) => COLOURS.includes(x)) || '';
 const cw = (ch, sub) => (W[ch] ?? (/\d/.test(ch) ? .556 : .6)) * (sub ? 0.7 : 1);
 const f = (n) => Math.round(n * 10) / 10;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -114,19 +119,20 @@ export function renderMol(src) {
         setBond(m[1], m[3], m[2], m[4] || '');
       }
     } else if (cmd === 'text') texts.push({ x: ox + +nums[0], y: oy + +nums[1], s: lab(), opts: nums.slice(2) });
-    else if (cmd === 'mark') marks.push(...nums.map((n) => need(n)));
-    else if (cmd === 'color') nums.forEach((n) => { need(n).hl = true; });
+    else if (cmd === 'mark') { const c = colourOf(nums); nums.filter((n) => !COLOURS.includes(n)).forEach((n) => marks.push({ a: need(n), c })); }
+    else if (cmd === 'color') { const c = colourOf(nums) || 'violet'; nums.filter((n) => !COLOURS.includes(n)).forEach((n) => { need(n).hl = c; }); }
+    else if (cmd === 'tint') { const c = colourOf(nums); for (const spec of nums.filter((n) => !COLOURS.includes(n))) { const m = /^(.+?)[-=#>:~](.+)$/.exec(spec); if (!m) throw new Error(`mol: bad tint "${spec}"`); const k = key(m[1], m[2]); if (!bonds.has(k)) throw new Error(`mol: no bond ${spec} to tint`); bonds.get(k).c = c; } }
     else if (cmd === 'circle') circles.push({ x: ox + +nums[0], y: oy + +nums[1], r: +nums[2] });
     else if (cmd === 'dot') dots.push(need(nums[0]));
     else if (cmd === 'poly') { const v = nums.filter((x) => !isNaN(+x)).map(Number); const pts = []; for (let i = 0; i + 1 < v.length; i += 2) pts.push([ox + v[i], oy + v[i + 1]]); polys.push({ pts, cls: nums.includes('grey') ? 'grey' : nums.includes('outline') ? 'outline' : 'soft' }); }
     else if (cmd === 'arc') arcs.push({ cx: ox + +nums[0], cy: oy + +nums[1], r: +nums[2], a0: +nums[3], a1: +nums[4] });
-    else if (cmd === 'arrow') { const [[p, q], rest] = readPts(nums, 2); arrows.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, both: rest.includes('both'), eq: rest.includes('eq') }); }
-    else if (cmd === 'line') { const [[p, q], rest] = readPts(nums, 2); lines.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, dash: rest.includes('dash') }); }
+    else if (cmd === 'arrow') { const [[p, q], rest] = readPts(nums, 2); arrows.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, both: rest.includes('both'), eq: rest.includes('eq'), c: colourOf(rest) }); }
+    else if (cmd === 'line') { const [[p, q], rest] = readPts(nums, 2); lines.push({ x1: p.x, y1: p.y, x2: q.x, y2: q.y, dash: rest.includes('dash'), c: colourOf(rest) }); }
     else if (cmd === 'lp') { const a = need(nums[0]); nums.slice(1).forEach((g) => lps.push({ a, ang: +g })); }
     else if (cmd === 'charge') charges.push({ a: need(nums[0]), sign: nums[1], ang: nums[2] !== undefined ? +nums[2] : 45 });
     else if (cmd === 'rad') rads.push({ a: need(nums[0]), ang: +nums[1] });
     else if (cmd === 'lobe') { const [[p], rest] = readPts(nums, 1); lobes.push({ p, ang: +rest[0], len: +rest[1], cls: rest[2] || 'soft' }); }
-    else if (cmd === 'curve') { const [[p, q], rest] = readPts(nums, 2); const num = rest.find((x) => !isNaN(+x)); curves.push({ p, q, bend: num !== undefined ? +num : 0.35, half: rest.includes('half') }); }
+    else if (cmd === 'curve') { const [[p, q], rest] = readPts(nums, 2); const num = rest.find((x) => !isNaN(+x)); curves.push({ p, q, bend: num !== undefined ? +num : 0.35, half: rest.includes('half'), c: colourOf(rest) }); }
     else throw new Error(`mol: unknown command "${cmd}"`);
   }
 
@@ -143,7 +149,7 @@ export function renderMol(src) {
     grow(cx, cy, L / 2);
     out.push(`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(L / 2)}" ry="${f(L * 0.27)}" transform="rotate(${f(-l.ang)} ${f(cx)} ${f(cy)})" class="lobe ${l.cls}" stroke-width="${f(LW * 0.8)}"/>`);
   }
-  for (const a of marks) { const p = P(a); grow(p.x, p.y, 0.34 * B); out.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(0.3 * B)}" class="mark"/>`); }
+  for (const { a, c } of marks) { const p = P(a); grow(p.x, p.y, 0.34 * B); out.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(0.3 * B)}" class="mark${c ? ` c-${c}` : ''}"/>`); }
   // how far a bond leaving labelled atom A in screen direction (ux, uy) must stop to clear the whole label
   const trimFor = (A, ux, uy) => {
     const { left, right } = labelExtent(A.label); const pad = 0.09 * B, h = 0.36 * FS + 0.1 * B;
@@ -157,6 +163,7 @@ export function renderMol(src) {
     const ta = b.type !== '~' && A.label ? trimFor(A, ux, uy) : 0, tb = b.type !== '~' && Bt.label ? trimFor(Bt, -ux, -uy) : 0;
     const s = { x: p.x + ux * ta, y: p.y + uy * ta }, e = { x: q.x - ux * tb, y: q.y - uy * tb };
     grow(p.x, p.y); grow(q.x, q.y);
+    if (b.c) out.push(`<g class="c-${b.c}">`);
     if (b.type === '-' || b.type === '~') out.push(seg(s.x, s.y, e.x, e.y));
     else if (b.type === '#') { out.push(seg(s.x, s.y, e.x, e.y)); for (const k of [1, -1]) out.push(seg(s.x + nx * DBL * k, s.y + ny * DBL * k, e.x + nx * DBL * k, e.y + ny * DBL * k)); }
     else if (b.type === '=') {
@@ -186,6 +193,7 @@ export function renderMol(src) {
         out.push(seg(cx + nx * w, cy + ny * w, cx - nx * w, cy - ny * w, LW * 0.8));
       }
     }
+    if (b.c) out.push('</g>');
   }
 
   // atom labels
@@ -200,7 +208,7 @@ export function renderMol(src) {
     const width = (s) => [...s].reduce((w, ch) => w + cw(ch, /\d/.test(ch)), 0) * FS;
     const span = (s) => [...s].map((ch) => (/\d/.test(ch) ? `<tspan dy="${f(0.22 * FS)}" font-size="${f(0.7 * FS)}">${ch}</tspan><tspan dy="${f(-0.22 * FS)}">​</tspan>` : esc(ch))).join('');
     const y = p.y + 0.36 * FS; const wm = width(mid);
-    const ac = a.hl ? 'atom hl' : 'atom';
+    const ac = a.hl ? `atom hl c-${a.hl}` : 'atom';
     out.push(`<text x="${f(p.x)}" y="${f(y)}" text-anchor="middle" class="${ac}">${span(mid)}</text>`);
     if (pre) { out.push(`<text x="${f(p.x - wm / 2)}" y="${f(y)}" text-anchor="end" class="${ac}">${span(pre)}</text>`); grow(p.x - wm / 2 - width(pre), p.y, FS * 0.5); }
     if (post) { out.push(`<text x="${f(p.x + wm / 2)}" y="${f(y)}" text-anchor="start" class="${ac}">${span(post)}</text>`); grow(p.x + wm / 2 + width(post), p.y, FS * 0.5); }
@@ -208,9 +216,10 @@ export function renderMol(src) {
 
   for (const l of lines) {
     const x1 = l.x1 * B, y1 = -l.y1 * B, x2 = l.x2 * B, y2 = -l.y2 * B; grow(x1, y1); grow(x2, y2);
-    out.push(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke-width="${f(LW)}" class="${l.dash ? 'dash' : 'aux'}"/>`);
+    out.push(`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke-width="${f(LW)}" class="${l.dash ? 'dash' : 'aux'}${l.c ? ` c-${l.c}` : ''}"/>`);
   }
   for (const r of arrows) {
+    if (r.c) out.push(`<g class="c-${r.c}">`);
     const x1 = r.x1 * B, y1 = -r.y1 * B, x2 = r.x2 * B, y2 = -r.y2 * B; grow(x1, y1, 6); grow(x2, y2, 6);
     const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d, nx = -uy, ny = ux; const hl = 0.24 * B, hw = 0.09 * B;
     const head = (x, y, sx) => `<polygon points="${f(x)},${f(y)} ${f(x - sx * ux * hl + nx * hw)},${f(y - sx * uy * hl + ny * hw)} ${f(x - sx * ux * hl - nx * hw)},${f(y - sx * uy * hl - ny * hw)}" class="fill"/>`;
@@ -218,10 +227,12 @@ export function renderMol(src) {
       const g = 0.075 * B, ax = x1 - nx * g, ay = y1 - ny * g, bx = x2 - nx * g, by = y2 - ny * g, cx = x1 + nx * g, cy = y1 + ny * g, dx = x2 + nx * g, dy = y2 + ny * g;
       out.push(seg(ax, ay, bx, by)); out.push(`<polygon points="${f(bx)},${f(by)} ${f(bx - ux * hl - nx * hw * 1.3)},${f(by - uy * hl - ny * hw * 1.3)} ${f(bx - ux * hl)},${f(by - uy * hl)}" class="fill"/>`);
       out.push(seg(cx, cy, dx, dy)); out.push(`<polygon points="${f(cx)},${f(cy)} ${f(cx + ux * hl + nx * hw * 1.3)},${f(cy + uy * hl + ny * hw * 1.3)} ${f(cx + ux * hl)},${f(cy + uy * hl)}" class="fill"/>`);
+      if (r.c) out.push('</g>');
       continue;
     }
     out.push(seg(x1 + (r.both ? ux * hl * 0.8 : 0), y1 + (r.both ? uy * hl * 0.8 : 0), x2 - ux * hl * 0.8, y2 - uy * hl * 0.8));
     out.push(head(x2, y2, 1)); if (r.both) out.push(head(x1, y1, -1));
+    if (r.c) out.push('</g>');
   }
   for (const c of circles) { grow(c.x * B, -c.y * B, c.r * B); out.push(`<circle cx="${f(c.x * B)}" cy="${f(-c.y * B)}" r="${f(c.r * B)}" class="ring" stroke-width="${f(LW)}"/>`); }
   const off = (a, ang, d) => { const p = P(a), r = (ang * Math.PI) / 180; return { x: p.x + Math.cos(r) * d, y: p.y - Math.sin(r) * d, ux: Math.cos(r), uy: -Math.sin(r) }; };
@@ -246,9 +257,11 @@ export function renderMol(src) {
     const tp = { x: ctrl.x - p.x, y: ctrl.y - p.y }; const pl = Math.hypot(tp.x, tp.y) || 1; p = { x: p.x + (tp.x / pl) * trimStart, y: p.y + (tp.y / pl) * trimStart };
     const hx = (q.x - ctrl.x) / tl, hy = (q.y - ctrl.y) / tl, hl = 0.22 * B, hw = 0.085 * B; const bx = q.x - hx * hl, by = q.y - hy * hl;
     grow(p.x, p.y); grow(q.x, q.y); grow(ctrl.x, ctrl.y);
+    if (c.c) out.push(`<g class="c-${c.c}">`);
     out.push(`<path d="M${f(p.x)} ${f(p.y)} Q${f(ctrl.x)} ${f(ctrl.y)} ${f(bx + hx * hl * 0.3)} ${f(by + hy * hl * 0.3)}" class="arcl" stroke-width="${f(LW)}"/>`);
     out.push(c.half ? `<polygon points="${f(q.x)},${f(q.y)} ${f(bx + hy * hw * 1.2)},${f(by - hx * hw * 1.2)} ${f(bx)},${f(by)}" class="fill accent"/>`
       : `<polygon points="${f(q.x)},${f(q.y)} ${f(bx + hy * hw)},${f(by - hx * hw)} ${f(bx - hy * hw)},${f(by + hx * hw)}" class="fill accent"/>`);
+    if (c.c) out.push('</g>');
   }
   for (const a of dots) { const p = P(a); out.push(`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${f(0.07 * B)}" class="fill"/>`); }
   for (const c of arcs) {
@@ -267,7 +280,7 @@ export function renderMol(src) {
     const size = cls === 'num' ? 0.36 * B : 0.38 * B;
     const anchor = o.includes('start') ? 'start' : o.includes('end') ? 'end' : 'middle';
     const est = t.s.replace(/[_^]\{|\}/g, '').length * size * 0.55; grow(anchor === 'start' ? x + est : anchor === 'end' ? x - est : x - est / 2, y, size * 0.7); grow(anchor === 'middle' ? x + est / 2 : x, y, size * 0.7);
-    out.push(`<text x="${f(x)}" y="${f(y + size * 0.35)}" text-anchor="${anchor}" font-size="${f(size)}" class="${cls}">${esc(t.s).replace(/([_^])\{([^}]*)\}/g, (m, k, v) => { const d = f((k === '_' ? 0.25 : -0.38) * size); return `<tspan dy="${d}" font-size="${f(0.7 * size)}">${v}</tspan><tspan dy="${f(-d)}">\u200b</tspan>`; })}</text>`);
+    out.push(`<text x="${f(x)}" y="${f(y + size * 0.35)}" text-anchor="${anchor}" font-size="${f(size)}" class="${cls}${colourOf(o) ? ` c-${colourOf(o)}` : ''}">${esc(t.s).replace(/([_^])\{([^}]*)\}/g, (m, k, v) => { const d = f((k === '_' ? 0.25 : -0.38) * size); return `<tspan dy="${d}" font-size="${f(0.7 * size)}">${v}</tspan><tspan dy="${f(-d)}">\u200b</tspan>`; })}</text>`);
   }
 
   const pad = 0.3 * B; const vx = box.x0 - pad, vy = box.y0 - pad, vw = box.x1 - box.x0 + 2 * pad, vh = box.y1 - box.y0 + 2 * pad;

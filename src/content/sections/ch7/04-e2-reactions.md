@@ -25,6 +25,8 @@ For E2, the H and the leaving group must be **[[anti-periplanar]]**: in the **sa
 | syn-periplanar (0°) | eclipsed | no: same plane but same side |
 | **anti-periplanar (180°)** | staggered | **yes** |
 
+> **Colour key** for reaction drawings: <span style="color:#b3261e">red</span> = leaving group, <span style="color:#1d5bb8">blue</span> = nucleophile and the bond it forms, <span style="color:#b04a00">orange</span> = the H a base removes, <span style="color:#1e7b45">green</span> = a group that moves, <span style="color:#6b509c">violet</span> = the new π bond.
+
 ```mol
 alt: Newman projection of 2-bromobutane with the front-carbon H pointing up and the back-carbon Br pointing down, 180 degrees apart. The two methyl groups are on opposite sides. E2 gives trans-2-butene.
 caption: Rotate until H and Br are anti. The groups left behind keep their places, so the two CH<sub>3</sub>'s here end up trans.
@@ -39,15 +41,19 @@ at nk1 0.390 0.225
 from nb1 nk1 30 0.6 "CH3"
 at nk2 -0.390 0.225
 from nb2 nk2 150 0.6 "H"
-mark nf0 nb0
+mark nf0 orange
+mark nb0 red
+color nf0 orange
+color nb0 red
 text 0 -2.1 "H and Br anti (180°)" cap
 arrow 2.0 0 3.6 0
-text 2.8 0.4 "base" num
+text 2.8 0.4 "base" num orange
 origin 4.4 0
 at a 0 -0.25
 from b a 30
 from c b 330
 bond b=c
+tint violet b-c
 from d c 30
 text 1.3 -1.85 "trans-2-butene" cap
 origin 0 0
@@ -69,6 +75,8 @@ caption: <i>trans</i>-1-Chloro-2-methylcyclohexane gives only 3-methylcyclohexen
 ring r 0 0 6 90
 from cl r1 90 "Cl"
 bond r1>cl
+color cl red
+tint red r1-cl
 from me r2 30
 bond r2:me
 text 0 -1.9 "trans" cap
@@ -77,6 +85,7 @@ text 2.8 0.4 "NaOEt" num
 origin 5.4 0
 ring p 0 0 6 90
 bond p6=p1
+tint violet p6-p1
 from pm p2 30
 bond p2:pm
 text 0 -1.9 "only product" cap

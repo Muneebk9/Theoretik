@@ -57,13 +57,13 @@ from ko k1 90 "O"
 bond k1=ko
 from k2 k1 330
 from k3 k2 30
-text 0.72 1.3 "a" bold
-text 0.72 -1.3 "a" bold
-text -1.45 0 "b" bold
-text -0.72 1.3 "c" bold
-text -0.72 -1.3 "c" bold
-text 2.732 -0.42 "d" bold
-text 3.95 0.5 "e" bold
+text 0.72 1.3 "H_{a}" bold blue
+text 0.72 -1.3 "H_{a}" bold blue
+text -1.45 0 "H_{b}" bold orange
+text -0.72 1.3 "H_{c}" bold green
+text -0.72 -1.3 "H_{c}" bold green
+text 2.732 -0.42 "H_{d}" bold red
+text 3.95 0.5 "H_{e}" bold violet
 origin 0 0
 line 0 0 11 0
 line 0.647 0 0.647 -0.12
@@ -85,10 +85,10 @@ text 8.412 -0.45 "2" num
 text 9.706 -0.45 "1" num
 text 11.0 -0.45 "0" num
 text 5.5 -0.95 "δ (ppm)" num
-line 0.649 0 0.649 0.9
-line 0.749 0 0.749 0.9
-text 0.399 1.2 "a" bold
-text 0.399 1.62 "2H, d" num
+line 0.649 0 0.649 0.9 blue
+line 0.749 0 0.749 0.9 blue
+text 0.399 1.2 "H_{a}" bold blue
+text 0.399 1.62 "2H, d" num blue
 line 1.114 0 1.114 0.42
 line 1.174 0 1.174 0.63
 line 1.234 0 1.234 1.05
@@ -96,19 +96,19 @@ line 1.294 0 1.294 0.84
 line 1.354 0 1.354 1.26
 line 1.414 0 1.414 0.63
 line 1.474 0 1.474 0.42
-text 1.644 1.56 "b, c" bold
-text 1.644 1.98 "3H, m" num
-line 6.968 0 6.968 0.33
-line 7.068 0 7.068 0.99
-line 7.168 0 7.168 0.99
-line 7.268 0 7.268 0.33
-text 7.118 1.29 "d" bold
-text 7.118 1.71 "2H, q" num
-line 9.308 0 9.308 0.765
-line 9.408 0 9.408 1.53
-line 9.508 0 9.508 0.765
-text 9.408 1.83 "e" bold
-text 9.408 2.25 "3H, t" num
+text 1.644 1.56 "H_{b}, H_{c}" bold
+text 1.644 1.98 "3H, m" num 
+line 6.968 0 6.968 0.33 red
+line 7.068 0 7.068 0.99 red
+line 7.168 0 7.168 0.99 red
+line 7.268 0 7.268 0.33 red
+text 7.118 1.29 "H_{d}" bold red
+text 7.118 1.71 "2H, q" num red
+line 9.308 0 9.308 0.765 violet
+line 9.408 0 9.408 1.53 violet
+line 9.508 0 9.508 0.765 violet
+text 9.408 1.83 "H_{e}" bold violet
+text 9.408 2.25 "3H, t" num violet
 ```
 
 ## Worked example 2: C<sub>4</sub>H<sub>10</sub>O

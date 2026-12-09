@@ -45,6 +45,8 @@ from c b 330
 from d c 30
 from bm b 90 0.8
 from br b 270 0.9 "Br"
+color br red
+tint red b-br
 from cm c 270 0.8
 arrow 3.0 0 4.4 0
 text 3.7 0.4 "base, heat" num
@@ -56,6 +58,7 @@ from d2 c2 30
 from bm2 b2 90 0.8
 from cm2 c2 270 0.8
 bond b2=c2
+tint violet b2-c2
 text 1.3 -1.6 "Zaitsev" cap
 origin 10.0 0
 at a3 0 0
@@ -65,6 +68,7 @@ from d3 c3 30
 from bm3 b3 90 0.8
 from cm3 c3 270 0.8
 bond a3=b3
+tint violet a3-b3
 text 1.3 -1.6 "Hofmann" cap
 text -1.0 0 "+" bold
 origin 0 0

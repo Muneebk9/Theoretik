@@ -167,6 +167,20 @@ a.card:hover .card-title{color:var(--violet)}
 .section-body a.term{color:inherit;text-decoration:underline dotted var(--violet);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help}
 .section-body a.term:hover,.section-body a.term:focus-visible{color:var(--violet)}
 .mol circle.ring{fill:none;stroke:currentColor}
+/* meaning colours in drawings (key in src/content/sections/_README.md); all ≥ 4.5:1 on white */
+.mol{--c-red:#b3261e;--c-blue:#1d5bb8;--c-green:#1e7b45;--c-orange:#b04a00;--c-violet:var(--violet)}
+.mol g.c-red,.mol text.c-red,.mol line.c-red{color:var(--c-red);fill:var(--c-red)}
+.mol g.c-blue,.mol text.c-blue,.mol line.c-blue{color:var(--c-blue);fill:var(--c-blue)}
+.mol g.c-green,.mol text.c-green,.mol line.c-green{color:var(--c-green);fill:var(--c-green)}
+.mol g.c-orange,.mol text.c-orange,.mol line.c-orange{color:var(--c-orange);fill:var(--c-orange)}
+.mol g.c-violet,.mol text.c-violet,.mol line.c-violet{color:var(--c-violet);fill:var(--c-violet)}
+.mol line.c-red,.mol line.c-blue,.mol line.c-green,.mol line.c-orange,.mol line.c-violet{stroke:currentColor}
+.mol g[class^="c-"] path.arcl{stroke:currentColor}
+.mol g[class^="c-"] polygon.accent{fill:currentColor}
+.mol circle.mark.c-red{fill:#fbeceb;stroke:var(--c-red)}
+.mol circle.mark.c-blue{fill:#e9f0fb;stroke:var(--c-blue)}
+.mol circle.mark.c-green{fill:#e8f4ed;stroke:var(--c-green)}
+.mol circle.mark.c-orange{fill:#fcefe4;stroke:var(--c-orange)}
 
 /* interactive widgets (src/lib/widgets.js) */
 .widget{margin:24px 0}

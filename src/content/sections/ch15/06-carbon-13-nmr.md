@@ -92,9 +92,11 @@ text 8.35 0.55 "alkyl C (sp^{3})" end
 - In **DEPT-135**, a **down** peak = CH<sub>2</sub>. An **up** peak that is **not** in DEPT-90 = CH<sub>3</sub>.
 - A carbon in the broadband spectrum but **missing from both DEPTs** = a **C with no H** (C=O, quaternary C).
 
+In this figure the letters label **carbons** (C<sub>a</sub>, C<sub>b</sub>...), and each carbon's peak has the same colour.
+
 ```mol
 alt: Ethyl 2-methylpropanoate with carbons labelled: a, the C=O; b, the O–CH2; c, the CH; d, the ethyl CH3; e, the two equivalent CH3 groups on the CH. Three spectra on a 200 to 0 ppm axis. Broadband: a at 177, b at 60, c at 34, e at 19, d at 14. DEPT-90: only c. DEPT-135: c, e and d point up, b points down, a is missing.
-caption: 6 carbons, 5 signals (the two e carbons are equivalent). a vanishes in both DEPTs, so it has no H.
+caption: 6 carbons, 5 signals (the two Ce carbons are equivalent). Ca vanishes in both DEPTs, so it has no H.
 origin 3.2 10.4
 at p1 0 0
 from p2 p1 30
@@ -106,12 +108,12 @@ from pm p2 90
 from po p3 270 "O"
 bond p3=po
 origin 0 0
-text 2.8 10.4 "e" bold
-text 4.45 11.9 "e" bold
-text 3.69 11.12 "c" bold
-text 4.932 10.82 "a" bold
-text 6.664 9.98 "b" bold
-text 7.9 10.9 "d" bold
+text 2.8 10.4 "C_{e}" bold violet
+text 4.45 11.9 "C_{e}" bold violet
+text 3.69 11.12 "C_{c}" bold green
+text 4.932 10.82 "C_{a}" bold blue
+text 6.664 9.98 "C_{b}" bold orange
+text 7.9 10.9 "C_{d}" bold red
 line 0 6.2 11 6.2
 line 0.0 6.2 0.0 6.08
 line 1.1 6.2 1.1 6.08
@@ -125,16 +127,16 @@ line 8.8 6.2 8.8 6.08
 line 9.9 6.2 9.9 6.08
 line 11.0 6.2 11.0 6.08
 text 0 7.9 "broadband decoupled: every C" start
-line 1.265 6.2 1.265 6.725
-text 1.265 7.025 "a" bold
-line 7.7 6.2 7.7 7.4
-text 7.7 7.7 "b" bold
-line 9.13 6.2 9.13 7.4
-text 9.13 7.7 "c" bold
-line 9.955 6.2 9.955 7.7
-text 9.955 8.0 "e" bold
-line 10.23 6.2 10.23 7.025
-text 10.23 7.325 "d" bold
+line 1.265 6.2 1.265 6.725 blue
+text 1.265 7.025 "C_{a}" bold blue
+line 7.7 6.2 7.7 7.4 orange
+text 7.7 7.7 "C_{b}" bold orange
+line 9.13 6.2 9.13 7.4 green
+text 9.13 7.7 "C_{c}" bold green
+line 9.955 6.2 9.955 7.7 violet
+text 9.955 8.0 "C_{e}" bold violet
+line 10.23 6.2 10.23 7.025 red
+text 10.23 7.325 "C_{d}" bold red
 line 0 3.6 11 3.6
 line 0.0 3.6 0.0 3.48
 line 1.1 3.6 1.1 3.48
@@ -148,8 +150,8 @@ line 8.8 3.6 8.8 3.48
 line 9.9 3.6 9.9 3.48
 line 11.0 3.6 11.0 3.48
 text 0 5.3 "DEPT-90: CH only" start
-line 9.13 3.6 9.13 4.8
-text 9.13 5.1 "c" bold
+line 9.13 3.6 9.13 4.8 green
+text 9.13 5.1 "C_{c}" bold green
 line 0 1.3 11 1.3
 line 0.0 1.3 0.0 1.18
 line 1.1 1.3 1.1 1.18
@@ -170,12 +172,12 @@ text 8.8 0.85 "40" num
 text 11.0 0.85 "0" num
 text 5.5 0.35 "δ (ppm)" num
 text 0 3.0 "DEPT-135: CH, CH_{3} up · CH_{2} down" start
-line 7.7 1.3 7.7 0.1
-text 7.7 -0.25 "b" bold
-line 9.13 1.3 9.13 2.5
-text 9.13 2.8 "c" bold
-line 9.955 1.3 9.955 2.8
-text 9.955 3.1 "e" bold
-line 10.23 1.3 10.23 2.125
-text 10.23 2.425 "d" bold
+line 7.7 1.3 7.7 0.1 orange
+text 7.7 -0.25 "C_{b}" bold orange
+line 9.13 1.3 9.13 2.5 green
+text 9.13 2.8 "C_{c}" bold green
+line 9.955 1.3 9.955 2.8 violet
+text 9.955 3.1 "C_{e}" bold violet
+line 10.23 1.3 10.23 2.125 red
+text 10.23 2.425 "C_{d}" bold red
 ```
