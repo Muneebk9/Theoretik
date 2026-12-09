@@ -39,7 +39,9 @@ Total time: about an hour. Total cost: about $10–15 a year (the domain); every
 
 ## 5. Contact form + analytics (5 min)
 1. The contact address (theoretik9@gmail.com) is already set in `src/data/site.js`. Only add `PUBLIC_CONTACT_EMAIL` in Cloudflare if you want a different one.
-2. Messages arrive in Supabase → Table Editor → `feedback`.
+2. Messages are saved in Supabase → Table Editor → `feedback`. To get an email at theoretik9@gmail.com
+   for each new one, follow the 5 steps at the top of `supabase/feedback-alerts.sql` (free Resend
+   account, save its key in Supabase Vault, run the file).
 3. Analytics (free, cookie-free): Cloudflare → Analytics & Logs → Web Analytics → add site → copy the
    token into `PUBLIC_CF_ANALYTICS_TOKEN`. (Or use Plausible with `PUBLIC_PLAUSIBLE_DOMAIN`.)
 4. Redeploy.
