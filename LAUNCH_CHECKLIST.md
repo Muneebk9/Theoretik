@@ -17,7 +17,7 @@ Total time: about an hour. Total cost: about $10–15 a year (the domain); every
    (in preview mode, with browser-only accounts).
 
 ## 3. Domain (10 min, ~$10–15/yr)
-1. Cloudflare dashboard → Domain Registration → search for a name (e.g. theoretik.com / .org / .study).
+1. Cloudflare dashboard → Domain Registration → search for a name (theoretik.com and .org are taken; theoretik.app was the pick).
 2. Buy it, then in your Pages project → Custom domains → add it. HTTPS is automatic.
 3. Add environment variable `SITE_URL` = `https://yourdomain` and redeploy (fixes sitemap and share links).
 4. Optional: free email forwarding (Cloudflare → Email Routing) so `hello@yourdomain` reaches your inbox.
@@ -38,7 +38,7 @@ Total time: about an hour. Total cost: about $10–15 a year (the domain); every
    Note: free Supabase projects pause after a week with no visits; open the dashboard to wake it.
 
 ## 5. Contact form + analytics (5 min)
-1. Add `PUBLIC_CONTACT_EMAIL` = the address you want messages to fall back to.
+1. The contact address (theoretik9@gmail.com) is already set in `src/data/site.js`. Only add `PUBLIC_CONTACT_EMAIL` in Cloudflare if you want a different one.
 2. Messages arrive in Supabase → Table Editor → `feedback`.
 3. Analytics (free, cookie-free): Cloudflare → Analytics & Logs → Web Analytics → add site → copy the
    token into `PUBLIC_CF_ANALYTICS_TOKEN`. (Or use Plausible with `PUBLIC_PLAUSIBLE_DOMAIN`.)
