@@ -13,7 +13,9 @@
  *     saved:    { "<unitId>": timestamp },                 // saved units
  *     notes:    { "<unitId>": "text" }, notesAt: { "<unitId>": timestamp },
  *     mechanisms: { "<slug>": timestamp },                // mechanism finished / practised
- *     last: { cid, ui, ts } | null }
+ *     read:     { "<unitId>/<sectionSlug>": timestamp },  // section marked as read (fix list #18)
+ *     last: { cid, ui, ts } | null,                       // last unit opened
+ *     lastSec: { cid, unit, slug, title, ch, n, of, ts, next: { slug, title } | null } | null }   // last section opened ("Continue where you left off")
  *
  * Progress and notes are keyed by chapter id, so a unit shared by both courses
  * (Ch 12, 13, 16) shares them.
@@ -46,7 +48,7 @@ const OAUTH_MAX_AGE = 15 * 60 * 1000;
 const PROVIDERS_KEY = 'theoretik.providers';     // sessionStorage: { google, at }
 const PROVIDERS_MAX_AGE = 10 * 60 * 1000;
 
-const blankData = () => ({ progress: {}, saved: {}, notes: {}, notesAt: {}, mechanisms: {}, last: null });
+const blankData = () => ({ progress: {}, saved: {}, notes: {}, notesAt: {}, mechanisms: {}, read: {}, last: null, lastSec: null });
 function normalise(u) {
   if (!u) return null;
   const d = blankData();
@@ -141,8 +143,8 @@ const remote = (() => {
     if (!current || !uid) return;
     pendingSave = false;
     const c = await client();
-    const { progress, saved, notes, notesAt, mechanisms, last } = current;
-    const { error } = await c.from('user_progress').upsert({ user_id: uid, data: { progress, saved, notes, notesAt, mechanisms, last }, updated_at: new Date().toISOString() });
+    const { progress, saved, notes, notesAt, mechanisms, read, last, lastSec } = current;
+    const { error } = await c.from('user_progress').upsert({ user_id: uid, data: { progress, saved, notes, notesAt, mechanisms, read, last, lastSec }, updated_at: new Date().toISOString() });
     if (error) { console.warn('[theoretik] save failed', error); pendingSave = true; }
   }
   if (typeof window !== 'undefined') {

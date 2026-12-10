@@ -1,11 +1,15 @@
 ---
 import Page from '../../../layouts/Page.astro';
+import { getCollection } from 'astro:content';
 import { UNITS, COURSE_ORDER, COURSE_META, plain } from '../../../data/courses.js';
 export function getStaticPaths() { return Object.keys(COURSE_ORDER).map((cid) => ({ params: { course: cid } })); }
 const { course: cid } = Astro.params;
 const course = COURSE_META[cid];
 const units = COURSE_ORDER[cid].map((id) => UNITS[id]);
 const other = cid === 'oc1' ? 'oc2' : 'oc1';
+const sections = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
+const slugsOf = (id) => sections.filter((x) => x.data.unit === id).map((x) => x.data.slug);
+const restText = (u) => [slugsOf(u.id).length && `${slugsOf(u.id).length} sections`, u.c.length && `${u.c.length} concepts`].filter(Boolean).join(' · ') || 'Coming soon';
 ---
 <Page title={course.name} description={`All ${units.length} units of ${course.name} on Theoretik, in lecture order: key concepts, animated mechanisms and progress tracking.`} crumbs={[{ label: course.name }]}>
   <p class="kicker">Organic Chemistry</p>
@@ -13,25 +17,37 @@ const other = cid === 'oc1' ? 'oc2' : 'oc1';
   <p class="lede">{units.length} units in lecture order. Pick a unit to see its key concepts, mechanisms and lessons. <a href={`/#${cid}`}>Explore it as a carbon chain</a> on the homepage.</p>
   <ol class="unit-list" id="unit-list">
     {units.map((u, i) => (
-      <li><a href={`/learn/${cid}/${u.id}/`} data-unit={u.id} data-count={u.c.length}>
+      <li><a href={`/learn/${cid}/${u.id}/`} data-unit={u.id} data-count={u.c.length} data-secs={slugsOf(u.id).join(' ')}>
         <span class="n">{String(i + 1).padStart(2, '0')}</span>
-        <span><span class="t">{u.t}</span><span class="s">Chapter {u.ch}{COURSE_ORDER[other].includes(u.id) && ` · Also in ${COURSE_META[other].name}`}</span></span>
-        <span class="c" data-progress>{u.c.length ? `${u.c.length} concepts` : 'Coming soon'}</span>
+        <span><span class="t">{u.t}</span><span class="s">Chapter {u.ch}{COURSE_ORDER[other].includes(u.id) && ` · Also in ${COURSE_META[other].name}`}</span>
+          <span class="ubar" aria-hidden="true" hidden><span></span></span></span>
+        <span class="c" data-progress data-rest={restText(u)}>{restText(u)}</span>
       </a></li>
     ))}
   </ol>
   <p class="muted small" style="margin-top:28px">Looking for the other course? <a href={`/learn/${other}/`}>{COURSE_META[other].name}</a></p>
 </Page>
-<style>.unit-list{list-style:none}</style>
+<style>
+  .unit-list{list-style:none}
+  .ubar{display:block;position:relative;max-width:220px;height:3px;margin-top:8px;border-radius:2px;background:#eeeaf3;overflow:hidden}
+  .ubar[hidden]{display:none}
+  .ubar>span{position:absolute;left:0;top:0;bottom:0;background:var(--violet);border-radius:2px}
+  @media (max-width:520px){ #unit-list a{grid-template-columns:32px minmax(0,1fr)} #unit-list .c{grid-column:2;white-space:normal} }
+</style>
 <script>
+  /* signed in: sections read (with a bar) and concepts reviewed per unit (fix list #18) */
+  import { readCount } from '../../../lib/reading.js';
   function paint() {
     const u = window.TheoretikStore && window.TheoretikStore.user();
     document.querySelectorAll('#unit-list a').forEach((a) => {
-      const n = +a.dataset.count; if (!n) return;
-      const c = a.querySelector('[data-progress]');
-      if (!u) { c.textContent = `${n} concepts`; return; }
-      let d = 0; for (let i = 0; i < n; i++) if (u.progress[`${a.dataset.unit}.${i}`]) d++;
-      c.textContent = `${d} of ${n} reviewed`;
+      const n = +a.dataset.count, secs = a.dataset.secs ? a.dataset.secs.split(' ') : [];
+      const c = a.querySelector('[data-progress]'), bar = a.querySelector('.ubar');
+      if (!u) { c.textContent = c.dataset.rest; bar.hidden = true; return; }
+      const parts = [];
+      if (secs.length) { const r = readCount(u, a.dataset.unit, secs); parts.push(`${r}/${secs.length} sections read`); bar.hidden = false; bar.firstElementChild.style.width = Math.round((r * 100) / secs.length) + '%'; }
+      else bar.hidden = true;
+      if (n) { let d = 0; for (let i = 0; i < n; i++) if (u.progress[`${a.dataset.unit}.${i}`]) d++; parts.push(`${d}/${n} concepts`); }
+      c.textContent = parts.join(' · ') || c.dataset.rest;
     });
   }
   window.addEventListener('theoretik:auth', paint);

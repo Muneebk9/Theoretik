@@ -54,12 +54,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
     {secs.length > 0 && (
       <section aria-labelledby="secs-h">
         <h2 id="secs-h">Sections</h2>
+        <div class="sec-progress" id="sec-progress" data-unit={u.id} hidden>
+          <div class="bar" role="progressbar" aria-labelledby="sec-progress-label" aria-valuemin="0" aria-valuemax={secs.length} aria-valuenow="0"><span></span></div>
+          <p class="sec-progress-label" id="sec-progress-label"></p>
+        </div>
         <ol class="sec-list">
           {secs.map((x, i) => (
-            <li><a href={`/learn/${cid}/${u.id}/${x.slug}/`}><span class="n">{i + 1}</span><span class="t">{x.title}</span><span class="s">{x.summary}</span></a></li>
+            <li><a href={`/learn/${cid}/${u.id}/${x.slug}/`} data-slug={x.slug}><span class="n">{i + 1}</span><span class="t">{x.title}</span><span class="s">{x.summary}<span class="sr" data-read-sr hidden> (read)</span></span><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.4 2.3 5.2-5.4" /></svg></a></li>
           ))}
         </ol>
-        <a class="btn" href={`/learn/${cid}/${u.id}/${secs[0].slug}/`}>Start reading <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn" id="sec-go" href={`/learn/${cid}/${u.id}/${secs[0].slug}/`}><span class="lbl">Start reading</span> <span aria-hidden="true">&rarr;</span></a>
       </section>
     )}
 
@@ -138,11 +142,22 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
   .lesson-stubs .soon{color:var(--faint);font-size:12px}
   @media (max-width:520px){.lesson-stubs li{grid-template-columns:minmax(0,1fr)}.lesson-stubs .soon{display:none}}
   .sec-list{list-style:none;max-width:760px;margin:0 0 22px;padding:0;border-top:1px solid var(--line)}
-  .sec-list a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;padding:13px 2px;border-bottom:1px solid var(--hair);color:var(--navy);text-decoration:none}
+  .sec-list a{display:grid;grid-template-columns:34px minmax(0,1fr) 14px;gap:2px 10px;padding:13px 2px;border-bottom:1px solid var(--hair);color:var(--navy);text-decoration:none}
   .sec-list a:hover .t{color:var(--violet)}
   .sec-list .n{grid-row:span 2;color:var(--faint);font-size:12px;letter-spacing:.08em;padding-top:3px}
   .sec-list .t{font-size:16px;transition:color 160ms ease}
-  .sec-list .s{color:var(--muted);font-size:13px;line-height:1.5}
+  .sec-list .s{grid-column:2;color:var(--muted);font-size:13px;line-height:1.5}
+  .sec-list .tick{grid-column:3;grid-row:1;width:14px;height:14px;margin-top:4px;visibility:hidden}
+  .sec-list .tick path{fill:none;stroke:var(--violet);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .sec-list a.done .tick{visibility:visible}
+  .sec-list a.done .n{color:var(--violet)}
+  .sec-progress{max-width:760px;margin:0 0 16px}
+  .sec-progress .bar{position:relative;height:4px;border-radius:2px;background:#eeeaf3;overflow:hidden}
+  .sec-progress .bar>span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--violet);border-radius:2px;transition:width 300ms ease}
+  .sec-progress-label{margin:7px 0 0;color:var(--muted);font-size:12px}
+  #sec-go{max-width:100%}
+  #sec-go .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media (prefers-reduced-motion:reduce){.sec-progress .bar>span{transition:none}}
   .stub-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 40px;max-width:760px}
   .notes{display:block;width:100%;max-width:760px;min-height:130px;resize:vertical;padding:12px 13px;border:1px solid #8f8a96;border-radius:2px;background:#fff;color:var(--navy);font:400 15px/1.55 var(--font)}
   .notes-status{min-height:1.4em;margin:6px 0 0;color:var(--faint);font-size:12px}
@@ -157,6 +172,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
 </style>
 
 <script>
+  import { initChapterProgress } from '../../../lib/reading.js';
+  initChapterProgress();   // sections read + "Continue reading" (fix list #18)
   /* progress, saves and notes for this unit, through the shared account store */
   const root = document.getElementById('unit-root');
   const unitId = root.dataset.unit, cid = root.dataset.cid, ui = +root.dataset.ui, total = +root.dataset.count;

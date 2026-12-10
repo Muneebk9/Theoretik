@@ -195,6 +195,17 @@ js = rep(js, "  if(b.getAttribute('data-act')==='forgot'){",
   }
   if(b.getAttribute('data-act')==='forgot'){""")
 
+# 4d. Section-level "Continue where you left off" (fix list #18). Section pages record user.lastSec; when that is newer
+#     than the last unit opened here, the Overview card links straight to the section (or the next one, once it's read).
+js = rep(js, "    var last=user.last, cont='';\n    if(last&&COURSES[last.cid]){",
+         """    var last=user.last, cont='', ls=user.lastSec;
+    if(ls&&COURSES[ls.cid]&&ls.unit&&ls.slug&&(!last||(ls.ts||0)>=(last.ts||0))){
+      var lsRead=!!(user.read||{})[ls.unit+'/'+ls.slug], lsNext=lsRead&&ls.next&&ls.next.slug?ls.next:null;
+      var lsT=lsNext?lsNext.title:ls.title, lsN=lsNext?ls.n+1:ls.n, lsHref='/learn/'+ls.cid+'/'+ls.unit+'/'+(lsNext?lsNext.slug:ls.slug)+'/';
+      cont='<div class="continue"><div><p class="kicker">'+(lsNext?'Up next':'Continue where you left off')+'</p><h3>'+esc(lsT)+'</h3><p class="muted">'+COURSES[ls.cid].name+' · Ch '+esc(String(ls.ch))+' · Section '+lsN+' of '+ls.of+'</p></div><a class="btn" href="'+esc(lsHref)+'">'+(lsNext?'Read next':'Continue')+' &rarr;</a></div>';
+    }
+    else if(last&&COURSES[last.cid]){""")
+
 # 5. Search: mechanisms and site pages too (they navigate to their own pages).
 js = rep(js, "btn.addEventListener('click',function(){searchDialog.close();if(item.unit){",
          "btn.addEventListener('click',function(){searchDialog.close();if(item.href){location.href=item.href;return;}if(item.unit){")
