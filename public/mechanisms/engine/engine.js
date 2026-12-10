@@ -439,6 +439,18 @@ function mount(M){
   function Ey(tt){return 142-(Eval(tt)-Emin)/((Emax-Emin)||1)*112;}
   var pts=[];for(var tt=0;tt<=LAST+1e-9;tt+=LAST/160)pts.push(f(Ex(tt))+','+f(Ey(tt)));
   var top=EP.reduce(function(a,b){return b.E>a.E?b:a;});
+  /* labels get a white halo so they stay readable where they cross the curve; the first and last labels are
+     anchored inward so they never run off the edge, and the note sits on the side away from the highest peak */
+  var HALO=' stroke="#fff" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"';
+  var noteLeft=Ex(top.t)>157;
+  function Elabel(p){
+    var x=Ex(p.t),anchor='middle';
+    if(p.t<=1e-9){x=Math.max(x-8,22);anchor='start';}
+    else if(p.t>=LAST-1e-9){x=Math.min(x+8,296);anchor='end';}
+    var y=p.below?Ey(p.t)+15:Ey(p.t)-8;
+    if(p.below&&y>143&&y<159)y=159;   // would sit on the x-axis line: drop it just below the axis
+    return '<text x="'+f(x)+'" y="'+f(y)+'" font-size="'+(p.small?9:10.5)+'" fill="'+(p.ts?NAVY:MUTED)+'" text-anchor="'+anchor+'"'+HALO+'>'+p.label+'</text>';
+  }
   var Ebase='<path d="M30,150 L'+pts.join(' L')+' L284,150Z" fill="url(#ef)"/>'+
     '<line x1="18" y1="12" x2="18" y2="150" stroke="#cfcad6"/><line x1="18" y1="150" x2="292" y2="150" stroke="#cfcad6"/>'+
     '<text x="10" y="80" font-size="10" fill="#8a8f99" transform="rotate(-90 10 80)" text-anchor="middle">Free energy</text>'+
@@ -446,9 +458,9 @@ function mount(M){
     '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+NAVY+'" stroke-width="1.8"/>'+
     '<line x1="30" y1="'+f(Ey(0))+'" x2="'+f(Ex(top.t))+'" y2="'+f(Ey(0))+'" stroke="#cfcad6" stroke-dasharray="3 3"/>'+
     '<line x1="'+f(Ex(top.t)-0)+'" y1="'+f(Ey(0))+'" x2="'+f(Ex(top.t))+'" y2="'+f(Ey(top.t)+4)+'" stroke="'+VIOLET+'" stroke-width="1.2" stroke-dasharray="2 2" marker-end="url(#eh)" opacity=".8"/>'+
-    '<text x="'+f(Ex(top.t)-5)+'" y="'+f((Ey(0)+Ey(top.t))/2+4)+'" font-size="11" text-anchor="end" fill="'+VIOLET+'"><tspan font-style="italic">E</tspan><tspan font-size="8" dy="3">a</tspan></text>'+
-    EP.filter(function(p){return p.label;}).map(function(p){var below=p.below;return '<text x="'+f(Ex(p.t))+'" y="'+f(below?Ey(p.t)+15:Ey(p.t)-8)+'" font-size="'+(p.small?9:10.5)+'" fill="'+(p.ts?NAVY:MUTED)+'" text-anchor="middle">'+p.label+'</text>';}).join('')+
-    (M.energy.note?'<text x="288" y="22" font-size="10" fill="#5f6774" text-anchor="end">'+M.energy.note+'</text>':'')+
+    '<text x="'+f(Ex(top.t)-5)+'" y="'+f((Ey(0)+Ey(top.t))/2+4)+'" font-size="11" text-anchor="end" fill="'+VIOLET+'"'+HALO+'><tspan font-style="italic">E</tspan><tspan font-size="8" dy="3">a</tspan></text>'+
+    EP.filter(function(p){return p.label;}).map(Elabel).join('')+
+    (M.energy.note?'<text x="'+(noteLeft?26:288)+'" y="22" font-size="10" fill="#5f6774" text-anchor="'+(noteLeft?'start':'end')+'">'+M.energy.note+'</text>':'')+
     '<text x="30" y="178" font-size="9.5" fill="#8a8f99">'+(M.energy.foot||'')+'</text>';
   function renderEnergy(){
     var x=Ex(t),trail=[];
