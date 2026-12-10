@@ -106,6 +106,7 @@ function build() {
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg || e.target.closest('[data-tkfb-close]')) close();
   });
+  dlg.addEventListener('keydown', (e) => e.stopPropagation());   // typing here mustn't trigger page shortcuts (mechanism arrow keys, "/" search)
   dlg.addEventListener('close', () => {
     document.documentElement.classList.remove('tkfb-open');
     if (trigger && document.contains(trigger)) trigger.focus();

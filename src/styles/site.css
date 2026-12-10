@@ -10,7 +10,7 @@
   color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:16px}
+html{scroll-padding-top:calc(var(--topbar) + 16px)}   /* the header is sticky: keep linked headings below it */
 html,body{margin:0;background:var(--bg);color:var(--navy);font-family:var(--font)}
 body{font:400 15px/1.6 var(--font);-webkit-tap-highlight-color:transparent}
 img,svg{max-width:100%}
@@ -221,3 +221,8 @@ a.card:hover .card-title{color:var(--violet)}
 .mol ellipse.lobe.dark{fill:#8f86a8;stroke:#5d5478}
 .mol ellipse.lobe.empty{fill:#fff;stroke:currentColor}
 .mol polygon.outline{fill:#fff;stroke:currentColor;stroke-width:1.4}
+
+/* a heading opened from search (or any #link) flashes briefly so the eye finds it */
+.prose :is(h2,h3):target{animation:tk-target 2.4s ease-out}
+@keyframes tk-target{0%,35%{background:var(--violet-soft);box-shadow:0 0 0 8px var(--violet-soft)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.prose :is(h2,h3):target{animation:none}}
