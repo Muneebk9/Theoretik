@@ -42,6 +42,7 @@ create policy "progress: update own" on public.user_progress for update to authe
 
 -- ---------------------------------------------------------------- feedback (contact form)
 -- Email alerts for new messages: run supabase/feedback-alerts.sql after this file (see its header).
+-- 24-month auto-delete of old messages (Privacy Policy): run supabase/feedback-cleanup.sql too.
 create table if not exists public.feedback (
   id         bigint generated always as identity primary key,
   created_at timestamptz not null default now(),

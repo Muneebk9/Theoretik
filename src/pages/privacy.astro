@@ -1,10 +1,11 @@
 ---
 /* DRAFT privacy policy, written for a free study site used by students (mostly college, some
-   possibly 13-17). Have it reviewed before launch (see LAUNCH_CHECKLIST.md), fill in the
-   [bracketed] items, then set DRAFT = false. */
+   possibly 13-17). The [bracketed] blanks were filled on Dec 9, 2026 (Indiana, USA; Supabase in
+   us-east-2 Ohio; 24-month message cleanup in supabase/feedback-cleanup.sql). Have it reviewed before
+   launch (see LAUNCH_CHECKLIST.md), then set DRAFT = false. */
 import Page from '../layouts/Page.astro';
 const DRAFT = true;
-const UPDATED = 'December 6, 2026';
+const UPDATED = 'December 9, 2026';
 import { CONTACT_EMAIL as email } from '../data/site.js';
 ---
 <Page title="Privacy Policy" description="What Theoretik collects, why, and how to see, download or delete your data." crumbs={[{ label: 'Privacy' }]} width="text">
@@ -16,7 +17,7 @@ import { CONTACT_EMAIL as email } from '../data/site.js';
     <p class="lede">The short version: we collect as little as we can, we never sell your data or show you ads, and you can download or delete everything at any time.</p>
 
     <h2>Who we are</h2>
-    <p>Theoretik (“we”, “us”) is a free study site for organic chemistry, run by a college student[, based in STATE/COUNTRY]. Questions about privacy go to <a href={`mailto:${email}`}>{email}</a>.</p>
+    <p>Theoretik (“we”, “us”) is a free study site for organic chemistry, run by a college student based in Indiana, USA. Questions about privacy go to <a href={`mailto:${email}`}>{email}</a>.</p>
 
     <h2>What we collect</h2>
     <h3>If you just browse</h3>
@@ -47,15 +48,14 @@ import { CONTACT_EMAIL as email } from '../data/site.js';
     <h2>Who else handles your data</h2>
     <p>We use a few service providers who process data only to run Theoretik for us:</p>
     <ul>
-      <li><b>Supabase</b> stores accounts, progress, notes and messages ([REGION, e.g. United States]).</li>
-      <li><b>[Cloudflare]</b> hosts the website and provides visit counts.</li>
-      <li><b>[Email provider]</b> sends account emails such as sign-up confirmation and password reset.</li>
+      <li><b>Supabase</b> stores accounts, progress, notes and messages, on servers in the United States (Ohio). It also sends account emails, such as sign-up confirmation and password reset.</li>
+      <li><b>Cloudflare</b> hosts the website and provides visit counts.</li>
       <li><b>Resend</b> delivers each new contact message to our email inbox (Gmail) as an alert, so we can read and answer it.</li>
     </ul>
     <p>We may disclose information if the law requires it, or to protect the safety of our users.</p>
 
     <h2>How long we keep it</h2>
-    <p>Account and study data are kept until you delete your account. Contact messages are kept for up to [24 months] and then deleted. Server logs are kept for a short period set by our host.</p>
+    <p>Account and study data are kept until you delete your account. Contact messages are kept for up to 24 months and then deleted automatically. If you delete your account, messages you sent us stay until then but are no longer linked to your account; ask us and we’ll delete them sooner. Server logs are kept for a short period set by our host.</p>
 
     <h2>Your choices and rights</h2>
     <ul>
