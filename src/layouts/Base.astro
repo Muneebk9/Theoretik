@@ -20,6 +20,7 @@ const ogImage = new URL('/og-image.png', Astro.site);
 import '../styles/feedback.css';
 import '../styles/search.css';
 import '../styles/save-prompt.css';
+import '../styles/google.css';
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 const siteLd = { '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: 'Theoretik', url: Astro.site?.toString(), logo: new URL('/icon-512.png', Astro.site).toString() };
@@ -63,6 +64,6 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'EducationalOrganiza
 </head>
 <body class={bodyClass}>
   <slot />
-  <script>import '../lib/store.js'; import '../lib/feedback.js'; import '../lib/search.js'; import '../lib/save-prompt.js';</script>
+  <script>import '../lib/store.js'; import '../lib/feedback.js'; import '../lib/search.js'; import '../lib/save-prompt.js'; import '../lib/google.js';</script>
 </body>
 </html>

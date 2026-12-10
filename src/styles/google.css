@@ -1,0 +1,26 @@
+/* "Continue with Google" (src/lib/google.js). Loaded on every page by Base.astro; carries its own colours so it
+   looks the same on the homepage, in the save prompt and anywhere else.
+   Button colours, border, logo and spacing follow Google's sign-in branding guidelines (light theme). */
+.gsi{--g-violet:#6b509c;--g-muted:#5f6774;--g-line:#e4e1e6;--g-font:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif}
+.gsi[hidden]{display:none}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:44px;margin:0;padding:0 12px;
+  border:1px solid #747775;border-radius:2px;background:#fff;color:#1f1f1f;
+  font:500 14px/20px "Google Sans","Roboto",var(--g-font);letter-spacing:.01em;cursor:pointer;
+  transition:background 160ms ease,box-shadow 160ms ease}
+.gbtn:hover{background:#f7f8f8;box-shadow:0 1px 2px rgba(60,64,67,.25)}
+.gbtn:active{background:#eef0f1}
+.gbtn:focus-visible{outline:2px solid var(--g-violet);outline-offset:2px}
+.gbtn[disabled]{cursor:progress;color:#5f6368}
+.gbtn-g{flex:none;display:block;width:20px;height:20px}
+.gsi-err{margin:0;color:#a3263a;font-size:13px;line-height:1.45}
+.gsi-err:not(:empty){margin-top:8px}
+.gsi-legal{margin:8px 0 0;color:var(--g-muted);font:400 12px/1.5 var(--g-font)}
+.gsi-legal a{color:var(--g-violet)}
+.gsi-or{display:flex;align-items:center;gap:12px;margin:20px 0 0;color:var(--g-muted);font:400 12px/1.2 var(--g-font);letter-spacing:.04em}
+.gsi-or::before,.gsi-or::after{content:"";flex:1;height:1px;background:var(--g-line)}
+
+/* homepage account view: sits between the tabs and the email form */
+.acct-narrow .gsi{margin-top:24px}
+.acct-narrow .gsi:not([hidden]) + .form{margin-top:18px}
+/* save prompt: first of the stacked buttons, same height as the others */
+.tksp .gbtn{min-height:46px}

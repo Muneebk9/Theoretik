@@ -960,7 +960,7 @@ function openUnit(cid,ui){
 function openAccount(tab,returnTo){
   clearTimeout(hoverTimer);
   if(searchDialog.open){searchDialog.close();}
-  if(tab){if(me()){V.acctTab=tab;}else{V.authTab=tab==='signup'?'signup':'signin';}}
+  if(tab){if(me()){V.acctTab=/^(overview|progress|saved|settings)$/.test(tab)?tab:'overview';}else{V.authTab=tab==='signup'?'signup':'signin';}}
   V.returnTo=returnTo||null; V.account=true; V.confirmDelete=false;
   renderAccount(); syncViews(state,state);
   accountView.scrollTop=0;
@@ -980,6 +980,7 @@ function courseSelect(val){
   return '<label class="field">Which course are you taking?<select id="pref" name="pref">'+
     Object.keys(COURSE_PREF).map(function(k){return '<option value="'+k+'"'+(k===val?' selected':'')+'>'+COURSE_PREF[k]+'</option>';}).join('')+'</select></label>';
 }
+function acctBack(){var rt=V.returnTo;return rt?'/#'+rt.cid+'/'+ukey(rt.cid,rt.ui):'/#account';}
 function renderAccount(){
   var user=me();
   if(!user){
@@ -989,6 +990,7 @@ function renderAccount(){
         '<p class="kicker">Your space</p><h1 class="view-title">'+(up?'Create your account':'Welcome back')+'</h1>'+
         '<p class="auth-intro">Track progress concept by concept, save units to revisit, and keep notes beside each unit.</p>'+
         '<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-auth="signin" aria-selected="'+!up+'">Sign in</button><button type="button" class="tab" role="tab" data-auth="signup" aria-selected="'+up+'">Create account</button></div>'+
+        (realAccounts()?'<div data-gsi data-or'+(up?'':' data-legal')+' data-back="'+esc(acctBack())+'"></div>':'')+
         '<form class="form" id="auth-form" novalidate>'+
           (up?field('name','Full name','text','autocomplete="name" required'):'')+
           field('email','Email','email','autocomplete="email" required')+
@@ -1000,6 +1002,7 @@ function renderAccount(){
         (up?'<p class="legal-note">By creating an account you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. You must be at least 13.</p>':(realAccounts()?'<p class="legal-note"><button type="button" class="linkish" data-act="forgot">Forgot your password?</button></p>':''))+
         (realAccounts()?'':'<p class="proto-note">Preview mode: accounts are stored only in this browser and passwords are not checked yet. Real accounts switch on when the site is connected to its database.</p>')+
       '</div></div>';
+    if(window.TheoretikGoogle){window.TheoretikGoogle.mount(accountView);}
     return;
   }
   var tabs=[['overview','Overview'],['progress','Progress'],['saved','Saved'],['settings','Settings']];

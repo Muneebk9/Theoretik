@@ -67,6 +67,20 @@ js = rep(js, "        '<p class=\"proto-note\">Prototype: accounts are stored on
 js = rep(js, "    '<p class=\"muted\" style=\"margin:0 0 12px\">Everything is stored in this browser for now. Download a copy any time.</p>'+",
          "    '<p class=\"muted\" style=\"margin:0 0 12px\">'+(realAccounts()?'Your progress and notes are saved to your Theoretik account. Download a copy any time. See the <a href=\"/privacy/\">Privacy Policy</a>.':'Preview mode: everything is stored in this browser for now. Download a copy any time.')+'</p>'+")
 
+# 4b. "Continue with Google" (fix list #16): an empty slot between the tabs and the email form. src/lib/google.js
+#     fills it and shows it only once Google sign-in is switched on in Supabase. Google returns to the homepage;
+#     the store then reopens the account view, or the unit they were signing in for (V.returnTo).
+js = rep(js, """'<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-auth="signin" aria-selected="'+!up+'">Sign in</button><button type="button" class="tab" role="tab" data-auth="signup" aria-selected="'+up+'">Create account</button></div>'+""",
+         """'<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-auth="signin" aria-selected="'+!up+'">Sign in</button><button type="button" class="tab" role="tab" data-auth="signup" aria-selected="'+up+'">Create account</button></div>'+
+        (realAccounts()?'<div data-gsi data-or'+(up?'':' data-legal')+' data-back="'+esc(acctBack())+'"></div>':'')+""")
+js = rep(js, "    return;\n  }\n  var tabs=[['overview','Overview']",
+         "    if(window.TheoretikGoogle){window.TheoretikGoogle.mount(accountView);}\n    return;\n  }\n  var tabs=[['overview','Overview']")
+js = rep(js, "function renderAccount(){",
+         "function acctBack(){var rt=V.returnTo;return rt?'/#'+rt.cid+'/'+ukey(rt.cid,rt.ui):'/#account';}\nfunction renderAccount(){")
+# /#account when already signed in (e.g. back from Google): show the Overview tab, not an empty tab list.
+js = rep(js, "  if(tab){if(me()){V.acctTab=tab;}else{V.authTab=tab==='signup'?'signup':'signin';}}",
+         "  if(tab){if(me()){V.acctTab=/^(overview|progress|saved|settings)$/.test(tab)?tab:'overview';}else{V.authTab=tab==='signup'?'signup':'signin';}}")
+
 old_submit = js[js.index("    var sum=errSummary(f,errs);if(bad){sum.focus();return;}"):js.index("  if(f.id==='settings-form'){")]
 js = js.replace(old_submit, """    var sum=errSummary(f,errs);if(bad){sum.focus();return;}
     var st=store(); if(!st){formErr.textContent='Still loading. Please try again in a moment.';return;}

@@ -11,8 +11,10 @@
  * If they go on to sign in or create an account, the action is remembered (localStorage, 2 hours) and done for
  * them afterwards, back on the page they came from, so the click they made isn't lost. That also works when they
  * confirm a new account from the emailed link.
- * (#16 adds "Continue with Google" here.)
+ * Once Google sign-in is switched on, "Continue with Google" sits above the two email buttons (src/lib/google.js);
+ * it remembers the action the same way and comes straight back to this page from Google.
  */
+import { mountGoogle } from './google.js';
 
 const KEY = 'theoretik.pending';
 const MAX_AGE = 2 * 60 * 60 * 1000;
@@ -43,6 +45,7 @@ function build() {
       <li>Pick up where you left off, on any device</li>
     </ul>
     <div class="tksp-actions">
+      <div class="tksp-google"></div>
       <a class="tksp-btn" href="/#signup" data-tksp-go>Create a free account</a>
       <a class="tksp-btn ghost" href="/#account" data-tksp-go>I have an account</a>
     </div>
@@ -50,6 +53,11 @@ function build() {
       <button type="button" class="tksp-link" data-tksp-close>Not now</button></p>
   </div>`;
   document.body.append(dlg);
+  mountGoogle(dlg.querySelector('.tksp-google'), {
+    legal: true,
+    get back() { return pending ? pending.next : here(); },
+    before() { if (pending) write(KEY, { ...pending, at: Date.now() }); },
+  });
   dlg.addEventListener('keydown', (e) => e.stopPropagation());   // keep page shortcuts (homepage Escape = back) out
   dlg.addEventListener('click', (e) => {
     if (e.target === dlg || e.target.closest('[data-tksp-close]')) { close(); return; }
@@ -81,17 +89,18 @@ export function openSavePrompt({ action = null, label = '', next = '', from = nu
     : 'Sign in or create a free account to keep track of what you’ve learned.';
   document.documentElement.classList.add('tksp-open');
   if (!dlg.open) dlg.showModal();
-  dlg.querySelector('[data-tksp-go]').focus();
+  const first = [...dlg.querySelectorAll('[data-gsi-go],[data-tksp-go]')].find((b) => b.offsetParent !== null);
+  (first || dlg.querySelector('[data-tksp-go]')).focus();
 }
 
 /* ---------------------------------------------------------------- after signing in */
-function toast(msg) {
+function toast(msg, ms = 6000) {
   const t = document.createElement('div');
   t.className = 'tksp-toast';
   t.setAttribute('role', 'status');
   document.body.append(t);
   setTimeout(() => { t.textContent = msg; t.classList.add('on'); }, 60);   // after insertion, so it is announced
-  setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, 6000);
+  setTimeout(() => { t.classList.remove('on'); setTimeout(() => t.remove(), 400); }, ms);
 }
 
 function apply(user, p) {
@@ -107,17 +116,22 @@ function apply(user, p) {
 window.addEventListener('theoretik:auth', (e) => {
   const d = e.detail || {};
   if (d.reason === 'pending' || d.reason === 'profile') return;
-  const user = d.user || (window.TheoretikStore && window.TheoretikStore.user());
-  if (!user) return;
-  const p = read(KEY);
-  if (!p) return;
-  if (!p.at || Date.now() - p.at > MAX_AGE) { write(KEY, null); return; }
-  const [path, hash = ''] = String(p.next || '/').split('#');
-  if (path !== location.pathname) { location.assign(p.next); return; }   // signed in on the account page: go back, do it there
-  write(KEY, null);
-  const msg = apply(user, p);
-  if (hash && location.hash !== '#' + hash) location.hash = hash;   // homepage: reopen the unit on the course map
-  if (msg) toast(msg);
+  const S = window.TheoretikStore;
+  // Back from Google or an emailed link: "Signed in with Google as …", or why it didn't work.
+  const note = d.reason === 'ready' && S && S.takeNotice ? S.takeNotice() : null;
+  const user = d.user || (S && S.user());
+  let msg = '';
+  const p = user ? read(KEY) : null;
+  if (p && (!p.at || Date.now() - p.at > MAX_AGE)) write(KEY, null);
+  else if (p) {
+    const [path, hash = ''] = String(p.next || '/').split('#');
+    if (path !== location.pathname) { location.assign(p.next); return; }   // signed in on the account page: go back, do it there
+    write(KEY, null);
+    msg = apply(user, p);
+    if (hash && location.hash !== '#' + hash) location.hash = hash;   // homepage: reopen the unit on the course map
+  }
+  const text = [note && note.text, msg].filter(Boolean).join(' ');
+  if (text) toast(text, note && note.kind === 'error' ? 9000 : 6000);
 });
 
 if (typeof window !== 'undefined') window.TheoretikSavePrompt = { open: openSavePrompt };
