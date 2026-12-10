@@ -42,8 +42,9 @@ Total time: about an hour. Total cost: about $10–15 a year (the domain); every
 2. Messages are saved in Supabase → Table Editor → `feedback`. To get an email at theoretik9@gmail.com
    for each new one, follow the 5 steps at the top of `supabase/feedback-alerts.sql` (free Resend
    account, save its key in Supabase Vault, run the file).
-3. Analytics (free, cookie-free): Cloudflare → Analytics & Logs → Web Analytics → add site → copy the
-   token into `PUBLIC_CF_ANALYTICS_TOKEN`. (Or use Plausible with `PUBLIC_PLAUSIBLE_DOMAIN`.)
+3. Analytics (free, cookie-free): DONE Dec 9. Switched on in Cloudflare → Workers & Pages → theoretik →
+   Metrics → Web Analytics, which adds the beacon on every deploy. Leave `PUBLIC_CF_ANALYTICS_TOKEN` empty,
+   or visits count twice. See the numbers under Analytics & Logs → Web Analytics.
 4. Redeploy.
 
 ## 6. Legal pages (before you tell anyone about the site)
