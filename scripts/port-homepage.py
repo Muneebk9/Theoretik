@@ -119,6 +119,82 @@ a = js.index("  else if(act==='export'&&user){")
 b = js.index("\n});", a)
 js = js[:a] + "  else if(act==='export'&&user){store().exportData();}" + js[b:]
 
+# 4c. Email-link sign-in (fix list #17). The Sign in tab can switch to "Email me a sign-in link": email only, no
+#     password. Store.signInWithLink sends a one-time link that comes back to this view (or the unit, or the page a
+#     guest was saving from, see src/lib/save-prompt.js). The answer is the same whether or not the email has an
+#     account. V.authMode = 'password' | 'link'; V.linkSent = the address a link went to (shows "Check your email").
+js = rep(js, "authTab:'signin',acctTab:'overview',", "authTab:'signin',authMode:'password',authEmail:'',linkSent:null,acctTab:'overview',")
+js = rep(js, "  V.returnTo=returnTo||null; V.account=true; V.confirmDelete=false;\n",
+         "  V.returnTo=returnTo||null; V.account=true; V.confirmDelete=false; V.linkSent=null;\n")
+js = rep(js, "function acctBack(){",
+         """function linkBack(){var p=null;try{p=JSON.parse(localStorage.getItem('theoretik.pending'));}catch(_){}return p&&p.next&&p.at&&Date.now()-p.at<7200000?String(p.next):acctBack();}
+function linkSentHtml(em){
+  return '<div class="link-sent" id="link-sent" tabindex="-1">'+
+    '<p class="form-ok" role="status"><b>Check your email.</b> If an account uses <b>'+esc(em)+'</b>, a sign-in link is on its way. Open it to sign in. It works once and expires after an hour.</p>'+
+    '<p class="form-error" id="form-error" role="alert"></p>'+
+    '<p class="legal-note">Nothing arrived? Check your spam folder, or <button type="button" class="linkish" data-act="link-resend">send it again</button>. '+
+    '<button type="button" class="linkish" data-act="link-change">Use a different email</button>. No account yet? <button type="button" class="linkish" data-auth="signup">Create one</button>.</p></div>';
+}
+function acctBack(){""")
+js = rep(js, "    var up=V.authTab==='signup';\n    accountView.innerHTML=",
+         "    var up=V.authTab==='signup', lk=!up&&V.authMode==='link'&&realAccounts();\n    accountView.innerHTML=")
+js = rep(js, """        '<form class="form" id="auth-form" novalidate>'+
+          (up?field('name','Full name','text','autocomplete="name" required'):'')+
+          field('email','Email','email','autocomplete="email" required')+
+          field('password','Password','password','autocomplete="'+(up?'new-password':'current-password')+'" required'+(up?' minlength="8"':''))+""",
+         """        (lk&&V.linkSent?linkSentHtml(V.linkSent):'<form class="form" id="auth-form" novalidate>'+
+          (lk?'<p class="form-hint">No password needed. We’ll email you a link that signs you in.</p>':'')+
+          (up?field('name','Full name','text','autocomplete="name" required'):'')+
+          field('email','Email','email','autocomplete="email" required',V.authEmail)+
+          (lk?'':field('password','Password','password','autocomplete="'+(up?'new-password':'current-password')+'" required'+(up?' minlength="8"':'')))+""")
+js = rep(js, """          '<button class="btn" type="submit">'+(up?'Create account':'Sign in')+'</button>'+
+        '</form>'+""",
+         """          '<button class="btn" type="submit">'+(lk?'Email me a sign-in link':up?'Create account':'Sign in')+'</button>'+
+        '</form>')+""")
+js = rep(js, """(realAccounts()?'<p class="legal-note"><button type="button" class="linkish" data-act="forgot">Forgot your password?</button></p>':'')""",
+         """(!realAccounts()?'':lk?'<p class="legal-note"><button type="button" class="linkish" data-act="mode-pw">Sign in with your password instead</button></p>'
+          :'<p class="legal-note auth-alt"><button type="button" class="linkish" data-act="mode-link">Email me a sign-in link instead</button><button type="button" class="linkish" data-act="forgot">Forgot your password?</button></p>')""")
+# submit: link mode asks for the email only
+js = rep(js, """    chk('password',!val('password')?'Enter a password.':(up&&val('password').length<8?'Use at least 8 characters.':''));
+    var sum=errSummary(f,errs);if(bad){sum.focus();return;}
+    var st=store(); if(!st){formErr.textContent='Still loading. Please try again in a moment.';return;}
+""", """    var lk=!up&&V.authMode==='link'; V.authEmail=email;
+    if(!lk){chk('password',!val('password')?'Enter a password.':(up&&val('password').length<8?'Use at least 8 characters.':''));}
+    var sum=errSummary(f,errs);if(bad){sum.focus();return;}
+    var st=store(); if(!st){formErr.textContent='Still loading. Please try again in a moment.';return;}
+    if(lk){
+      var lb=f.querySelector('button[type="submit"]'); lb.disabled=true; lb.textContent='Sending…';
+      st.signInWithLink({email:email,back:linkBack()}).then(function(r){
+        lb.disabled=false; lb.textContent='Email me a sign-in link';
+        if(!r.ok){formErr.textContent=r.error||'Something went wrong. Please try again.';return;}
+        V.linkSent=email; renderAccount();
+        var ls=document.getElementById('link-sent'); if(ls){try{ls.focus();}catch(_){}}
+      },function(){lb.disabled=false;lb.textContent='Email me a sign-in link';formErr.textContent='We couldn’t reach the server. Check your connection and try again.';});
+      return;
+    }
+""")
+# clicks: switch mode, resend, change address (the typed email is carried across)
+js = rep(js, "  if(b.hasAttribute('data-auth')){V.authTab=b.getAttribute('data-auth');renderAccount();",
+         """  var ae=document.getElementById('email'); if(ae&&!user){V.authEmail=ae.value.trim();}
+  if(b.hasAttribute('data-auth')){V.authTab=b.getAttribute('data-auth');V.linkSent=null;renderAccount();""")
+js = rep(js, "  if(b.getAttribute('data-act')==='forgot'){",
+         """  if(/^mode-(pw|link)$/.test(b.getAttribute('data-act')||'')){
+    V.authMode=b.getAttribute('data-act')==='mode-link'?'link':'password'; V.linkSent=null; renderAccount();
+    var ei=document.getElementById(V.authEmail&&V.authMode==='password'?'password':'email'); if(ei){ei.focus();}
+    announce(V.authMode==='link'?'Sign in with an emailed link.':'Sign in with your password.');
+    return;
+  }
+  if(b.getAttribute('data-act')==='link-change'){V.linkSent=null;renderAccount();var ce=document.getElementById('email');if(ce){ce.focus();ce.select();}return;}
+  if(b.getAttribute('data-act')==='link-resend'&&V.linkSent){
+    var re=document.getElementById('form-error'); b.disabled=true;
+    store().signInWithLink({email:V.linkSent,back:linkBack()}).then(function(r){
+      b.disabled=false; if(!re){return;}
+      re.className=r.ok?'form-ok':'form-error'; re.textContent=r.ok?'Sent again. Use the newest email; earlier links stop working.':(r.error||'Something went wrong. Please try again.');
+    },function(){b.disabled=false;if(re){re.className='form-error';re.textContent='We couldn’t reach the server. Check your connection and try again.';}});
+    return;
+  }
+  if(b.getAttribute('data-act')==='forgot'){""")
+
 # 5. Search: mechanisms and site pages too (they navigate to their own pages).
 js = rep(js, "btn.addEventListener('click',function(){searchDialog.close();if(item.unit){",
          "btn.addEventListener('click',function(){searchDialog.close();if(item.href){location.href=item.href;return;}if(item.unit){")
@@ -243,6 +319,12 @@ css = reset + '\n' + css + '''
 .legal-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
 .legal-note a,.view .muted a{color:var(--violet)}
 .form-ok{margin:0;color:var(--violet);font-size:14px;line-height:1.55}
+.form-hint{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.auth-alt{display:flex;flex-wrap:wrap;gap:4px 18px}
+.link-sent{margin-top:24px;outline:none}
+.link-sent .legal-note{font-size:13px}
+.link-sent .linkish{padding:2px 0}
+.link-sent .form-error:not(:empty){margin-top:10px}
 .sr-status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 '''
 open(os.path.join(here, 'src/styles/home.css'), 'w', encoding='utf-8').write(css)

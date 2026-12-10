@@ -690,7 +690,7 @@ function courseStats(cid,user){
 var unitPanel=document.getElementById('unit-panel');
 var accountView=document.getElementById('account-view');
 var navHome=document.getElementById('nav-home'), navAccount=document.getElementById('nav-account');
-var V={account:false,unit:{oc1:0,oc2:0},panel:false,focus:{oc1:0,oc2:0},authTab:'signin',acctTab:'overview',returnTo:null,course:null,confirmDelete:false};
+var V={account:false,unit:{oc1:0,oc2:0},panel:false,focus:{oc1:0,oc2:0},authTab:'signin',authMode:'password',authEmail:'',linkSent:null,acctTab:'overview',returnTo:null,course:null,confirmDelete:false};
 function isNarrow(){return window.innerWidth<760;}
 function setInert(node,off){node.classList.toggle('on',!off);if('inert' in node){node.inert=off;}node.setAttribute('aria-hidden',off?'true':'false');}
 
@@ -961,7 +961,7 @@ function openAccount(tab,returnTo){
   clearTimeout(hoverTimer);
   if(searchDialog.open){searchDialog.close();}
   if(tab){if(me()){V.acctTab=/^(overview|progress|saved|settings)$/.test(tab)?tab:'overview';}else{V.authTab=tab==='signup'?'signup':'signin';}}
-  V.returnTo=returnTo||null; V.account=true; V.confirmDelete=false;
+  V.returnTo=returnTo||null; V.account=true; V.confirmDelete=false; V.linkSent=null;
   renderAccount(); syncViews(state,state);
   accountView.scrollTop=0;
   var h=accountView.querySelector('.view-title'); if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true});}catch(_){}}
@@ -980,26 +980,36 @@ function courseSelect(val){
   return '<label class="field">Which course are you taking?<select id="pref" name="pref">'+
     Object.keys(COURSE_PREF).map(function(k){return '<option value="'+k+'"'+(k===val?' selected':'')+'>'+COURSE_PREF[k]+'</option>';}).join('')+'</select></label>';
 }
+function linkBack(){var p=null;try{p=JSON.parse(localStorage.getItem('theoretik.pending'));}catch(_){}return p&&p.next&&p.at&&Date.now()-p.at<7200000?String(p.next):acctBack();}
+function linkSentHtml(em){
+  return '<div class="link-sent" id="link-sent" tabindex="-1">'+
+    '<p class="form-ok" role="status"><b>Check your email.</b> If an account uses <b>'+esc(em)+'</b>, a sign-in link is on its way. Open it to sign in. It works once and expires after an hour.</p>'+
+    '<p class="form-error" id="form-error" role="alert"></p>'+
+    '<p class="legal-note">Nothing arrived? Check your spam folder, or <button type="button" class="linkish" data-act="link-resend">send it again</button>. '+
+    '<button type="button" class="linkish" data-act="link-change">Use a different email</button>. No account yet? <button type="button" class="linkish" data-auth="signup">Create one</button>.</p></div>';
+}
 function acctBack(){var rt=V.returnTo;return rt?'/#'+rt.cid+'/'+ukey(rt.cid,rt.ui):'/#account';}
 function renderAccount(){
   var user=me();
   if(!user){
-    var up=V.authTab==='signup';
+    var up=V.authTab==='signup', lk=!up&&V.authMode==='link'&&realAccounts();
     accountView.innerHTML=
       '<div class="view-inner"><div class="acct-narrow">'+
         '<p class="kicker">Your space</p><h1 class="view-title">'+(up?'Create your account':'Welcome back')+'</h1>'+
         '<p class="auth-intro">Track progress concept by concept, save units to revisit, and keep notes beside each unit.</p>'+
         '<div class="tabs" role="tablist"><button type="button" class="tab" role="tab" data-auth="signin" aria-selected="'+!up+'">Sign in</button><button type="button" class="tab" role="tab" data-auth="signup" aria-selected="'+up+'">Create account</button></div>'+
         (realAccounts()?'<div data-gsi data-or'+(up?'':' data-legal')+' data-back="'+esc(acctBack())+'"></div>':'')+
-        '<form class="form" id="auth-form" novalidate>'+
+        (lk&&V.linkSent?linkSentHtml(V.linkSent):'<form class="form" id="auth-form" novalidate>'+
+          (lk?'<p class="form-hint">No password needed. We’ll email you a link that signs you in.</p>':'')+
           (up?field('name','Full name','text','autocomplete="name" required'):'')+
-          field('email','Email','email','autocomplete="email" required')+
-          field('password','Password','password','autocomplete="'+(up?'new-password':'current-password')+'" required'+(up?' minlength="8"':''))+
+          field('email','Email','email','autocomplete="email" required',V.authEmail)+
+          (lk?'':field('password','Password','password','autocomplete="'+(up?'new-password':'current-password')+'" required'+(up?' minlength="8"':'')))+
           (up?field('school','School (optional)','text','autocomplete="organization"')+courseSelect('oc1'):'')+
           '<p class="form-error" id="form-error" role="alert"></p>'+
-          '<button class="btn" type="submit">'+(up?'Create account':'Sign in')+'</button>'+
-        '</form>'+
-        (up?'<p class="legal-note">By creating an account you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. You must be at least 13.</p>':(realAccounts()?'<p class="legal-note"><button type="button" class="linkish" data-act="forgot">Forgot your password?</button></p>':''))+
+          '<button class="btn" type="submit">'+(lk?'Email me a sign-in link':up?'Create account':'Sign in')+'</button>'+
+        '</form>')+
+        (up?'<p class="legal-note">By creating an account you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>. You must be at least 13.</p>':(!realAccounts()?'':lk?'<p class="legal-note"><button type="button" class="linkish" data-act="mode-pw">Sign in with your password instead</button></p>'
+          :'<p class="legal-note auth-alt"><button type="button" class="linkish" data-act="mode-link">Email me a sign-in link instead</button><button type="button" class="linkish" data-act="forgot">Forgot your password?</button></p>'))+
         (realAccounts()?'':'<p class="proto-note">Preview mode: accounts are stored only in this browser and passwords are not checked yet. Real accounts switch on when the site is connected to its database.</p>')+
       '</div></div>';
     if(window.TheoretikGoogle){window.TheoretikGoogle.mount(accountView);}
@@ -1121,9 +1131,20 @@ accountView.addEventListener('submit',function(e){
     function chk(id,msg){if(setErr(id,msg)){bad=true;first=first||id;errs.push([id,msg]);}}
     if(up){chk('name',val('name')?'':'Enter your name.');}
     chk('email',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'':'Enter a valid email address.');
-    chk('password',!val('password')?'Enter a password.':(up&&val('password').length<8?'Use at least 8 characters.':''));
+    var lk=!up&&V.authMode==='link'; V.authEmail=email;
+    if(!lk){chk('password',!val('password')?'Enter a password.':(up&&val('password').length<8?'Use at least 8 characters.':''));}
     var sum=errSummary(f,errs);if(bad){sum.focus();return;}
     var st=store(); if(!st){formErr.textContent='Still loading. Please try again in a moment.';return;}
+    if(lk){
+      var lb=f.querySelector('button[type="submit"]'); lb.disabled=true; lb.textContent='Sending…';
+      st.signInWithLink({email:email,back:linkBack()}).then(function(r){
+        lb.disabled=false; lb.textContent='Email me a sign-in link';
+        if(!r.ok){formErr.textContent=r.error||'Something went wrong. Please try again.';return;}
+        V.linkSent=email; renderAccount();
+        var ls=document.getElementById('link-sent'); if(ls){try{ls.focus();}catch(_){}}
+      },function(){lb.disabled=false;lb.textContent='Email me a sign-in link';formErr.textContent='We couldn’t reach the server. Check your connection and try again.';});
+      return;
+    }
     var btn=f.querySelector('button[type="submit"]'); btn.disabled=true; var label=btn.textContent; btn.textContent=up?'Creating account…':'Signing in…';
     var p=up?st.signUp({name:val('name'),email:email,password:f.querySelector('#password').value,school:val('school'),pref:val('pref')||'oc1'})
             :st.signIn({email:email,password:f.querySelector('#password').value});
@@ -1150,10 +1171,26 @@ accountView.addEventListener('submit',function(e){
 accountView.addEventListener('click',function(e){
   var b=e.target.closest('button'); if(!b||!accountView.contains(b)){return;}
   var user=me();
-  if(b.hasAttribute('data-auth')){V.authTab=b.getAttribute('data-auth');renderAccount();var t=accountView.querySelector('[data-auth="'+V.authTab+'"]');if(t){t.focus();}return;}
+  var ae=document.getElementById('email'); if(ae&&!user){V.authEmail=ae.value.trim();}
+  if(b.hasAttribute('data-auth')){V.authTab=b.getAttribute('data-auth');V.linkSent=null;renderAccount();var t=accountView.querySelector('[data-auth="'+V.authTab+'"]');if(t){t.focus();}return;}
   if(b.hasAttribute('data-tab')){V.acctTab=b.getAttribute('data-tab');V.confirmDelete=false;renderAccount();var tb=document.getElementById('tab-'+V.acctTab);if(tb){tb.focus();}return;}
   if(b.hasAttribute('data-open')){var p=b.getAttribute('data-open').split('.');openUnit(p[0],+p[1]);return;}
   if(b.hasAttribute('data-unsave')&&user){delete user.saved[b.getAttribute('data-unsave')];persist();renderAccount();announce('Removed from saved.');return;}
+  if(/^mode-(pw|link)$/.test(b.getAttribute('data-act')||'')){
+    V.authMode=b.getAttribute('data-act')==='mode-link'?'link':'password'; V.linkSent=null; renderAccount();
+    var ei=document.getElementById(V.authEmail&&V.authMode==='password'?'password':'email'); if(ei){ei.focus();}
+    announce(V.authMode==='link'?'Sign in with an emailed link.':'Sign in with your password.');
+    return;
+  }
+  if(b.getAttribute('data-act')==='link-change'){V.linkSent=null;renderAccount();var ce=document.getElementById('email');if(ce){ce.focus();ce.select();}return;}
+  if(b.getAttribute('data-act')==='link-resend'&&V.linkSent){
+    var re=document.getElementById('form-error'); b.disabled=true;
+    store().signInWithLink({email:V.linkSent,back:linkBack()}).then(function(r){
+      b.disabled=false; if(!re){return;}
+      re.className=r.ok?'form-ok':'form-error'; re.textContent=r.ok?'Sent again. Use the newest email; earlier links stop working.':(r.error||'Something went wrong. Please try again.');
+    },function(){b.disabled=false;if(re){re.className='form-error';re.textContent='We couldn’t reach the server. Check your connection and try again.';}});
+    return;
+  }
   if(b.getAttribute('data-act')==='forgot'){
     var em=(document.getElementById('email')||{}).value||'', fe=document.getElementById('form-error');
     em=em.trim().toLowerCase();
