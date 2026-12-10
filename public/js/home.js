@@ -871,7 +871,7 @@ function renderDetail(){
   var saved=!!(user&&user.saved[ukey(cid,ui)]), other=alsoIn(cid,u);
   var concepts=n?u.c.map(function(name,ci){
     var k=ckey(cid,ui,ci), on=!!(user&&user.progress[k]);
-    return '<li class="concept"><label><input type="checkbox" data-ckey="'+k+'"'+(on?' checked':'')+(user?'':' disabled')+'><span>'+name+'</span></label></li>';
+    return '<li class="concept"><label><input type="checkbox" data-ckey="'+k+'"'+(on?' checked':'')+'><span>'+name+'</span></label></li>';
   }).join(''):'';
   unitPanel.innerHTML=
     '<div class="detail-card" id="cv-detail">'+
@@ -882,7 +882,7 @@ function renderDetail(){
       '<p class="unit-sum">'+u.s+'</p>'+
       (user?
         '<div class="detail-actions"><button type="button" class="btn ghost save-btn" data-act="save" aria-pressed="'+saved+'">'+(saved?'Saved':'Save unit')+'</button>'+(n?'<span class="count" id="unit-count">'+d+' of '+n+' concepts reviewed</span>':'')+'</div>'
-       :'<div class="callout"><span>Sign in to track your progress, save units and keep notes.</span><button type="button" class="btn" data-act="signin">Sign in</button></div>')+
+       :'<div class="detail-actions"><button type="button" class="btn ghost save-btn" data-act="save" aria-pressed="false">Save unit</button></div><div class="callout"><span>Sign in to track your progress, save units and keep notes.</span><button type="button" class="btn" data-act="signin">Sign in</button></div>')+
       '<h3 class="mini">Key concepts'+(n?'<span class="mini-note">Lessons coming soon</span>':'')+'</h3>'+
       (n?'<ul class="concepts">'+concepts+'</ul>':'<p class="muted" style="margin:0">Key concepts for this chapter are coming soon.</p>')+
       (function(){var ms=MECHS.filter(function(m){return m.unit===u.id;});
@@ -900,6 +900,10 @@ function selectUnit(cid,ui,focusPanel){
   unitPanel.scrollTop=0;
   if(focusPanel!==false){var h=document.getElementById('unit-title');if(h){try{h.focus({preventScroll:true});}catch(_){}}}
   announce('Unit '+(ui+1)+': '+COURSES[cid].units[ui].t);
+}
+function savePrompt(action,label,from,cid,ui){
+  var P=window.TheoretikSavePrompt;
+  if(P){P.open({action:action,label:label,from:from,next:'/#'+cid+'/'+ukey(cid,ui)});}else{openAccount('signin',{cid:cid,ui:ui});}
 }
 function closePanel(){
   var cid=V.course; V.panel=false;
@@ -920,6 +924,7 @@ unitPanel.addEventListener('click',function(e){
   else if(act==='prev'&&ui>0){selectUnit(cid,ui-1);}
   else if(act==='next'&&ui<COURSES[cid].units.length-1){selectUnit(cid,ui+1);}
   else if(act==='signin'){openAccount('signin',{cid:cid,ui:ui});}
+  else if(act==='save'&&!user){savePrompt({kind:'saved',unit:ukey(cid,ui)},'save \u201c'+COURSES[cid].units[ui].t+'\u201d to your account',b,cid,ui);}
   else if(act==='save'&&user){
     var k=ukey(cid,ui);
     if(user.saved[k]){delete user.saved[k];}else{user.saved[k]=Date.now();}
@@ -929,7 +934,8 @@ unitPanel.addEventListener('click',function(e){
   }
 });
 unitPanel.addEventListener('change',function(e){
-  var k=e.target.getAttribute&&e.target.getAttribute('data-ckey'), user=me(); if(!k||!user){return;}
+  var k=e.target.getAttribute&&e.target.getAttribute('data-ckey'), user=me(); if(!k){return;}
+  if(!user){e.target.checked=false;var cl=e.target.closest('label');savePrompt({kind:'progress',key:k,unit:ukey(V.course,V.unit[V.course])},'check off \u201c'+(cl?cl.textContent.trim():'this concept')+'\u201d',e.target,V.course,V.unit[V.course]);return;}
   if(e.target.checked){user.progress[k]=Date.now();}else{delete user.progress[k];}
   user.last={cid:V.course,ui:V.unit[V.course],ts:Date.now()};
   persist(); refreshCourseProgress();

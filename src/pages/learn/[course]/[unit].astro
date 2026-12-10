@@ -41,9 +41,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
     </p>
     <p class="lede" set:html={u.s} />
 
-    <div class="unit-actions" data-signed-in hidden>
+    <div class="unit-actions">
       <button type="button" class="btn ghost" id="save-unit" aria-pressed="false">Save unit</button>
-      <span class="muted small" id="unit-count" aria-live="polite"></span>
+      <span class="muted small" id="unit-count" aria-live="polite" data-signed-in hidden></span>
     </div>
     <div class="callout" data-signed-out>
       <span>Sign in to track your progress, save units and keep notes.</span>
@@ -170,8 +170,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
     const S = window.TheoretikStore, u = S && S.user();
     root.querySelectorAll('[data-signed-in]').forEach((n) => { n.hidden = !u; });
     root.querySelectorAll('[data-signed-out]').forEach((n) => { n.hidden = !!u; });
-    boxes.forEach((b) => { b.disabled = !u; b.checked = !!(u && u.progress[b.dataset.ckey]); });
-    if (!u) return;
+    boxes.forEach((b) => { b.disabled = false; b.checked = !!(u && u.progress[b.dataset.ckey]); });   // guests can tick too: that opens the save prompt
+    if (!u) { $('#save-unit').setAttribute('aria-pressed', 'false'); $('#save-unit').textContent = 'Save unit'; return; }
     const done = boxes.filter((b) => b.checked).length;
     $('#unit-count').textContent = total ? `${done} of ${total} concepts reviewed` : '';
     const sv = $('#save-unit'), on = !!u.saved[unitId];
@@ -181,14 +181,22 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
   }
   function touch(u) { u.last = { cid, ui, ts: Date.now() }; }
 
+  /* guests: explain what an account gives (src/lib/save-prompt.js) and do the action for them after they sign in */
+  const prompt = (action, label, from) => window.TheoretikSavePrompt && window.TheoretikSavePrompt.open({ action, label, from });
   root.addEventListener('change', (e) => {
     const k = e.target.dataset && e.target.dataset.ckey; const S = window.TheoretikStore, u = S && S.user();
-    if (!k || !u) return;
+    if (!k) return;
+    if (!u) {
+      e.target.checked = false;
+      prompt({ kind: 'progress', key: k, unit: unitId }, `check off “${e.target.closest('label').textContent.trim()}”`, e.target);
+      return;
+    }
     if (e.target.checked) u.progress[k] = Date.now(); else delete u.progress[k];
     touch(u); S.save(); paint();
   });
-  $('#save-unit').addEventListener('click', () => {
-    const S = window.TheoretikStore, u = S && S.user(); if (!u) return;
+  $('#save-unit').addEventListener('click', (e) => {
+    const S = window.TheoretikStore, u = S && S.user();
+    if (!u) { prompt({ kind: 'saved', unit: unitId }, `save “${root.dataset.title}” to your account`, e.currentTarget); return; }
     if (u.saved[unitId]) delete u.saved[unitId]; else u.saved[unitId] = Date.now();
     S.save(); paint(); say(u.saved[unitId] ? 'Unit saved to your account.' : 'Unit removed from saved.');
   });
