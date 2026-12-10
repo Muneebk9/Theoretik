@@ -5,7 +5,7 @@
    launch (see LAUNCH_CHECKLIST.md), then set DRAFT = false. */
 import Page from '../layouts/Page.astro';
 const DRAFT = true;
-const UPDATED = 'December 9, 2026';
+const UPDATED = 'December 10, 2026';
 import { CONTACT_EMAIL as email } from '../data/site.js';
 ---
 <Page title="Privacy Policy" description="What Theoretik collects, why, and how to see, download or delete your data." crumbs={[{ label: 'Privacy' }]} width="text">
@@ -28,6 +28,7 @@ import { CONTACT_EMAIL as email } from '../data/site.js';
     <h3>If you create an account</h3>
     <ul>
       <li><b>Account details:</b> your email address, a password (stored only as a secure hash by our login provider; we never see it), your name, and optionally your school and which course you’re taking.</li>
+      <li><b>If you choose “Continue with Google”:</b> instead of a password, Google confirms who you are and shares your name, email address and profile picture with us. We use your name and email for your account; our login provider also keeps the picture link and your Google account ID, which we don’t use. We never see your Google password and get no access to anything else in your Google account, such as Gmail or Drive.</li>
       <li><b>Study data:</b> which key concepts you’ve checked off, saved units, the notes you write, mechanisms you’ve opened, and where you left off.</li>
     </ul>
     <h3>If you contact us</h3>
@@ -43,12 +44,13 @@ import { CONTACT_EMAIL as email } from '../data/site.js';
     <p>We don’t sell or rent personal data, we don’t show ads, and we don’t use your data to profile you for advertising. Your notes are private: no other user can see them, and we only look at account data when you ask us for help or to keep the site secure.</p>
 
     <h2>Cookies and browser storage</h2>
-    <p>We don’t use advertising or tracking cookies, so there’s no cookie banner. We use your browser’s local storage for things the site needs: keeping you signed in, a copy of your progress so pages load quickly, and, if you tick something before signing in, a note of it for up to 2 hours so we can save it once you’re in. Before accounts were switched on, a “preview” account could be stored only in your browser; clearing your browser data removes it.</p>
+    <p>We don’t use advertising or tracking cookies, so there’s no cookie banner. We use your browser’s local storage for things the site needs: keeping you signed in; a copy of your progress so pages load quickly; if you tick something before signing in, a note of it for up to 2 hours so we can save it once you’re in; and, while you’re signing in with Google, a note of the page to bring you back to. Before accounts were switched on, a “preview” account could be stored only in your browser; clearing your browser data removes it.</p>
 
     <h2>Who else handles your data</h2>
     <p>We use a few service providers who process data only to run Theoretik for us:</p>
     <ul>
       <li><b>Supabase</b> stores accounts, progress, notes and messages, on servers in the United States (Ohio). It also sends account emails, such as sign-up confirmation and password reset.</li>
+      <li><b>Google</b>, only if you choose “Continue with Google”, confirms who you are and shares the details above. Google’s own privacy policy covers your Google account.</li>
       <li><b>Cloudflare</b> hosts the website and provides visit counts.</li>
       <li><b>Resend</b> delivers each new contact message to our email inbox (Gmail) as an alert, so we can read and answer it.</li>
     </ul>

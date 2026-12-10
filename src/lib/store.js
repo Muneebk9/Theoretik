@@ -1,7 +1,8 @@
 /* Theoretik accounts + saved progress.
  *
  * Two modes, same API:
- *  - "supabase": real accounts (email + password) and progress saved in Supabase.
+ *  - "supabase": real accounts (email + password, or "Continue with Google" once Google is switched on
+ *     in Supabase) and progress saved in Supabase.
  *     Turned on by setting PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY (see .env.example).
  *  - "local":    preview mode before keys exist. Accounts live only in this browser and
  *     passwords are not checked. Same data shape, so nothing else in the site changes.
@@ -19,6 +20,10 @@
  *
  * Pages use window.TheoretikStore and listen for the "theoretik:auth" window event,
  * which fires whenever the signed-in user or their data is (re)loaded.
+ *
+ * Google sign-in (fix list #16) leaves the site and comes back, so before leaving we note where the person was
+ * (OAUTH_KEY: page + homepage view). Google returns to that page; when the store has loaded the new session it
+ * reopens the view and leaves a one-off notice ("Signed in as …" or why it didn't work) for takeNotice().
  */
 
 import { CONTACT_EMAIL } from '../data/site.js';
@@ -30,6 +35,10 @@ const MODE = URL_ && KEY_ ? 'supabase' : 'local';
 const LOCAL_KEY = 'theoretik.v1';
 const LEGACY_KEY = 'theoretik.prototype.v7';
 const CACHE_KEY = 'theoretik.cache.v1';
+const OAUTH_KEY = 'theoretik.oauth';             // { back: '/path#view', at } while away at Google
+const OAUTH_MAX_AGE = 15 * 60 * 1000;
+const PROVIDERS_KEY = 'theoretik.providers';     // sessionStorage: { google, at }
+const PROVIDERS_MAX_AGE = 10 * 60 * 1000;
 
 const blankData = () => ({ progress: {}, saved: {}, notes: {}, notesAt: {}, mechanisms: {}, last: null });
 function normalise(u) {
@@ -42,6 +51,7 @@ function readJSON(key) { try { return JSON.parse(localStorage.getItem(key)); } c
 function writeJSON(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (_) { /* private mode / full */ } }
 
 let current = null;          // the user object pages read and mutate
+let notice = null;           // one-off message after coming back from Google, see takeNotice()
 let readyResolve;
 const ready = new Promise((r) => { readyResolve = r; });
 function emit(reason) {
@@ -77,6 +87,9 @@ const local = (() => {
     async resetPassword() { return { ok: false, error: 'Password reset needs real accounts, which are not switched on yet.' }; },
     async updatePassword() { return { ok: false, error: 'Password reset needs real accounts, which are not switched on yet.' }; },
     async sendFeedback() { return { ok: false, code: 'offline' }; },
+    async providers() { return { google: false }; },
+    providersKnown: () => ({ google: false }),
+    async signInWithGoogle() { return { ok: false, error: 'Google sign-in needs real accounts, which are not switched on yet.' }; },
   };
 })();
 
@@ -110,7 +123,7 @@ const remote = (() => {
     current = normalise(Object.assign({
       id: uid,
       email: session.user.email,
-      name: (prof && prof.display_name) || meta.name || session.user.email.split('@')[0],
+      name: (prof && prof.display_name) || meta.name || meta.full_name || session.user.email.split('@')[0],
       school: (prof && prof.school) || meta.school || '',
       pref: (prof && prof.course_pref) || meta.pref || 'oc1',
       created: Date.parse((prof && prof.created_at) || session.user.created_at) || Date.now(),
@@ -129,15 +142,86 @@ const remote = (() => {
     window.addEventListener('pagehide', () => { if (pendingSave) flush(); });
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && pendingSave) flush(); });
   }
+  /* Is "Continue with Google" switched on in Supabase? Asked once per 10 minutes per tab, so the button
+     appears by itself once Google is set up (and disappears if it's turned off), with no redeploy. */
+  let providersP = null, providersVal = null;     // providersVal: the answer, once known (no waiting)
+  function providers() {
+    if (providersP) return providersP;
+    let cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(PROVIDERS_KEY)); } catch (_) {}
+    if (cached && Date.now() - cached.at < PROVIDERS_MAX_AGE) return (providersP = Promise.resolve(providersVal = { google: !!cached.google }));
+    providersP = fetch(URL_.replace(/\/$/, '') + '/auth/v1/settings', { headers: { apikey: KEY_ } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error('settings ' + r.status))))
+      .then((j) => {
+        const v = providersVal = { google: !!(j && j.external && j.external.google) };
+        try { sessionStorage.setItem(PROVIDERS_KEY, JSON.stringify({ ...v, at: Date.now() })); } catch (_) {}
+        return v;
+      })
+      .catch(() => { providersP = null; return { google: false }; });
+    return providersP;
+  }
+  /* Supabase comes back to the site with the result in the address: #access_token=… when sign-in worked,
+     error=…&error_description=… when it didn't (Google cancelled, or an emailed link that expired). Read it
+     before the client starts, because the client tidies the address. A homepage view in front of the result
+     ("/#account#access_token=…", from the sign-up email) is split off so the client can still read it. */
+  function authReturn() {
+    let hash = location.hash.replace(/^#/, ''), view = '';
+    const m = hash.match(/^([\w/-]*)#(.*)$/);
+    if (m) { view = m[1]; hash = m[2]; }
+    const params = new URLSearchParams(location.search);
+    new URLSearchParams(hash).forEach((v, k) => params.set(k, v));
+    const error = params.get('error_description') || params.get('error') || '';
+    const signedIn = params.has('access_token');
+    if (!error && !signedIn) return null;
+    if (m) { try { history.replaceState(history.state, '', location.pathname + location.search + '#' + hash); } catch (_) {} }
+    let g = readJSON(OAUTH_KEY);
+    if (g && (!g.at || Date.now() - g.at > OAUTH_MAX_AGE)) g = null;
+    localStorage.removeItem(OAUTH_KEY);
+    return {
+      google: !!g, error, signedIn, type: params.get('type') || '',
+      code: params.get('error_code') || params.get('error') || '',
+      back: g ? String(g.back || '/') : view ? location.pathname + '#' + view : '',
+    };
+  }
+  function returnNotice(r) {
+    if (r.error) {
+      const t = r.error + ' ' + r.code;
+      if (r.google) {
+        if (/access_denied|denied|cancel/i.test(t)) return { kind: 'error', text: 'Google sign-in was cancelled. Nothing was changed.' };
+        if (/provider is not enabled|unsupported provider/i.test(t)) return { kind: 'error', text: 'Google sign-in isn’t switched on yet. Please use your email for now.' };
+        if (/signups? (are )?not allowed|signup_disabled/i.test(t)) return { kind: 'error', text: 'New accounts are paused right now. Please try again later.' };
+        return { kind: 'error', text: 'Google sign-in didn’t work this time (' + r.error.slice(0, 120) + '). Please try again, or use your email.' };
+      }
+      if (/expired|invalid|otp/i.test(t)) return { kind: 'error', text: 'That email link has expired or was already used. Sign in, or ask for a new link.' };
+      return { kind: 'error', text: 'That link didn’t work (' + r.error.slice(0, 120) + '). Please try again.' };
+    }
+    if (!current) return null;
+    if (r.google) return { kind: 'signin', text: 'Signed in with Google as ' + current.name + '.' };
+    if (r.type === 'signup') return { kind: 'signin', text: 'Email confirmed. You’re signed in as ' + current.name + '.' };
+    return null;
+  }
   return {
     async init() {
       const cached = readJSON(CACHE_KEY);              // instant paint while the real data loads
+      const ret = authReturn();
       const c = await client();
       const { data } = await c.auth.getSession();
       if (data.session) {
         if (cached && cached.id === data.session.user.id) { current = normalise(cached); emit('cache'); }
         try { await load(data.session); } catch (e) { console.warn('[theoretik] load failed', e); }
       } else { current = null; localStorage.removeItem(CACHE_KEY); }
+      if (ret && ret.type !== 'recovery') {          // tidy the address, reopen where they were, say what happened
+        notice = returnNotice(ret);
+        const [path, view = ''] = ret.back.split('#');
+        try {
+          if (location.search || location.hash || /#$/.test(location.href)) history.replaceState(history.state, '', location.pathname);
+          if (view && path === location.pathname && (current || ret.error)) location.hash = view;   // homepage view
+        } catch (_) {}
+      }
+      if (!current) {                                  // a guest: find out early whether to offer Google
+        if (window.requestIdleCallback) window.requestIdleCallback(() => providers(), { timeout: 3000 });
+        else setTimeout(providers, 1500);
+      }
       c.auth.onAuthStateChange((event, session) => {
         if (event === 'SIGNED_OUT') { current = null; uid = null; localStorage.removeItem(CACHE_KEY); emit('signout'); }
         else if (event === 'PASSWORD_RECOVERY') { emit('recovery'); }
@@ -193,6 +277,21 @@ const remote = (() => {
       const { error } = await c.from('feedback').insert({ ...row, user_id: uid || null, page: row.page || location.pathname });
       return error ? { ok: false, error: friendly(error) } : { ok: true };
     },
+    providers,
+    providersKnown: () => providersVal,
+    /* Leaves for Google and comes back to `back` (a path, optionally with a homepage view such as /#account).
+       Google can only return to a page, not a homepage view, so the view is kept in OAUTH_KEY meanwhile. */
+    async signInWithGoogle({ back } = {}) {
+      const to = new URL(back || location.pathname + location.hash, location.origin);
+      writeJSON(OAUTH_KEY, { back: to.pathname + to.hash, at: Date.now() });
+      const c = await client();
+      const { error } = await c.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: location.origin + to.pathname, queryParams: { prompt: 'select_account' } },
+      });
+      if (error) { localStorage.removeItem(OAUTH_KEY); return { ok: false, error: friendly(error) }; }
+      return { ok: true };                                 // the browser is on its way to Google
+    },
   };
 })();
 
@@ -212,6 +311,10 @@ const Store = {
   resetPassword: (email) => impl.resetPassword(email),
   updatePassword: (pw) => impl.updatePassword(pw),
   sendFeedback: (row) => impl.sendFeedback(row),
+  providers: () => impl.providers(),
+  providersKnown: () => impl.providersKnown(),
+  signInWithGoogle: (o) => impl.signInWithGoogle(o),
+  takeNotice() { const n = notice; notice = null; return n; },
   exportData() {
     if (!current) return;
     const blob = new Blob([JSON.stringify(current, null, 2)], { type: 'application/json' });
