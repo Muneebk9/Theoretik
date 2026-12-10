@@ -181,6 +181,22 @@ js = rep(js, "function boot(){rebuild();lastW=W;lastH=H;}",
 
 js = rep(js, "  oc1:'Organic Chemistry I. 14 units, drawn as a carbon chain. Choose a unit.',\n  oc2:'Organic Chemistry II. 14 units, drawn as a carbon chain. Choose a unit.'",
          "  oc1:'Organic Chemistry I. '+window.THEORETIK_DATA.order.oc1.length+' units, drawn as a carbon chain. Choose a unit.',\n  oc2:'Organic Chemistry II. '+window.THEORETIK_DATA.order.oc2.length+' units, drawn as a carbon chain. Choose a unit.'")
+# 6. "Save your progress" prompt (fix list #15): guests can tick concepts and press Save unit; that opens the
+#    site-wide prompt (src/lib/save-prompt.js), which does the action for them once they sign in.
+js = rep(js, "(on?' checked':'')+(user?'':' disabled')+'>", "(on?' checked':'')+'>")
+js = rep(js, """       :'<div class="callout"><span>Sign in to track your progress, save units and keep notes.</span><button type="button" class="btn" data-act="signin">Sign in</button></div>')+""",
+         """       :'<div class="detail-actions"><button type="button" class="btn ghost save-btn" data-act="save" aria-pressed="false">Save unit</button></div><div class="callout"><span>Sign in to track your progress, save units and keep notes.</span><button type="button" class="btn" data-act="signin">Sign in</button></div>')+""")
+js = rep(js, "  else if(act==='save'&&user){",
+         "  else if(act==='save'&&!user){savePrompt({kind:'saved',unit:ukey(cid,ui)},'save \\u201c'+COURSES[cid].units[ui].t+'\\u201d to your account',b,cid,ui);}\n  else if(act==='save'&&user){")
+js = rep(js, "  var k=e.target.getAttribute&&e.target.getAttribute('data-ckey'), user=me(); if(!k||!user){return;}",
+         """  var k=e.target.getAttribute&&e.target.getAttribute('data-ckey'), user=me(); if(!k){return;}
+  if(!user){e.target.checked=false;var cl=e.target.closest('label');savePrompt({kind:'progress',key:k,unit:ukey(V.course,V.unit[V.course])},'check off \\u201c'+(cl?cl.textContent.trim():'this concept')+'\\u201d',e.target,V.course,V.unit[V.course]);return;}""")
+js = rep(js, "function closePanel(){",
+         """function savePrompt(action,label,from,cid,ui){
+  var P=window.TheoretikSavePrompt;
+  if(P){P.open({action:action,label:label,from:from,next:'/#'+cid+'/'+ukey(cid,ui)});}else{openAccount('signin',{cid:cid,ui:ui});}
+}
+function closePanel(){""")
 assert 'DB.' not in js and 'DB=' not in js, 'leftover prototype DB use'
 open(os.path.join(here, 'public/js/home.js'), 'w', encoding='utf-8').write(
     '/* Theoretik homepage. Ported from Theoretik_Branching_v10.html by scripts/port-homepage.py.\n'
