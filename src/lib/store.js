@@ -24,6 +24,12 @@
  * Google sign-in (fix list #16) leaves the site and comes back, so before leaving we note where the person was
  * (OAUTH_KEY: page + homepage view). Google returns to that page; when the store has loaded the new session it
  * reopens the view and leaves a one-off notice ("Signed in as …" or why it didn't work) for takeNotice().
+ *
+ * Email-link sign-in (fix list #17): signInWithLink({ email, back }) emails a one-time link that signs the person
+ * in without a password (also the way in for someone who forgot it, or who signed up with Google). It never
+ * creates an account, and it answers the same whether or not the email has one, so it can't be used to find out
+ * who has an account. The link opens `back` (a page, optionally with a homepage view) and comes back the same
+ * way as Google: the token in the address, read by authReturn() below.
  */
 
 import { CONTACT_EMAIL } from '../data/site.js';
@@ -90,6 +96,7 @@ const local = (() => {
     async providers() { return { google: false }; },
     providersKnown: () => ({ google: false }),
     async signInWithGoogle() { return { ok: false, error: 'Google sign-in needs real accounts, which are not switched on yet.' }; },
+    async signInWithLink() { return { ok: false, error: 'Sign-in links need real accounts, which are not switched on yet.' }; },
   };
 })();
 
@@ -180,7 +187,8 @@ const remote = (() => {
     return {
       google: !!g, error, signedIn, type: params.get('type') || '',
       code: params.get('error_code') || params.get('error') || '',
-      back: g ? String(g.back || '/') : view ? location.pathname + '#' + view : '',
+      // An emailed link that failed comes back without the homepage view: reopen sign-in so they can ask again.
+      back: g ? String(g.back || '/') : view ? location.pathname + '#' + view : error && location.pathname === '/' ? '/#account' : '',
     };
   }
   function returnNotice(r) {
@@ -198,6 +206,7 @@ const remote = (() => {
     if (!current) return null;
     if (r.google) return { kind: 'signin', text: 'Signed in with Google as ' + current.name + '.' };
     if (r.type === 'signup') return { kind: 'signin', text: 'Email confirmed. You’re signed in as ' + current.name + '.' };
+    if (r.type === 'magiclink') return { kind: 'signin', text: 'Signed in as ' + current.name + '.' };
     return null;
   }
   return {
@@ -292,6 +301,23 @@ const remote = (() => {
       if (error) { localStorage.removeItem(OAUTH_KEY); return { ok: false, error: friendly(error) }; }
       return { ok: true };                                 // the browser is on its way to Google
     },
+    async signInWithLink({ email, back } = {}) {
+      const to = new URL(back || location.pathname + location.hash, location.origin);
+      const c = await client();
+      const { error } = await c.auth.signInWithOtp({
+        email,
+        options: { shouldCreateUser: false, emailRedirectTo: location.origin + to.pathname + to.hash },
+      });
+      if (!error) return { ok: true };
+      const m = (error.message || '') + ' ' + (error.code || '');
+      // No account with that email: say the same as when one exists (the page words it "if an account uses …").
+      if (/signups? not allowed|otp_disabled|user not found/i.test(m)) return { ok: true };
+      const wait = m.match(/after (\d+) seconds?/i);
+      if (wait) return { ok: false, code: 'wait', wait: +wait[1], error: 'For security, please wait ' + wait[1] + ' seconds before asking for another link.' };
+      if (/rate limit|over_email_send_rate_limit/i.test(m)) return { ok: false, code: 'rate', error: 'Too many sign-in emails have gone out in the last hour. Please try again later, or sign in with your password.' };
+      if (/not authorized|email_address_not_authorized/i.test(m)) return { ok: false, code: 'smtp', error: 'Theoretik can’t email that address yet, because its email sending is still being set up. Please sign in with your password for now.' };
+      return { ok: false, error: friendly(error) };
+    },
   };
 })();
 
@@ -314,6 +340,7 @@ const Store = {
   providers: () => impl.providers(),
   providersKnown: () => impl.providersKnown(),
   signInWithGoogle: (o) => impl.signInWithGoogle(o),
+  signInWithLink: (o) => impl.signInWithLink(o),
   takeNotice() { const n = notice; notice = null; return n; },
   exportData() {
     if (!current) return;

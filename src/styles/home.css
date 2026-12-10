@@ -301,4 +301,10 @@ textarea.notes{display:block;box-sizing:border-box;width:100%;min-height:110px;r
 .legal-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
 .legal-note a,.view .muted a{color:var(--violet)}
 .form-ok{margin:0;color:var(--violet);font-size:14px;line-height:1.55}
+.form-hint{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.auth-alt{display:flex;flex-wrap:wrap;gap:4px 18px}
+.link-sent{margin-top:24px;outline:none}
+.link-sent .legal-note{font-size:13px}
+.link-sent .linkish{padding:2px 0}
+.link-sent .form-error:not(:empty){margin-top:10px}
 .sr-status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
