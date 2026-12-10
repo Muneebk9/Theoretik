@@ -18,7 +18,8 @@ const crumbs = `<a href="/learn/${cid}/">${course.name}</a> &nbsp;›&nbsp; <a h
 const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name: m.title, description: m.summary,
   learningResourceType: 'Interactive animation', educationalLevel: 'Undergraduate', inLanguage: 'en',
   isPartOf: { '@type': 'Course', name: course.name, provider: { '@type': 'Organization', name: 'Theoretik' } } };
-const cfg = { slug: m.slug, crumbs };
+const cfg = { slug: m.slug, crumbs, about: `${m.name} mechanism (Ch ${unit.ch})` };
+const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
 ---
 <Base title={`${m.name} mechanism, step by step`} description={`${m.summary} Interactive arrow-pushing animation with a 3D model, energy diagram and practice mode.`} jsonld={ld} ogType="article">
   <Fragment slot="head">
@@ -29,6 +30,9 @@ const cfg = { slug: m.slug, crumbs };
       .brand-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
       .site-header .crumbs a{color:var(--muted);text-decoration:none}
       .site-header .crumbs a:hover{color:var(--violet)}
+      .site-header .crumbs{margin-left:auto}
+      .mech-foot .left{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+      .mech-foot .tk-report{padding:6px 11px;font-size:12px}
       .skip{position:fixed;z-index:20;top:8px;left:8px;padding:10px 16px;border-radius:2px;background:var(--navy);color:#fff;font:500 14px var(--font);text-decoration:none;transform:translateY(-200%);transition:transform 150ms ease}
       .skip:focus{transform:none;outline:2px solid var(--violet);outline-offset:2px}
       .mech-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:auto;min-height:56px;padding:0 max(28px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(28px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);font-size:12px}
@@ -42,7 +46,10 @@ const cfg = { slug: m.slug, crumbs };
   <a class="skip" href="#mech-main">Skip to main content</a>
   <div id="app" style="display:contents"></div>
   <footer class="mech-foot" aria-label="Page footer">
-    <a class="back" href={unitHref}>&larr; Back to Ch {unit.ch}: {unit.t}</a>
+    <div class="left">
+      <a class="back" href={unitHref}>&larr; Back to Ch {unit.ch}: {unit.t}</a>
+      <a class="tk-report" href={`/contact/?topic=mistake&page=${encodeURIComponent(`/mechanisms/${m.slug}/`)}`} data-feedback="mistake" data-feedback-about={reportAbout} aria-haspopup="dialog"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 14.5V2M3.5 2.5h8l-1.8 3 1.8 3h-8" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Report a mistake in this mechanism</a>
+    </div>
     <nav aria-label="Site information"><a href="/mechanisms/">All mechanisms</a><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></nav>
   </footer>
   <script is:inline src="/mechanisms/engine/engine.js"></script>
@@ -53,6 +60,10 @@ const cfg = { slug: m.slug, crumbs };
     M.meta.crumbs = cfg.crumbs;
     TheoretikMechanism.mount(M);
     var main = document.querySelector('#app main'); if (main) { main.id = 'mech-main'; main.tabIndex = -1; }
+    /* Feedback button at the right of the engine's header (opens the site-wide panel, src/lib/feedback.js) */
+    var head = document.querySelector('#app .site-header');
+    if (head) { var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'tkfb-head'; fb.textContent = 'Feedback';
+      fb.setAttribute('data-feedback', ''); fb.setAttribute('data-feedback-about', cfg.about); fb.setAttribute('aria-haspopup', 'dialog'); head.appendChild(fb); }
     /* remember that a signed-in student opened this mechanism */
     window.addEventListener('theoretik:auth', function () {
       var s = window.TheoretikStore, u = s && s.user();

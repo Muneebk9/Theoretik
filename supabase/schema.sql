@@ -49,10 +49,14 @@ create table if not exists public.feedback (
   user_id    uuid references auth.users (id) on delete set null,
   name       text not null default '' check (char_length(name) <= 120),
   email      text not null default '' check (char_length(email) <= 254),
-  topic      text not null default 'general' check (topic in ('general','mistake','idea','account','privacy','other')),
+  topic      text not null default 'general' check (topic in ('general','mistake','bug','idea','account','privacy','other')),
   message    text not null check (char_length(message) between 5 and 5000),
-  page       text not null default '' check (char_length(page) <= 300)
+  page       text not null default '' check (char_length(page) <= 300),
+  page_title text not null default '' check (char_length(page_title) <= 200),   -- what the panel was opened about
+  quote      text not null default '' check (char_length(quote) <= 500),        -- page text the student selected
+  device     text not null default '' check (char_length(device) <= 300)        -- browser, system, window + screen size
 );
+-- Projects made before the feedback panel (Dec 2026): run supabase/feedback-panel.sql once to add the last three columns and 'bug'.
 alter table public.feedback enable row level security;
 
 drop policy if exists "feedback: anyone can send" on public.feedback;

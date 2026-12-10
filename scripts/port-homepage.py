@@ -186,5 +186,10 @@ open(os.path.join(here, 'src/styles/home.css'), 'w', encoding='utf-8').write(css
 body = rep(body, '''    <button id="restart" class="restart" type="button">''',
            '''    <nav class="foot-links" aria-label="Site information"><a href="/about/">About</a><a class="wide" href="/mechanisms/">Mechanisms</a><a class="wide" href="/privacy/">Privacy</a><a class="wide" href="/terms/">Terms</a><a class="wide" href="/contact/">Contact</a></nav>
     <button id="restart" class="restart" type="button">''')
+# Feedback button in the nav: opens the site-wide panel (src/lib/feedback.js), fix list #10.
+body = rep(body, '''<button id="nav-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false">Search</button>''',
+         '''<button id="nav-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false">Search</button>
+      <button id="nav-feedback" class="nav-fb" type="button" aria-haspopup="dialog" data-feedback><span class="nav-fb-t">Feedback</span><svg class="nav-fb-i" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>''')
+
 open(os.path.join(here, 'src/components/HomeBody.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
 print('ported: home.js', len(js), 'home.css', len(css), 'body', len(body))

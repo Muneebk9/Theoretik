@@ -1,5 +1,6 @@
 -- Theoretik: an email alert to theoretik9@gmail.com for every new message in public.feedback
--- (contact form, "report a mistake", ideas, account and privacy requests).
+-- (contact form, the Feedback panel and "Report a mistake" buttons: mistakes, bugs, ideas, questions,
+-- account and privacy requests). Needs the columns from schema.sql / feedback-panel.sql.
 --
 -- One-time setup, about 10 minutes, free, no domain needed:
 --   1. Make a free account at resend.com, signed up with theoretik9@gmail.com.
@@ -52,6 +53,7 @@ begin
 
   topic_label := case new.topic
     when 'mistake' then 'Mistake report'
+    when 'bug'     then 'Bug report'
     when 'idea'    then 'Idea'
     when 'account' then 'Account help'
     when 'privacy' then 'Privacy request'
@@ -68,12 +70,15 @@ begin
     topic_label || ' from Theoretik',
     '',
     new.message,
+    case when nullif(new.quote, '') is not null then E'\nQuoted from the page:\n"' || new.quote || '"' end,
     '',
     '----',
+    'About: '     || coalesce(nullif(new.page_title, ''), '(not given)'),
     'Page: '      || coalesce(nullif(new.page, ''), '(not given)'),
     'Name: '      || coalesce(nullif(new.name, ''), '(not given)'),
     'Email: '     || coalesce(nullif(new.email, ''), '(not given, so you can''t reply)'),
     'Signed in: ' || case when new.user_id is null then 'no' else 'yes' end,
+    'Device: '    || coalesce(nullif(new.device, ''), '(not given)'),
     'Sent: '      || to_char(new.created_at at time zone 'America/Indiana/Indianapolis', 'Mon FMDD, YYYY, FMHH12:MI AM') || ' Eastern',
     'Saved as message #' || new.id::text || ' in Supabase -> Table Editor -> feedback.',
     case when nullif(new.email, '') is not null then 'Reply to this email to answer them directly.' end
