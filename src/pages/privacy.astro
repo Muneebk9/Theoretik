@@ -5,7 +5,7 @@
 import Page from '../layouts/Page.astro';
 const DRAFT = true;
 const UPDATED = 'December 6, 2026';
-const email = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@theoretik.org';
+import { CONTACT_EMAIL as email } from '../data/site.js';
 ---
 <Page title="Privacy Policy" description="What Theoretik collects, why, and how to see, download or delete your data." crumbs={[{ label: 'Privacy' }]} width="text">
   {DRAFT && <p class="draft-banner">Draft policy, under review. It already describes how the site works today.</p>}
@@ -16,7 +16,7 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@theoretik.org';
     <p class="lede">The short version: we collect as little as we can, we never sell your data or show you ads, and you can download or delete everything at any time.</p>
 
     <h2>Who we are</h2>
-    <p>Theoretik (“we”, “us”) is a free study site for organic chemistry, run by two college students[, based in STATE/COUNTRY]. Questions about privacy go to <a href={`mailto:${email}`}>{email}</a>.</p>
+    <p>Theoretik (“we”, “us”) is a free study site for organic chemistry, run by a college student[, based in STATE/COUNTRY]. Questions about privacy go to <a href={`mailto:${email}`}>{email}</a>.</p>
 
     <h2>What we collect</h2>
     <h3>If you just browse</h3>
@@ -50,6 +50,7 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@theoretik.org';
       <li><b>Supabase</b> stores accounts, progress, notes and messages ([REGION, e.g. United States]).</li>
       <li><b>[Cloudflare]</b> hosts the website and provides visit counts.</li>
       <li><b>[Email provider]</b> sends account emails such as sign-up confirmation and password reset.</li>
+      <li><b>Resend</b> delivers each new contact message to our email inbox (Gmail) as an alert, so we can read and answer it.</li>
     </ul>
     <p>We may disclose information if the law requires it, or to protect the safety of our users.</p>
 

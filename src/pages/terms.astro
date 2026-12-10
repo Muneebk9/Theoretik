@@ -3,7 +3,7 @@
 import Page from '../layouts/Page.astro';
 const DRAFT = true;
 const UPDATED = 'December 6, 2026';
-const email = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@theoretik.org';
+import { CONTACT_EMAIL as email } from '../data/site.js';
 ---
 <Page title="Terms of Use" description="The rules for using Theoretik." crumbs={[{ label: 'Terms' }]} width="text">
   {DRAFT && <p class="draft-banner">Draft terms, under review.</p>}
@@ -30,7 +30,7 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@theoretik.org';
     <p>Please don’t: break the law; try to access other people’s accounts or data; disrupt, overload or probe the site’s security; scrape or bulk-download content; use automated tools to create accounts or send messages; or send anything abusive, hateful or spam through the contact form.</p>
 
     <h2>6. Our content</h2>
-    <p>The site, its design, drawings, animations, mechanism data and text belong to Theoretik [or its founders]. You may use them for your own personal, non-commercial studying, and share links to any page. Please don’t copy, republish or sell them without permission.</p>
+    <p>The site, its design, drawings, animations, mechanism data and text belong to Theoretik [or its founder]. You may use them for your own personal, non-commercial studying, and share links to any page. Please don’t copy, republish or sell them without permission.</p>
     <p>Course outlines on Theoretik follow the order of real lecture schedules, but our explanations, drawings and questions are our own. Names of textbooks or courses belong to their owners.</p>
 
     <h2>7. Your content</h2>
@@ -43,7 +43,7 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL || 'hello@theoretik.org';
     <p>Theoretik is provided “as is” and “as available”, without warranties of any kind, including that it will be error-free, always available, or that it will improve your grades.</p>
 
     <h2>10. Limitation of liability</h2>
-    <p>To the fullest extent the law allows, Theoretik and its founders aren’t liable for indirect, incidental or consequential losses, or for any loss arising from your use of the site. Some places don’t allow these limits, so they may not all apply to you.</p>
+    <p>To the fullest extent the law allows, Theoretik and its founder aren’t liable for indirect, incidental or consequential losses, or for any loss arising from your use of the site. Some places don’t allow these limits, so they may not all apply to you.</p>
 
     <h2>11. Governing law</h2>
     <p>These terms are governed by the laws of [STATE, COUNTRY], without regard to conflict-of-law rules.</p>

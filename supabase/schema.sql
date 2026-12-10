@@ -41,6 +41,7 @@ create policy "progress: insert own" on public.user_progress for insert to authe
 create policy "progress: update own" on public.user_progress for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
 -- ---------------------------------------------------------------- feedback (contact form)
+-- Email alerts for new messages: run supabase/feedback-alerts.sql after this file (see its header).
 create table if not exists public.feedback (
   id         bigint generated always as identity primary key,
   created_at timestamptz not null default now(),

@@ -21,9 +21,10 @@
  * which fires whenever the signed-in user or their data is (re)loaded.
  */
 
+import { CONTACT_EMAIL } from '../data/site.js';
+
 const URL_ = import.meta.env.PUBLIC_SUPABASE_URL || '';
 const KEY_ = import.meta.env.PUBLIC_SUPABASE_ANON_KEY || '';
-const CONTACT_EMAIL = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
 const MODE = URL_ && KEY_ ? 'supabase' : 'local';
 
 const LOCAL_KEY = 'theoretik.v1';
