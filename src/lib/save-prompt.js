@@ -5,6 +5,7 @@
  *
  *   TheoretikSavePrompt.open({ action, label, from })
  *     action: { kind: 'progress', key: '<unit>.<i>', unit } | { kind: 'saved', unit }
+ *             | { kind: 'read', key: '<unit>/<section slug>', unit, title }   (section marked as read, fix list #18)
  *     label:  what they tried, shown in the prompt ("check off “Hybridization”")
  *     next:   where to come back to after signing in (default: this page)
  *
@@ -39,7 +40,7 @@ function build() {
     </div>
     <p class="tksp-lead" id="tksp-lead"></p>
     <ul class="tksp-list">
-      <li>Check off concepts as you learn them</li>
+      <li>Check off concepts and mark sections as read</li>
       <li>Save units to come back to</li>
       <li>Keep notes beside each unit</li>
       <li>Pick up where you left off, on any device</li>
@@ -107,9 +108,11 @@ function apply(user, p) {
   const a = p.action || {};
   if (a.kind === 'progress' && a.key) user.progress[a.key] = user.progress[a.key] || Date.now();
   else if (a.kind === 'saved' && a.unit) user.saved[a.unit] = user.saved[a.unit] || Date.now();
+  else if (a.kind === 'read' && a.key) { user.read = user.read || {}; user.read[a.key] = user.read[a.key] || Date.now(); }
   else return '';
   window.TheoretikStore.save();
   window.dispatchEvent(new CustomEvent('theoretik:auth', { detail: { reason: 'pending', user } }));   // pages repaint
+  if (a.kind === 'read') return `Saved. ${a.title ? '“' + a.title + '” is' : 'This section is'} marked as read.`;
   return a.kind === 'progress' ? `Saved. ${p.label ? p.label.replace(/^check off /, '') + ' is' : 'It’s'} checked off.` : 'Saved. This unit is in your account.';
 }
 

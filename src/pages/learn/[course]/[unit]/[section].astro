@@ -1,6 +1,8 @@
 ---
 /* Chapter section page: one subpage per section of a chapter (src/content/sections/<unit>/*.md).
-   Shared chapters (Ch 12, 13, 16) get the page in both courses; the Orgo I copy is canonical. */
+   Shared chapters (Ch 12, 13, 16) get the page in both courses; the Orgo I copy is canonical.
+   Section progress (fix list #18): "Mark as read" at the end (user.read["<unit>/<slug>"]), ticks in the chapter list,
+   and opening the page records user.lastSec for "Continue where you left off". Guests get the save prompt. */
 import Page from '../../../../layouts/Page.astro';
 import { getCollection, render } from 'astro:content';
 import { UNITS, COURSE_ORDER, COURSE_META } from '../../../../data/courses.js';
@@ -22,6 +24,8 @@ const termKeys = [...new Set([...(remarkPluginFrontmatter.termsUsed || []), ...s
 for (const k of termKeys) if (!GLOSSARY[k]) throw new Error(`Unknown glossary term "${k}" in ${sec.id}`);
 const terms = termKeys.map((k) => ({ key: k, ...GLOSSARY[k] }));
 const base = `/learn/${cid}/${unitId}/`;
+const ui = COURSE_ORDER[cid].indexOf(unitId);
+const key = (s) => `${unitId}/${s.data.slug}`;
 const canonicalCid = COURSE_ORDER.oc1.includes(unitId) ? 'oc1' : cid;
 const canonical = `/learn/${canonicalCid}/${unitId}/${sec.data.slug}/`;
 const prev = si > 0 ? secs[si - 1] : null;
@@ -34,7 +38,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
       crumbs={[{ label: course.name, href: `/learn/${cid}/` }, { label: `Ch ${u.ch} ${u.t}`, href: base }, { label: sec.data.title }]}>
   <div class="sec-layout">
     <article class="sec-main">
-      <p class="kicker"><a href={base}>Ch {u.ch} · {u.t}</a> · Section {si + 1} of {secs.length}</p>
+      <p class="kicker"><a href={base}>Ch {u.ch} · {u.t}</a> · Section {si + 1} of {secs.length}<span class="read-tag" data-read-tag hidden> · <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.4 2.3 5.2-5.4" /></svg>Read</span></p>
       <h1>{sec.data.title}{sec.data.status === 'draft' && <span class="badge" title="Written by the Theoretik team and still being checked">Draft</span>}</h1>
       <p class="lede">{sec.data.summary}</p>
       {terms.length > 0 && (
@@ -44,6 +48,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
         </details>
       )}
       <div class="section-body prose"><Content /></div>
+
+      <div class="read-row" id="read-row" data-key={key(sec)} data-title={sec.data.title} data-cid={cid} data-unit={unitId} data-ui={ui}
+           data-slug={sec.data.slug} data-ch={u.ch} data-n={si + 1} data-of={secs.length}
+           data-next-slug={next ? next.data.slug : ''} data-next-title={next ? next.data.title : ''}>
+        <button type="button" class="read-btn" id="mark-read" aria-pressed="false">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.2 6.4l2.4 2.3 5.2-5.4" /></svg></span>
+          <span class="lbl">Mark as read</span>
+        </button>
+        <span class="read-status" id="read-status"></span>
+      </div>
 
       <nav class="sec-nav" aria-label="Sections">
         {prev ? <a href={`${base}${prev.data.slug}/`} rel="prev"><span class="dir"><span aria-hidden="true">&larr;</span> Previous</span><span class="t">{prev.data.title}</span></a> : <a href={base}><span class="dir"><span aria-hidden="true">&larr;</span> Chapter</span><span class="t">{u.t} overview</span></a>}
@@ -69,9 +83,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
       )}
       <div class="panel sec-toc" role={terms.length ? 'tabpanel' : undefined} id="panel-toc" aria-labelledby={terms.length ? 'tab-toc' : undefined} hidden={terms.length > 0}>
       <p class:list={['mini', { 'toc-m': terms.length > 0 }]}>In this chapter</p>
+      <p class="toc-count" id="toc-count" hidden></p>
       <ol>
         {secs.map((s, i) => (
-          <li><a href={`${base}${s.data.slug}/`} aria-current={i === si ? 'page' : undefined}><span class="n">{i + 1}</span>{s.data.title}</a></li>
+          <li><a href={`${base}${s.data.slug}/`} aria-current={i === si ? 'page' : undefined} data-key={key(s)}><span class="n">{i + 1}</span><span>{s.data.title}<span class="sr" data-read-sr hidden> (read)</span></span><svg class="tick" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.4l2.4 2.3 5.2-5.4" /></svg></a></li>
         ))}
       </ol>
       <a class="linkish" href={base}>Chapter overview <span aria-hidden="true">&rarr;</span></a>
@@ -108,10 +123,28 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
   .term-pop :global(b){display:block;margin-bottom:2px;font-weight:500}
   .sec-toc ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
   .sec-toc li{border-bottom:1px solid var(--hair)}
-  .sec-toc li a{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:9px 2px;color:var(--navy);text-decoration:none;font-size:14px;line-height:1.4}
+  .sec-toc li a{display:grid;grid-template-columns:22px minmax(0,1fr) 12px;gap:6px;padding:9px 2px;color:var(--navy);text-decoration:none;font-size:14px;line-height:1.4}
   .sec-toc li a:hover{color:var(--violet)}
   .sec-toc li a[aria-current="page"]{color:var(--violet);font-weight:500}
   .sec-toc .n{color:var(--faint);font-size:12px;padding-top:1px}
+  .sec-toc .tick{width:12px;height:12px;margin-top:4px;visibility:hidden}
+  .sec-toc li a.done .tick{visibility:visible}
+  .sec-toc li a.done .n{color:var(--violet)}
+  .tick path,.read-tag path,.read-btn path{fill:none;stroke:var(--violet);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .toc-count{margin:-2px 0 10px;color:var(--muted);font-size:12px}
+  .read-tag{color:var(--violet)}
+  .read-tag svg{width:11px;height:11px;margin:0 3px 0 1px;vertical-align:-1px}
+  .read-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;max-width:68ch;margin-top:44px}
+  .read-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--navy);font:500 14px var(--font);cursor:pointer;transition:border-color 160ms ease,background 160ms ease}
+  .read-btn:hover{border-color:var(--violet)}
+  .read-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+  .read-btn .box{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid #8f8a96;border-radius:2px}
+  .read-btn .box svg{width:12px;height:12px;visibility:hidden}
+  .read-btn[aria-pressed="true"]{border-color:var(--violet);background:#f7f5fa}
+  .read-btn[aria-pressed="true"] .box{border-color:var(--violet)}
+  .read-btn[aria-pressed="true"] .box svg{visibility:visible}
+  .read-status{color:var(--muted);font-size:13px}
+  .read-row + .sec-nav{margin-top:28px}
   .sec-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:68ch;margin-top:52px;padding-top:18px;border-top:1px solid var(--line)}
   .sec-nav a{display:flex;flex-direction:column;gap:3px;color:var(--navy);text-decoration:none}
   .sec-nav a.nx{text-align:right}
@@ -132,6 +165,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
 
 <script>
   import '../../../../lib/widgets.js';
+  import { initSectionProgress } from '../../../../lib/reading.js';
+  initSectionProgress();
   /* side-panel tabs */
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
   const select = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); };

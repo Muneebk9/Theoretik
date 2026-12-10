@@ -1039,8 +1039,13 @@ function firstOpen(cid,user){
 function panelHTML(user){
   var t=V.acctTab;
   if(t==='overview'){
-    var last=user.last, cont='';
-    if(last&&COURSES[last.cid]){
+    var last=user.last, cont='', ls=user.lastSec;
+    if(ls&&COURSES[ls.cid]&&ls.unit&&ls.slug&&(!last||(ls.ts||0)>=(last.ts||0))){
+      var lsRead=!!(user.read||{})[ls.unit+'/'+ls.slug], lsNext=lsRead&&ls.next&&ls.next.slug?ls.next:null;
+      var lsT=lsNext?lsNext.title:ls.title, lsN=lsNext?ls.n+1:ls.n, lsHref='/learn/'+ls.cid+'/'+ls.unit+'/'+(lsNext?lsNext.slug:ls.slug)+'/';
+      cont='<div class="continue"><div><p class="kicker">'+(lsNext?'Up next':'Continue where you left off')+'</p><h3>'+esc(lsT)+'</h3><p class="muted">'+COURSES[ls.cid].name+' · Ch '+esc(String(ls.ch))+' · Section '+lsN+' of '+ls.of+'</p></div><a class="btn" href="'+esc(lsHref)+'">'+(lsNext?'Read next':'Continue')+' &rarr;</a></div>';
+    }
+    else if(last&&COURSES[last.cid]){
       var lu=COURSES[last.cid].units[last.ui];
       cont='<div class="continue"><div><p class="kicker">Continue where you left off</p><h3>'+esc(lu.t)+'</h3><p class="muted">'+COURSES[last.cid].name+' · Unit '+(last.ui+1)+' · '+unitDone(last.cid,last.ui,user)+' of '+lu.c.length+' concepts reviewed</p></div><button type="button" class="btn" data-open="'+last.cid+'.'+last.ui+'">Continue &rarr;</button></div>';
     }else{
