@@ -31,6 +31,7 @@ const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
       .site-header .crumbs a{color:var(--muted);text-decoration:none}
       .site-header .crumbs a:hover{color:var(--violet)}
       .site-header .crumbs{margin-left:auto}
+      @media (max-width:560px){.site-header .tks-head{margin-left:auto}}   /* crumbs are hidden: keep Search next to Feedback */
       .mech-foot .left{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
       .mech-foot .tk-report{padding:6px 11px;font-size:12px}
       .skip{position:fixed;z-index:20;top:8px;left:8px;padding:10px 16px;border-radius:2px;background:var(--navy);color:#fff;font:500 14px var(--font);text-decoration:none;transform:translateY(-200%);transition:transform 150ms ease}
@@ -60,8 +61,10 @@ const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
     M.meta.crumbs = cfg.crumbs;
     TheoretikMechanism.mount(M);
     var main = document.querySelector('#app main'); if (main) { main.id = 'mech-main'; main.tabIndex = -1; }
-    /* Feedback button at the right of the engine's header (opens the site-wide panel, src/lib/feedback.js) */
+    /* Search + Feedback buttons at the right of the engine's header (site-wide panels, src/lib/search.js + feedback.js) */
     var head = document.querySelector('#app .site-header');
+    if (head) { var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'tks-head'; sb.textContent = 'Search';
+      sb.setAttribute('data-search', ''); sb.setAttribute('aria-haspopup', 'dialog'); head.appendChild(sb); }
     if (head) { var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'tkfb-head'; fb.textContent = 'Feedback';
       fb.setAttribute('data-feedback', ''); fb.setAttribute('data-feedback-about', cfg.about); fb.setAttribute('aria-haspopup', 'dialog'); head.appendChild(fb); }
     /* remember that a signed-in student opened this mechanism */

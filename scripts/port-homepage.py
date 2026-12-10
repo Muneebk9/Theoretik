@@ -108,6 +108,40 @@ js = js[:a] + "  else if(act==='export'&&user){store().exportData();}" + js[b:]
 # 5. Search: mechanisms and site pages too (they navigate to their own pages).
 js = rep(js, "btn.addEventListener('click',function(){searchDialog.close();if(item.unit){",
          "btn.addEventListener('click',function(){searchDialog.close();if(item.href){location.href=item.href;return;}if(item.unit){")
+# 5b. Search also reaches every section and key term (fix list #13): src/lib/search.js adds them under the
+#     map's own results. The results box is no longer a live region; a short status line announces the count.
+a = js.index("function renderSearch(){")
+b = js.index("    searchResults.appendChild(btn);\n  });\n}", a) + len("    searchResults.appendChild(btn);\n  });\n}")
+old = js[a:b]
+assert "if(!matches.length){var none=document.createElement('p');none.className='empty-result';none.textContent='No subjects found yet.';searchResults.appendChild(none);return;}" in old
+new = old.replace("  var query=searchInput.value.toLocaleLowerCase().trim();",
+                  "  var raw=searchInput.value.trim(), query=raw.toLocaleLowerCase();")
+new = new.replace("  if(!matches.length){var none=document.createElement('p');none.className='empty-result';none.textContent='No subjects found yet.';searchResults.appendChild(none);return;}\n", "")
+new = new[:-1] + """  var TS=window.TheoretikSearch, more=0;
+  if(query&&TS){more=TS.appendTo(searchResults,raw,{exclude:['course','chapter','mechanism','page'],onPick:function(){searchDialog.close();},rerender:function(){if(searchDialog.open&&searchInput.value.trim()===raw){renderSearch();}}});}
+  if(!searchResults.childNodes.length){var none=document.createElement('p');none.className='empty-result';none.textContent='Nothing found. Check the spelling, or try a shorter word.';searchResults.appendChild(none);}
+  clearTimeout(searchSayTimer);
+  if(more===null){return;}
+  var n=matches.length+more;
+  searchSayTimer=setTimeout(function(){searchStatus.textContent=!query?'':(n?n+(n===1?' result.':' results.'):'No results.');},450);
+}
+var searchStatus=document.getElementById('search-status'), searchSayTimer=0;"""
+js = js[:a] + new + js[b:]
+js = rep(js, "searchInput.addEventListener('input',renderSearch);",
+         """searchInput.addEventListener('input',renderSearch);
+/* keyboard: Enter opens the first result, arrow keys move through them */
+function searchHits(){return [].slice.call(searchResults.querySelectorAll('.result:not(:disabled),a.tks-r'));}
+searchInput.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!=='ArrowDown'){return;}
+  var first=searchHits()[0];if(!first){return;}
+  e.preventDefault();if(e.key==='Enter'){first.click();}else{first.focus();}
+});
+searchResults.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'){return;}
+  var all=searchHits(),i=all.indexOf(document.activeElement);if(i<0){return;}
+  e.preventDefault();(all[i+(e.key==='ArrowDown'?1:-1)]||(e.key==='ArrowUp'?searchInput:all[i])).focus();
+});""")
+
 js = rep(js, "document.getElementById('nav-account').addEventListener('click',function(){if(V.account){closeAccount();}else{openAccount();}});",
          """document.getElementById('nav-account').addEventListener('click',function(){if(V.account){closeAccount();}else{openAccount();}});
 MECHS.forEach(function(m){searchItems.push({name:m.title,tag:'Mechanism',href:'/mechanisms/'+m.slug+'/',terms:m.name+' mechanism arrow pushing '+m.summary});});
@@ -179,6 +213,7 @@ css = reset + '\n' + css + '''
 .legal-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
 .legal-note a,.view .muted a{color:var(--violet)}
 .form-ok{margin:0;color:var(--violet);font-size:14px;line-height:1.55}
+.sr-status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 '''
 open(os.path.join(here, 'src/styles/home.css'), 'w', encoding='utf-8').write(css)
 
@@ -190,6 +225,13 @@ body = rep(body, '''    <button id="restart" class="restart" type="button">''',
 body = rep(body, '''<button id="nav-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false">Search</button>''',
          '''<button id="nav-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false">Search</button>
       <button id="nav-feedback" class="nav-fb" type="button" aria-haspopup="dialog" data-feedback><span class="nav-fb-t">Feedback</span><svg class="nav-fb-i" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>''')
+
+# Search panel: now finds sections and key terms too (fix list #13); a status line replaces the noisy live list.
+body = rep(body, '''<label class="search-field">Search subjects, courses, units and concepts<input id="search-input" type="search" autocomplete="off" placeholder="Try stereoisomerism or Diels–Alder" /></label>
+  <div id="search-results" class="search-results" aria-live="polite"></div>''',
+           '''<label class="search-field">Search courses, units, sections and key terms<input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try anti-periplanar or Diels–Alder" aria-describedby="search-status" /></label>
+  <p id="search-status" class="sr-status" aria-live="polite"></p>
+  <div id="search-results" class="search-results"></div>''')
 
 open(os.path.join(here, 'src/components/HomeBody.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
 print('ported: home.js', len(js), 'home.css', len(css), 'body', len(body))

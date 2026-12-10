@@ -573,10 +573,9 @@ var searchItems=[
   {name:'Physiology',tag:'Coming soon',state:'subjects',disabled:true,terms:'physiology'}
 ];
 function renderSearch(){
-  var query=searchInput.value.toLocaleLowerCase().trim();
+  var raw=searchInput.value.trim(), query=raw.toLocaleLowerCase();
   var matches=searchItems.filter(function(item){if(!query){return !item.unit;}return (item.name+' '+item.terms).toLocaleLowerCase().indexOf(query)>-1;});
   searchResults.replaceChildren();
-  if(!matches.length){var none=document.createElement('p');none.className='empty-result';none.textContent='No subjects found yet.';searchResults.appendChild(none);return;}
   matches.forEach(function(item){
     var btn=document.createElement('button'), name=document.createElement('span'), tag=document.createElement('span');
     btn.type='button';btn.className='result';btn.disabled=!!item.disabled;
@@ -585,7 +584,15 @@ function renderSearch(){
     btn.addEventListener('click',function(){searchDialog.close();if(item.href){location.href=item.href;return;}if(item.unit){openUnit(item.unit[0],item.unit[1]);return;}if(V.account){V.account=false;syncViews(state,state);}pinned=true;go(item.state,item.focus);});
     searchResults.appendChild(btn);
   });
+  var TS=window.TheoretikSearch, more=0;
+  if(query&&TS){more=TS.appendTo(searchResults,raw,{exclude:['course','chapter','mechanism','page'],onPick:function(){searchDialog.close();},rerender:function(){if(searchDialog.open&&searchInput.value.trim()===raw){renderSearch();}}});}
+  if(!searchResults.childNodes.length){var none=document.createElement('p');none.className='empty-result';none.textContent='Nothing found. Check the spelling, or try a shorter word.';searchResults.appendChild(none);}
+  clearTimeout(searchSayTimer);
+  if(more===null){return;}
+  var n=matches.length+more;
+  searchSayTimer=setTimeout(function(){searchStatus.textContent=!query?'':(n?n+(n===1?' result.':' results.'):'No results.');},450);
 }
+var searchStatus=document.getElementById('search-status'), searchSayTimer=0;
 function openPanel(dialog,trigger){
   clearTimeout(hoverTimer);
   if(searchDialog.open){searchDialog.close();}
@@ -607,6 +614,18 @@ function openPanel(dialog,trigger){
   });
 });
 searchInput.addEventListener('input',renderSearch);
+/* keyboard: Enter opens the first result, arrow keys move through them */
+function searchHits(){return [].slice.call(searchResults.querySelectorAll('.result:not(:disabled),a.tks-r'));}
+searchInput.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!=='ArrowDown'){return;}
+  var first=searchHits()[0];if(!first){return;}
+  e.preventDefault();if(e.key==='Enter'){first.click();}else{first.focus();}
+});
+searchResults.addEventListener('keydown',function(e){
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'){return;}
+  var all=searchHits(),i=all.indexOf(document.activeElement);if(i<0){return;}
+  e.preventDefault();(all[i+(e.key==='ArrowDown'?1:-1)]||(e.key==='ArrowUp'?searchInput:all[i])).focus();
+});
 backBtn.addEventListener('click',back);
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'&&!searchDialog.open&&(state!=='home'||V.account)&&!(e.target&&e.target.closest&&e.target.closest('input,textarea,select'))){e.preventDefault();back();}

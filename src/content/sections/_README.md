@@ -23,3 +23,7 @@ Each chapter page lists its sections; each section is its own page at `/learn/<c
   elimination); green = a group being tracked or that moves (shifts, spectators); violet = the reacting carbon / new π bond.
   NMR: each kind of H (or C) has its own colour, in order a blue, b orange, c green, d red, e violet; its peak uses the same colour.
   Always keep a text label as well (letters, names), so colour is never the only cue.
+- Search (fix list #13): every `##`/`###` heading becomes its own search result that links straight to it, and
+  each key term links to the section whose title starts with it ("SN2 reactions"), else to where it is first
+  marked. So name headings by what they teach ("Anti-periplanar geometry", not "Part 2"). The index is built
+  by `src/pages/search-index.json.js`; nothing to update by hand.

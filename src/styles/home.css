@@ -301,3 +301,4 @@ textarea.notes{display:block;box-sizing:border-box;width:100%;min-height:110px;r
 .legal-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
 .legal-note a,.view .muted a{color:var(--violet)}
 .form-ok{margin:0;color:var(--violet);font-size:14px;line-height:1.55}
+.sr-status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
