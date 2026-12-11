@@ -16,11 +16,11 @@ These are the errors that show up most on Chapter 4 problems. Each one has the q
 
 **✓ Right:** the longest chain doesn't have to run straight across the drawing. An ethyl on C2 extends the chain, so this is really **3-methylhexane**. A name with 1-methyl or 2-ethyl on a chain is a red flag.
 
-### 2. Numbering by the lowest sum
+### 2. Numbering from the end nearest one branch
 
-**✗ Wrong:** 3,4,9-trimethyldecane (sum 16 beats 2 + 7 + 8 = 17).
+**✗ Wrong:** with two or more substituents, numbering from whichever end is closest to a single branch.
 
-**✓ Right:** compare the numbers one at a time from the start and stop at the **first difference**. 2,7,8 beats 3,4,9 because 2 < 3, so it's **2,7,8-trimethyldecane**. (Some workbooks phrase this as "lowest number for the second substituent"; first point of difference is the IUPAC rule and agrees whenever the first numbers tie.)
+**✓ Right:** with two or more substituents, number so the **second substituent** gets the lowest number. 2,4-Dimethylhexane, not 3,5-dimethylhexane: the second methyl is on C4 one way and C5 the other. One substituent? Just give it the lowest number.
 
 ### 3. Alphabetizing with the prefixes
 
@@ -74,7 +74,7 @@ from m4 b4 90
 **2,2,4-Trimethylpentane.**
 
 1. Longest chain: 5 carbons → pentane. (Any path through the branches is still 5 long.)
-2. Number from the left: methyls on 2, 2, 4. From the right: 2, 4, 4. First difference: 2 < 4, so number from the left.
+2. Number from the left: methyls on 2, 2, 4. From the right: 2, 4, 4. The second substituent gets 2 from the left and 4 from the right, so number from the left.
 3. Three methyls → trimethyl, with one number each: 2,2,4-.
 
 </details>

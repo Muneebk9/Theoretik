@@ -36,16 +36,17 @@ A substituent swaps **-ane** for **-yl**. Common branched ones: isopropyl, isobu
 ## The steps
 
 1. **Find the parent:** the longest continuous chain. It does not have to be drawn in a straight line. If two chains tie, pick the one with **more substituents**.
-2. **Number the chain** from the end that gives the **first substituent the lowest number**.
-3. Still a tie? Compare the **next** substituent, then the next (first point of difference).
-4. Still a tie? Give the lower number to the substituent that comes **first alphabetically**.
-5. **Write the name:** substituents in **alphabetical order**, each with its number. Use di-, tri-, tetra- for repeats, but ignore those prefixes when alphabetizing (and ignore *sec*- and *tert*-).
+2. **Number the chain:**
+   - **One substituent:** number from the end that gives it the **lowest number**.
+   - **Two or more substituents:** number so the **second substituent** gets the **lowest number** possible.
+3. Still a tie? Give the lower number to the substituent that comes **first alphabetically** (ignore di-, tri-, tetra-).
+4. **Write the name:** substituents in **alphabetical order**, each with its number. Use di-, tri-, tetra- for repeats, but ignore those prefixes when alphabetizing (and ignore *sec*- and *tert*-).
 
 **Punctuation:** commas between numbers (2,2-), hyphens between numbers and words (2-methyl), and the last substituent runs straight into the parent (methylheptane).
 
 ```mol
 alt: A branched alkane with the seven-carbon parent chain numbered 1 to 7. A methyl branch sits on carbon 2 and an ethyl branch on carbon 4.
-caption: The longest chain has 7 carbons, so the parent is heptane. Numbering from the left puts the first branch at C2. Name: 4-ethyl-2-methylheptane (e before m).
+caption: The longest chain has 7 carbons, so the parent is heptane. Numbering from the left puts the second branch at C4 (from the right it would be C6). Name: 4-ethyl-2-methylheptane (e before m).
 at c1 0 0
 from c2 c1 30
 from c3 c2 -30
