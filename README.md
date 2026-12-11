@@ -50,7 +50,10 @@ no code changes.
 2. Copy the data file to `public/mechanisms/engine/data/<slug>.js`. If `engine.js`/`engine.css` changed,
    copy them too, then keep the two site-only edits: `--faint:#6e7380` in engine.css (contrast) and the
    `M.homeHref` header link in engine.js.
-3. Add an entry to `src/data/mechanisms.js`.
+3. Add an entry to `src/data/mechanisms.js` (with a few search `keywords`).
+4. Add its card drawing to `src/data/mechanism-schemes.js`: reactant → product with the reagents over the arrow,
+   in the ```mol language of `src/lib/mol.js`, same reaction and stereochemistry as the animation. The build
+   stops if a mechanism has no drawing.
 
 ## Add a lesson
 
