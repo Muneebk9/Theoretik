@@ -76,4 +76,52 @@ ring b 0 0 6 90
 from bm b1 90
 bond b1=b2
 tint violet b1-b2`,
+  'hbr-addition': `alt: 2-Methylpropene reacts with HBr to give 2-bromo-2-methylpropane: H adds to the CH2 end and Br to the carbon with two methyls (Markovnikov).
+at d 0 -0.2
+from d1 d 210
+from d2 d 330
+from dc d 90
+bond d=dc
+tint violet d-dc
+arrow 1.55 0.35 3.45 0.35
+text 2.5 0.8 "HBr" num blue
+origin 4.9 0
+at c 0 0
+from br c 90 "Br"
+from m1 c 180
+from m2 c 0
+from m3 c 270
+color br blue
+tint blue c-br`,
+  'br2-addition': `alt: Cyclohexene reacts with Br2 in CH2Cl2 to give trans-1,2-dibromocyclohexane: one Br on a wedge and the neighboring Br on a dash (anti addition).
+ring a 0 0 6 90
+bond a1=a2
+tint violet a1-a2
+arrow 1.85 0.35 3.85 0.35
+text 2.85 0.8 "Br_{2}" num blue
+text 2.85 -0.1 "CH_{2}Cl_{2}" num
+origin 5.7 0
+ring b 0 0 6 90
+from x1 b1 90 "Br"
+bond b1>x1
+from x2 b2 30 "Br"
+bond b2:x2
+color x1 x2 blue
+text 0 -1.6 "trans (racemic)" cap`,
+  hydroboration: `alt: 1-Methylcyclohexene reacts with BH3 then H2O2 and NaOH to give trans-2-methylcyclohexanol: OH on a wedge on the carbon next to the one with the methyl, which is on a dash (anti-Markovnikov, syn addition).
+ring a 0 0 6 90
+bond a1=a2
+from as0 a1 90 0.85
+tint violet a1-a2
+arrow 1.85 0.35 4.35 0.35
+text 3.1 0.8 "1. BH_{3}·THF" num blue
+text 3.1 -0.1 "2. H_{2}O_{2}, NaOH" num
+origin 6.2 0
+ring b 0 0 6 90
+from bs0 b1 90 0.85
+bond b1:bs0
+from bs1 b2 30 0.85 "OH"
+bond b2>bs1
+color bs1 blue
+text 0 -1.6 "trans (racemic)" cap`,
 };

@@ -103,6 +103,12 @@ text 9.2 -4.6 "+ enantiomer" cap start
 - **Stereospecific:** a cis alkene and a trans alkene give different (diastereomeric) products.
 - F<sub>2</sub> reacts explosively and I<sub>2</sub> too slowly, so only Cl<sub>2</sub> and Br<sub>2</sub> are used.
 
+**Watch it step by step.** Br<sub>2</sub> adds to cyclohexene through the bromonium ion; turn on 3D to see the two faces:
+
+```widget
+mechanism br2-addition
+```
+
 ## Halohydrin formation
 
 Reagents: X<sub>2</sub> + H<sub>2</sub>O (X = Cl, Br). Water is everywhere, so **water**, not X⁻, opens the halonium ion.

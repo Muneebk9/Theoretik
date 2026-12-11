@@ -54,6 +54,12 @@ text 5.2 -6.1 "Br on the less substituted C" cap
 - A new stereocenter comes out **racemic**: X⁻ can attack either face of the flat cation.
 - A more electron-rich (more substituted) alkene reacts faster.
 
+**Watch it step by step.** HBr adds to 2-methylpropene: the proton goes to the CH<sub>2</sub> end so the cation forms on the 3° carbon, then bromide bonds to it:
+
+```widget
+mechanism hbr-addition
+```
+
 **Radical H–Br:** HBr + ROOR (a peroxide), with light (hν) or heat. **Only HBr** does this: with HCl and HI the radical chain doesn't keep going, so they stay Markovnikov.
 
 - **Anti-Markovnikov:** Br goes to the **less substituted** carbon.
