@@ -14,6 +14,9 @@ import re, sys, os
 
 src = sys.argv[1]
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# the theme switch's icons, shared with the rest of the site (src/lib/theme-icon.js)
+THEME_ICON = re.search(r"ICON = '(.*?)'\s*\+\s*'(.*?)';", open(os.path.join(here, 'src/lib/theme-icon.js'), encoding='utf-8').read(), re.S)
+THEME_ICON = THEME_ICON.group(1) + THEME_ICON.group(2)
 s = open(src, encoding='utf-8').read()
 styles = re.findall(r'<style[^>]*>(.*?)</style>', s, re.S)
 js = re.findall(r'<script[^>]*>(.*?)</script>', s, re.S)[0]
@@ -299,6 +302,8 @@ js = rep(js, "function closePanel(){",
 }
 function closePanel(){""")
 assert 'DB.' not in js and 'DB=' not in js, 'leftover prototype DB use'
+# dark mode (fix list #20): atom labels take their colour from the theme tokens (same values in light mode)
+js = rep(js, "class:'atom fade',style:'fill:'+color}", "class:'atom fade',style:'fill:'+(color===NAVY?'var(--navy)':color===VIOLET?'var(--violet)':color)}")
 open(os.path.join(here, 'public/js/home.js'), 'w', encoding='utf-8').write(
     '/* Theoretik homepage. Ported from Theoretik_Branching_v10.html by scripts/port-homepage.py.\n'
     '   Geometry and chemistry drawing are unchanged from the approved prototype. */\n' + js)
@@ -338,6 +343,11 @@ css = reset + '\n' + css + '''
 .link-sent .form-error:not(:empty){margin-top:10px}
 .sr-status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 '''
+# dark mode (fix list #20): hard-coded colours become var(--token, colour); tokens live in src/styles/theme.css
+sys.path.insert(0, os.path.join(here, 'scripts'))
+from themeify import themeify, unmapped
+css = themeify(css)
+for (p, c), n in unmapped.most_common(): print('home.css: no dark token for', p, c, 'x', n)
 open(os.path.join(here, 'src/styles/home.css'), 'w', encoding='utf-8').write(css)
 
 # ------------------------------------------------------------------ markup
@@ -355,6 +365,11 @@ body = rep(body, '''<label class="search-field">Search subjects, courses, units 
            '''<label class="search-field">Search courses, units, sections and key terms<input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Try anti-periplanar or Diels–Alder" aria-describedby="search-status" /></label>
   <p id="search-status" class="sr-status" aria-live="polite"></p>
   <div id="search-results" class="search-results"></div>''')
+
+# Light / dark switch at the end of the nav (src/lib/theme.js + styles/theme.css), fix list #20.
+body = rep(body, '''<button id="nav-account" type="button">Account</button>''',
+           '''<button id="nav-account" type="button">Account</button>
+      <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Dark mode">''' + THEME_ICON + '''</button>''')
 
 open(os.path.join(here, 'src/components/HomeBody.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
 print('ported: home.js', len(js), 'home.css', len(css), 'body', len(body))

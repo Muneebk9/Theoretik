@@ -29,7 +29,7 @@ const restText = (u) => [slugsOf(u.id).length && `${slugsOf(u.id).length} sectio
 </Page>
 <style>
   .unit-list{list-style:none}
-  .ubar{display:block;position:relative;max-width:220px;height:3px;margin-top:8px;border-radius:2px;background:#eeeaf3;overflow:hidden}
+  .ubar{display:block;position:relative;max-width:220px;height:3px;margin-top:8px;border-radius:2px;background:var(--track,#eeeaf3);overflow:hidden}
   .ubar[hidden]{display:none}
   .ubar>span{position:absolute;left:0;top:0;bottom:0;background:var(--violet);border-radius:2px}
   @media (max-width:520px){ #unit-list a{grid-template-columns:32px minmax(0,1fr)} #unit-list .c{grid-column:2;white-space:normal} }

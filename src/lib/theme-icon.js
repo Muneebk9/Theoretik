@@ -1,0 +1,3 @@
+/* Moon (shown in light mode) + sun (shown in dark mode) for the theme switch; theme.css picks one. */
+export const ICON = '<svg class="moon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.2 12.4A6.8 6.8 0 0 1 7.6 3.8a6.8 6.8 0 1 0 8.6 8.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+  + '<svg class="sun" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.4" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.8v2.1M10 16.1v2.1M1.8 10h2.1M16.1 10h2.1M4.2 4.2l1.5 1.5M14.3 14.3l1.5 1.5M4.2 15.8l1.5-1.5M14.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';

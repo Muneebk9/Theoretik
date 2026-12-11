@@ -119,7 +119,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
   .terms-m summary{padding:12px 14px;cursor:pointer;font-size:14px;font-weight:500}
   .terms-m .cnt{margin-left:6px;color:var(--faint);font-weight:400}
   .terms-m .terms-list{margin:0;padding:0 14px 4px}
-  .term-pop{position:absolute;z-index:30;max-width:300px;padding:10px 12px;border-radius:2px;background:var(--navy);color:#fff;font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(2,24,61,.18)}
+  .term-pop{position:absolute;z-index:30;max-width:300px;padding:10px 12px;border-radius:2px;background:var(--navy);color:var(--on-navy,#fff);font-size:13px;line-height:1.5;box-shadow:0 6px 20px rgba(var(--shade,2,24,61),.18)}
   .term-pop :global(b){display:block;margin-bottom:2px;font-weight:500}
   .sec-toc ol{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--line)}
   .sec-toc li{border-bottom:1px solid var(--hair)}
@@ -135,12 +135,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
   .read-tag{color:var(--violet)}
   .read-tag svg{width:11px;height:11px;margin:0 3px 0 1px;vertical-align:-1px}
   .read-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;max-width:68ch;margin-top:44px}
-  .read-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--navy);font:500 14px var(--font);cursor:pointer;transition:border-color 160ms ease,background 160ms ease}
+  .read-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border:1px solid var(--line);border-radius:2px;background:var(--surface,#fff);color:var(--navy);font:500 14px var(--font);cursor:pointer;transition:border-color 160ms ease,background 160ms ease}
   .read-btn:hover{border-color:var(--violet)}
   .read-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-  .read-btn .box{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid #8f8a96;border-radius:2px}
+  .read-btn .box{display:grid;place-items:center;width:18px;height:18px;border:1.5px solid var(--field,#8f8a96);border-radius:2px}
   .read-btn .box svg{width:12px;height:12px;visibility:hidden}
-  .read-btn[aria-pressed="true"]{border-color:var(--violet);background:#f7f5fa}
+  .read-btn[aria-pressed="true"]{border-color:var(--violet);background:var(--tint,#f7f5fa)}
   .read-btn[aria-pressed="true"] .box{border-color:var(--violet)}
   .read-btn[aria-pressed="true"] .box svg{visibility:visible}
   .read-status{color:var(--muted);font-size:13px}

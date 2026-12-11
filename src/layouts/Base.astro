@@ -21,6 +21,7 @@ import '../styles/feedback.css';
 import '../styles/search.css';
 import '../styles/save-prompt.css';
 import '../styles/google.css';
+import '../styles/theme.css';
 const cfToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
 const siteLd = { '@context': 'https://schema.org', '@type': 'EducationalOrganization', name: 'Theoretik', url: Astro.site?.toString(), logo: new URL('/icon-512.png', Astro.site).toString() };
@@ -36,6 +37,8 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'EducationalOrganiza
   {noindex && <meta name="robots" content="noindex" />}
   <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="light" />
+  <!-- light / dark before first paint: saved choice, else the device setting (src/lib/theme.js, fix list #20) -->
+  <script is:inline>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('theoretik.theme')}catch(e){}if(t!=='dark'&&t!=='light')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);if(t==='dark'){var m=document.querySelectorAll('meta[name=theme-color],meta[name=color-scheme]');m[0].content='#0d1322';m[1].content='dark'}})()</script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -64,6 +67,6 @@ const siteLd = { '@context': 'https://schema.org', '@type': 'EducationalOrganiza
 </head>
 <body class={bodyClass}>
   <slot />
-  <script>import '../lib/store.js'; import '../lib/feedback.js'; import '../lib/search.js'; import '../lib/save-prompt.js'; import '../lib/google.js';</script>
+  <script>import '../lib/store.js'; import '../lib/feedback.js'; import '../lib/search.js'; import '../lib/save-prompt.js'; import '../lib/google.js'; import '../lib/theme.js';</script>
 </body>
 </html>

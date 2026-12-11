@@ -1,0 +1,91 @@
+/* Dark mode (fix list #20). Loaded on every page by Base.astro.
+   The theme is <html data-theme="light|dark">, set before first paint by the inline script in Base.astro
+   (saved choice, else the device setting) and switched by src/lib/theme.js.
+   Light mode is the original design and nothing here changes it: the site's CSS writes colours as
+   var(--token, light colour) (scripts/themeify.py), and the tokens are only defined below, for dark mode. */
+
+@media screen{   /* printouts always use the light colours */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    /* page + text */
+    --bg:#0d1322;--chrome:#0d1322;--surface:#0d1322;
+    --navy:#e7e9f1;--ink:#e7e9f1;--ink-2:#c9cedb;
+    --muted:#a6adbd;--faint:#9399ab;--faint-2:#9399ab;--dim:#5b6479;
+    --violet:#b9a4ee;--on-navy:#0d1322;
+    /* surfaces + lines */
+    --tint:#141b2e;--soft:#1d1a35;--violet-soft:#211b3b;--track:#283049;
+    --line:#252e45;--hair:#1b2337;--line-strong:#3a4561;--field:#6d7791;
+    --stage-1:#151c30;--stage-2:#111829;--stage-3:#0e1424;
+    /* status */
+    --danger:#ff8f9f;--danger-ink:#ffbcc6;--danger-strong:#ff8f9f;--danger-soft:#38171f;--danger-line:#6e2c3a;--danger-field:#ff8f9f;
+    --ok:#7fd8a8;
+    /* rgb triplets for translucent colours */
+    --shade:0,0,0;--bg-rgb:13,19,34;--violet-rgb:185,164,238;
+    /* meaning colours in drawings (red = leaving group, blue = nucleophile, orange = H, green = moving group) */
+    --c-red:#ff8d84;--c-blue:#8fb4ff;--c-green:#76d49e;--c-orange:#ffad6e;
+    --c-red-soft:#3a1d1f;--c-blue-soft:#18264a;--c-green-soft:#132f20;--c-orange-soft:#38230f;
+    --lobe-dark:#8f86a8;--lobe-line:#c9c1e4;--mol-grey:#1d2335;
+  }
+  :root[data-theme="dark"] .mol{--c-red:#ff8d84;--c-blue:#8fb4ff;--c-green:#76d49e;--c-orange:#ffad6e}
+
+  /* panels that carry their own copies of the palette */
+  :root[data-theme="dark"] :is(.tkfb,.tk-report,.tkfb-head){--fb-navy:var(--navy);--fb-violet:var(--violet);--fb-soft:var(--soft);--fb-muted:var(--muted);--fb-line:var(--line);--fb-danger:var(--danger)}
+  :root[data-theme="dark"] :is(.tks,.tks-list,.tks-group,.tks-note){--s-navy:var(--navy);--s-violet:var(--violet);--s-soft:var(--soft);--s-muted:var(--muted);--s-line:var(--line);--s-hair:var(--hair);--s-mark:#3b2f62}
+  :root[data-theme="dark"] :is(.tksp,.tksp-toast){--p-navy:var(--navy);--p-violet:var(--violet);--p-soft:var(--soft);--p-muted:var(--muted)}
+  :root[data-theme="dark"] .gsi{--g-violet:var(--violet);--g-muted:var(--muted);--g-line:var(--line-strong)}
+  :root[data-theme="dark"] .tks-head{color:var(--navy)}
+  :root[data-theme="dark"] .tks-head:hover{color:var(--violet)}
+  :root[data-theme="dark"] .tks-head:focus-visible{outline-color:var(--violet)}
+
+  /* "Continue with Google": Google's dark-theme button (fill #131314, stroke #8E918F, text #E3E3E3) */
+  :root[data-theme="dark"] .gbtn{border-color:#8e918f;background:#131314;color:#e3e3e3}
+  :root[data-theme="dark"] .gbtn:hover{background:#1f1f21;box-shadow:none}
+  :root[data-theme="dark"] .gbtn:active{background:#2a2a2d}
+  :root[data-theme="dark"] .gbtn[disabled]{color:#a8abaf}
+  :root[data-theme="dark"] .gsi-err{color:var(--danger)}
+
+  /* SVG drawn with colour attributes (logo, homepage chain, mechanism engine): CSS beats presentation attributes */
+  :root[data-theme="dark"] :is([stroke="#02183d"],[stroke="#011b41"]){stroke:var(--navy)}
+  :root[data-theme="dark"] :is([fill="#02183d"],[fill="#011b41"]){fill:var(--navy)}
+  :root[data-theme="dark"] :is([stroke="#6b509c"],[stroke="#6c4a9c"]){stroke:var(--violet)}
+  :root[data-theme="dark"] :is([fill="#6b509c"],[fill="#6c4a9c"]){fill:var(--violet)}
+  :root[data-theme="dark"] [stop-color="#6b509c"]{stop-color:var(--violet)}
+  :root[data-theme="dark"] [fill="#5f6774"]{fill:var(--muted)}
+  :root[data-theme="dark"] [fill="#8a8f99"]{fill:var(--faint)}
+  :root[data-theme="dark"] :is([fill="#fff"],[fill="#ffffff"]){fill:var(--surface)}
+  :root[data-theme="dark"] [stroke="#fff"]{stroke:var(--surface)}
+  :root[data-theme="dark"] #stage [stroke="#fff"]{stroke:var(--stage-2)}
+  :root[data-theme="dark"] [stroke="#f7f5fb"]{stroke:var(--stage-2)}
+  :root[data-theme="dark"] [stroke="#cfcad6"]{stroke:var(--line-strong)}
+  :root[data-theme="dark"] [stroke="#b9b3c6"]{stroke:var(--field)}
+  /* element label colours in the mechanism engine (N, O, Br, Cl), lightened to stay readable */
+  :root[data-theme="dark"] [fill="#2f56c6"]{fill:#93acff}
+  :root[data-theme="dark"] [stroke="#2f56c6"]{stroke:#93acff}
+  :root[data-theme="dark"] [fill="#c0392b"]{fill:#ff8a7c}
+  :root[data-theme="dark"] [stroke="#c0392b"]{stroke:#ff8a7c}
+  :root[data-theme="dark"] [fill="#a24a1c"]{fill:#f2a679}
+  :root[data-theme="dark"] [stroke="#a24a1c"]{stroke:#f2a679}
+  :root[data-theme="dark"] [fill="#2e8b57"]{fill:#72d39c}
+  :root[data-theme="dark"] [stroke="#2e8b57"]{stroke:#72d39c}
+
+  /* colour keys typed into lesson Markdown as inline styles */
+  :root[data-theme="dark"] [style*="color:#b3261e"]{color:var(--c-red)!important}
+  :root[data-theme="dark"] [style*="color:#1d5bb8"]{color:var(--c-blue)!important}
+  :root[data-theme="dark"] [style*="color:#1e7b45"]{color:var(--c-green)!important}
+  :root[data-theme="dark"] [style*="color:#b04a00"]{color:var(--c-orange)!important}
+  :root[data-theme="dark"] [style*="color:#6b509c"]{color:var(--violet)!important}
+}
+
+/* ---- the toggle (header, every page) ---- */
+.theme-btn,.main-nav .theme-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin:0 -6px;padding:0;border:0;border-radius:50%;background:none;color:var(--navy);cursor:pointer;transition:color 180ms ease}
+.theme-btn:hover{color:var(--violet)}
+.theme-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.theme-btn svg{display:block;width:18px;height:18px}
+.theme-btn .moon{display:block}
+.theme-btn .sun{display:none}
+:root[data-theme="dark"] .theme-btn .moon{display:none}
+:root[data-theme="dark"] .theme-btn .sun{display:block}
+html:not([data-theme]) .theme-btn{display:none}
+@media (max-width:600px){.theme-btn{width:30px;height:30px}.theme-btn svg{width:17px;height:17px}}
+/* homepage wordmark (a PNG): invert lightness, keep hue, so navy turns near-white and violet stays violet */
+@media screen{:root[data-theme="dark"] #logoImg{filter:invert(1) hue-rotate(180deg)}}
