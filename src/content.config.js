@@ -33,4 +33,22 @@ const sections = defineCollection({
   }),
 });
 
-export const collections = { lessons, sections };
+// Chapter intro + summary (fix list #22, #23): src/content/chapters/<chapter id>.md, shown on the chapter page.
+// Frontmatter: a real-world hook (title, one or two sentences, a ```mol-style drawing spec) and the chapter goals.
+// Body (Markdown, ```mol blocks and [[terms]] work): the chapter summary, shown after the sections.
+const chapters = defineCollection({
+  loader: glob({ pattern: '[^_]*.md', base: './src/content/chapters' }),
+  schema: z.object({
+    unit: z.string(),                 // chapter id, e.g. "ch5"
+    hook: z.object({
+      title: z.string(),              // the molecule or situation, e.g. "Carvone: spearmint or caraway?"
+      text: z.string(),               // one or two sentences; simple HTML allowed (<b>, <sub>)
+      mol: z.string(),                // drawing spec for src/lib/mol.js (alt: and caption: lines too)
+    }),
+    goals: z.array(z.string()).min(3).max(7),   // "By the end of this chapter you can ..." (start each with a verb)
+    status: z.enum(['draft', 'reviewed']).default('draft'),
+    updated: z.coerce.date().optional(),
+  }),
+});
+
+export const collections = { lessons, sections, chapters };

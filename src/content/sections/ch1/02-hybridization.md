@@ -77,8 +77,8 @@ origin 3.8 0
 at c 0 0 "C"
 from o c 90 "O"
 bond c=o
-from m1 c 210 "CH3"
-from m2 c 330 "H3C"
+from m1 c 210 "H3C"
+from m2 c 330 "CH3"
 lp o 45 135
 text 0 -1.6 "carbonyl" cap
 origin 7.0 0
@@ -126,6 +126,23 @@ text 1 -1.4 "nitrile" cap
 
 ## Try it: label every atom
 
+Give the hybridization of all four carbons and the nitrogen.
+
+```mol
+alt: Skeletal structure of CH3-CH=CH-C≡N, with a lone pair on the nitrogen. Five atoms to label.
+at a 0 0
+from b a 30
+from c b -30
+bond b=c
+from d c 30
+from n d 30 "N"
+bond d#n
+lp n 30
+```
+
+<details class="reveal">
+<summary>Show the answer</summary>
+
 ```mol
 alt: Skeletal structure of CH3-CH=CH-C≡N. Labels: CH3 carbon sp3, both alkene carbons sp2, the nitrile carbon sp, and the nitrogen sp.
 caption: Quick rule for C: only single bonds → sp³; one double bond → sp²; a triple bond (or two double bonds) → sp. The N has 1 bond partner + 1 lone pair = 2 groups → sp.
@@ -143,6 +160,8 @@ text 1.73 -0.6 "sp^{2}" num
 text 2.6 -0.1 "sp" num
 text 3.46 1.65 "sp" num
 ```
+
+</details>
 
 ## Bond strength and length
 

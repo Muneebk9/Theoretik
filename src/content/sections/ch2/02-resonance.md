@@ -51,7 +51,7 @@ Resonance happens wherever one of these sits next door (σ = the single bond in 
 | **n – σ – π** | a lone pair next to a π bond | acetate |
 | **n – σ – v** | a lone pair next to a vacancy | an O next to a C⁺ |
 
-n = a lone pair ("no vacancy"). A vacancy is usually on a + atom, but can be neutral (boron). A lone pair can be on a − atom (carbanion) or a neutral one (N, O).
+n = nonbonding electrons (a lone pair). A vacancy is usually on a + atom, but can be neutral (boron). A lone pair can be on a − atom (carbanion) or a neutral one (N, O).
 
 ```mol
 alt: Benzene: three curved arrows each move a pi bond to the next bond around the ring, giving the other Kekule structure.
