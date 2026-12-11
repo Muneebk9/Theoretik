@@ -1,0 +1,28 @@
+---
+/* One mechanism card (fix list #19): the reaction drawn reactant → product with the reagents over the arrow,
+   then the name, what it is, one line on what happens. Used on /mechanisms/ and on chapter pages.
+   The drawing is decorative here (aria-hidden): the summary says the same thing in words. */
+import { renderMol } from '../lib/mol.js';
+import { SCHEMES } from '../data/mechanism-schemes.js';
+import { UNITS } from '../data/courses.js';
+interface Props { m: any; showUnit?: boolean; headingLevel?: 2 | 3 }
+const { m, showUnit = false, headingLevel = 3 } = Astro.props;
+const unit = UNITS[m.unit];
+const scheme = SCHEMES[m.slug];
+if (!scheme) throw new Error(`No reaction scheme for mechanism "${m.slug}" in src/data/mechanism-schemes.js`);
+const svg = renderMol(scheme)
+  .replace(/^<figure class="mol-fig">|<\/figure>$/g, '')
+  .replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true" focusable="false"');
+const sub = m.title.replace(/^[^:]+:\s*/, '');
+const what = sub.charAt(0).toUpperCase() + sub.slice(1);
+const H = `h${headingLevel}`;
+---
+<a class="card mcard" href={`/mechanisms/${m.slug}/`} data-mech={m.slug}>
+  <div class="mcard-fig" set:html={svg} />
+  <div class="mcard-body">
+    {showUnit && <p class="mcard-ch">Ch {unit.ch} · {unit.t}</p>}
+    <H class="card-title mcard-name"><span set:html={m.nameHtml} /><span class="mcard-what">{what}</span></H>
+    <p>{m.summary}</p>
+    <span class="go"><span class="viewed" hidden>Opened · </span>Open animation <span aria-hidden="true">&rarr;</span></span>
+  </div>
+</a>

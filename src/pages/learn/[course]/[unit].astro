@@ -5,6 +5,7 @@ import Page from '../../../layouts/Page.astro';
 import { getCollection, render } from 'astro:content';
 import { UNITS, COURSE_ORDER, COURSE_META, plain } from '../../../data/courses.js';
 import { mechanismsForUnit } from '../../../data/mechanisms.js';
+import MechCard from '../../../components/MechCard.astro';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
@@ -80,13 +81,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
       <section aria-labelledby="mech-h">
         <h2 id="mech-h">Mechanisms in this unit</h2>
         <div class="cards">
-          {mechs.map((m) => (
-            <a class="card" href={`/mechanisms/${m.slug}/`} data-mech={m.slug}>
-              <h3 class="card-title" set:html={m.nameHtml} />
-              <p>{m.summary}</p>
-              <span class="go"><span class="viewed" hidden>Opened · </span>Open animation <span aria-hidden="true">&rarr;</span></span>
-            </a>
-          ))}
+          {mechs.map((m) => <MechCard m={m} />)}
         </div>
       </section>
     )}

@@ -121,6 +121,16 @@ a.card:hover .card-title{color:var(--violet)}
 .card-title{margin:0;font-size:19px;font-weight:500;letter-spacing:-.01em;transition:color 160ms ease}
 .card p{margin:8px 0 0;color:var(--muted);font-size:14px}
 .card .go{display:inline-block;margin-top:14px;color:var(--violet);font-size:13px;font-weight:500}
+/* mechanism cards (fix list #19): reaction drawing on top, words below */
+.mcard{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.mcard-fig{display:flex;align-items:center;justify-content:center;min-height:168px;padding:18px 16px 12px;border-bottom:1px solid var(--hair);background:#fbfafd}
+.mcard-fig .mol{max-width:100%;height:auto}  /* natural size: every card uses the same bond length */
+.mcard-body{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px}
+.mcard-body .go{margin-top:auto;padding-top:14px}
+.card .mcard-ch{margin:0 0 6px;color:var(--violet);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.mcard-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.mcard-what{color:var(--muted);font-size:14px;font-weight:400;letter-spacing:0}
+.mcard[hidden]{display:none}
 .unit-list{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
 .unit-list a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:baseline;gap:14px;padding:14px 4px;border-bottom:1px solid var(--hair);color:var(--navy);text-decoration:none}
 .unit-list a:hover{background:#f9f7fb;color:var(--violet)}

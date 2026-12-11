@@ -1,32 +1,99 @@
 ---
+/* Mechanisms index (fix list #19): a card grid grouped by chapter, each card drawn reactant → product with the
+   reagents over the arrow (src/components/MechCard.astro), and a search box that filters as you type. */
 import Page from '../../layouts/Page.astro';
+import MechCard from '../../components/MechCard.astro';
 import { MECHANISMS } from '../../data/mechanisms.js';
 import { UNITS, COURSE_ORDER, COURSE_META } from '../../data/courses.js';
 const byUnit = {};
 for (const m of MECHANISMS) (byUnit[m.unit] ||= []).push(m);
-const groups = Object.keys(byUnit).map((id) => {
+const order = [...COURSE_ORDER.oc1, ...COURSE_ORDER.oc2.filter((id) => !COURSE_ORDER.oc1.includes(id))];
+const groups = order.filter((id) => byUnit[id]).map((id) => {
   const cid = COURSE_ORDER.oc1.includes(id) ? 'oc1' : 'oc2';
   return { unit: UNITS[id], cid, course: COURSE_META[cid], list: byUnit[id] };
 });
+/* what the search box matches: names (also "sn 2", "S_N2"), titles, summaries, the chapter, and the reagents drawn */
+import { SCHEMES } from '../../data/mechanism-schemes.js';
+const words = (m) => {
+  const reagents = [...SCHEMES[m.slug].matchAll(/^text .*?"([^"]+)" num/gm)].map((x) => x[1].replace(/_\{(\w+)\}/g, '$1'));
+  return [m.name, m.title, m.summary, `chapter ${UNITS[m.unit].ch}`, UNITS[m.unit].t, ...reagents, ...(m.keywords || [])].join(' ');
+};
 ---
 <Page title="Arrow-pushing mechanisms" description="Animated organic chemistry mechanisms you can step through, rotate in 3D and practise by drawing the curved arrows yourself." crumbs={[{ label: 'Mechanisms' }]}>
   <p class="kicker">Mechanisms</p>
   <h1>Arrow-pushing, step by step</h1>
   <p class="lede">Every mechanism plays step by step beside its energy diagram. Rotate the molecule in 3D, show lone pairs and bond polarity, then switch on practice mode and draw the curved arrows yourself.</p>
-  {groups.map((g) => (
-    <section aria-labelledby={`g-${g.unit.id}`}>
-      <h2 id={`g-${g.unit.id}`}>Ch {g.unit.ch}: {g.unit.t} <span class="muted small">· {g.course.name}</span></h2>
-      <div class="cards">
-        {g.list.map((m) => (
-          <a class="card" href={`/mechanisms/${m.slug}/`}>
-            <p class="kicker" style="margin:0 0 6px">Mechanism</p>
-            <h3 class="card-title" set:html={m.nameHtml} />
-            <p>{m.summary}</p>
-            <span class="go" aria-hidden="true">Open &rarr;</span>
-          </a>
-        ))}
-      </div>
-    </section>
-  ))}
+
+  <div class="mfind">
+    <label class="mfind-field" for="mfind">Find a mechanism</label>
+    <input id="mfind" type="search" autocomplete="off" spellcheck="false" placeholder="Try SN2, NaOEt or alkene" aria-describedby="mfind-status" />
+    <p class="mfind-status" id="mfind-status" aria-live="polite">{MECHANISMS.length} mechanisms</p>
+  </div>
+
+  <div id="mgroups">
+    {groups.map((g) => (
+      <section class="mgroup" aria-labelledby={`g-${g.unit.id}`}>
+        <h2 id={`g-${g.unit.id}`}>Ch {g.unit.ch}: {g.unit.t} <span class="muted small">· {g.course.name}</span></h2>
+        <div class="cards mcards">
+          {g.list.map((m) => (
+            <div class="mcell" data-q={words(m)}><MechCard m={m} /></div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+  <p class="mfind-none" id="mfind-none" hidden>No mechanism matches that yet. Try a reaction name (SN1, E2), a reagent (NaCN, H<sub>2</sub>O) or a chapter number.</p>
+
   <div class="notice" style="margin-top:44px"><p>More mechanisms are on the way, unit by unit. Spotted something that looks wrong? <a href="/contact/?topic=mistake" data-feedback="mistake" data-feedback-about="Mechanisms list" aria-haspopup="dialog">Tell us</a> and we’ll fix it.</p></div>
 </Page>
+
+<style>
+  .mfind{display:grid;grid-template-columns:minmax(0,420px) auto;align-items:end;gap:6px 16px;margin:30px 0 6px}
+  .mfind-field{grid-column:1 / -1;color:var(--muted);font-size:13px}
+  #mfind{width:100%;min-height:44px;padding:10px 13px;border:1px solid #8f8a96;border-radius:2px;background:#fff;color:var(--navy);font:400 15px var(--font)}
+  #mfind:focus-visible{outline:2px solid var(--violet);outline-offset:1px}
+  .mfind-status{margin:0 0 12px;color:var(--muted);font-size:13px}
+  .mcards{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .mcell{display:flex}
+  .mcell > :global(.card){flex:1}
+  .mcell[hidden],.mgroup[hidden]{display:none}
+  .mfind-none{margin:28px 0 0;color:var(--muted)}
+  @media (max-width:560px){ .mfind{grid-template-columns:minmax(0,1fr)} .mfind-status{margin:2px 0 0} }
+</style>
+
+<script>
+  const input = document.getElementById('mfind');
+  const status = document.getElementById('mfind-status');
+  const none = document.getElementById('mfind-none');
+  const cells = [...document.querySelectorAll('.mcell')];
+  const groups = [...document.querySelectorAll('.mgroup')];
+  // "S_N2", "sn 2", "S N 2" and "SN2" all match; accents and subscripts don't matter
+  const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[₀-₉]/g, (d) => String(d.charCodeAt(0) - 0x2080));
+  const squash = (s) => norm(s).replace(/[^a-z0-9]+/g, '');
+  const index = cells.map((c) => ({ c, words: norm(c.dataset.q), flat: squash(c.dataset.q) }));
+  let t;
+  function run() {
+    const q = input.value.trim();
+    const parts = norm(q).split(/\s+/).filter(Boolean);
+    // the whole query as one squashed run ("s n 2" -> "sn2") wins when it matches something; else every word must match
+    const whole = squash(q), byWhole = whole && index.some((x) => x.flat.includes(whole));
+    let shown = 0;
+    for (const x of index) {
+      const ok = !parts.length || (byWhole ? x.flat.includes(whole) : parts.every((p) => x.words.includes(p) || x.flat.includes(squash(p))));
+      x.c.hidden = !ok; if (ok) shown++;
+    }
+    groups.forEach((g) => { g.hidden = !g.querySelector('.mcell:not([hidden])'); });
+    none.hidden = shown > 0;
+    status.textContent = !q ? `${cells.length} mechanisms` : shown === 1 ? '1 mechanism matches' : `${shown} mechanisms match`;
+  }
+  input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 120); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value) { input.value = ''; run(); e.stopPropagation(); } });
+
+  /* signed in: mark the ones already opened */
+  function paint() {
+    const u = window.TheoretikStore && window.TheoretikStore.user();
+    document.querySelectorAll('[data-mech]').forEach((a) => { const v = a.querySelector('.viewed'); if (v) v.hidden = !(u && (u.mechanisms || {})[a.dataset.mech]); });
+  }
+  window.addEventListener('theoretik:auth', paint);
+  paint();
+</script>
