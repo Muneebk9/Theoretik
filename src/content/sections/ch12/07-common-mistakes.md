@@ -1,6 +1,6 @@
 ---
 unit: ch12
-order: 6
+order: 7
 slug: common-mistakes
 title: Common mistakes
 summary: "The slips that cost the most points in Chapter 12: NaBH4 on esters, one Grignard on an ester, acidic protons, stereochemistry of SOCl2 vs. TsCl, and over-oxidation."

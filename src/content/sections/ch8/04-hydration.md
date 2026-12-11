@@ -1,6 +1,6 @@
 ---
 unit: ch8
-order: 3
+order: 4
 slug: hydration
 title: "Adding water: three ways to make alcohols"
 summary: Acid-catalyzed hydration, oxymercuration–demercuration and hydroboration–oxidation, and which alcohol each one gives.

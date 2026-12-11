@@ -1,6 +1,6 @@
 ---
 unit: ch4
-order: 3
+order: 4
 slug: conformations-and-newman-projections
 title: Conformations and Newman projections
 summary: Rotating around single bonds, reading Newman projections, and ranking the conformations of butane by energy.

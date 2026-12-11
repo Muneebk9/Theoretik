@@ -1,6 +1,6 @@
 ---
 unit: ch12
-order: 5
+order: 6
 slug: oxidizing-alcohols
 title: Oxidizing alcohols
 summary: Strong chromium oxidants versus PCC, and why 3° alcohols don't react.

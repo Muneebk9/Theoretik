@@ -1,6 +1,6 @@
 ---
 unit: ch8
-order: 7
+order: 8
 slug: common-mistakes
 title: Common mistakes
 summary: "The slips that cost the most points in Chapter 8: Markovnikov backwards, rearrangements, syn vs. anti, halohydrin regiochemistry and ozonolysis."

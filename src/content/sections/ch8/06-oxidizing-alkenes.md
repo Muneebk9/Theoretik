@@ -1,6 +1,6 @@
 ---
 unit: ch8
-order: 5
+order: 6
 slug: oxidizing-alkenes
 title: Diols, epoxides and ozonolysis
 summary: Syn and anti dihydroxylation, epoxidation with peroxyacids, epoxide opening, and cutting a C=C in two with ozone.

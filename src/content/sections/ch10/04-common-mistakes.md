@@ -1,6 +1,6 @@
 ---
 unit: ch10
-order: 3
+order: 4
 slug: common-mistakes
 title: Common mistakes
 summary: "The slips that cost the most points in Chapter 10: full arrows on radicals, rearranging radicals, chlorination vs. bromination and Br2 vs. NBS."

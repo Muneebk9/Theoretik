@@ -1,6 +1,6 @@
 ---
 unit: ch8
-order: 4
+order: 5
 slug: hydrogenation-and-halogenation
 title: Hydrogenation, halogenation and halohydrins
 summary: Syn addition of H2 on a metal catalyst, anti addition of Br2 and Cl2 through a halonium ion, and halohydrin formation.

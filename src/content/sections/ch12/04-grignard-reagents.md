@@ -1,6 +1,6 @@
 ---
 unit: ch12
-order: 3
+order: 4
 slug: grignard-reagents
 title: Grignard reagents and protecting groups
 summary: Making Grignard reagents, adding them to aldehydes, ketones and esters, and protecting OH groups first.
