@@ -36,7 +36,7 @@ updated: 2026-12-11
 
 - **Formulas:** alkane C<sub>n</sub>H<sub>2n+2</sub>, cycloalkane C<sub>n</sub>H<sub>2n</sub>. Constitutional isomers share a formula but connect the atoms differently. [Alkanes and isomers](/learn/oc1/ch4/alkanes-and-isomers/)
 - **Carbon labels** count bonded carbons, not H's: 1° (one C), 2° (two), 3° (three), 4° (four).
-- **Naming:** longest chain → number so the substituent (or, with two or more, the second substituent) gets the lowest number, then alphabet → substituents alphabetical, ignoring di-, tri-, *sec*- and *tert*-. [Naming alkanes](/learn/oc1/ch4/naming-alkanes/)
+- **Naming:** longest chain → number so the substituent (or, with two or more, the second substituent) gets the lowest number, then alphabet → substituents alphabetical, ignoring di-, tri-, *sec*- and *tert*-. [Naming alkanes](/learn/oc1/ch4/naming-alkanes/) and [Naming practice](/learn/oc1/ch4/naming-practice/)
 - **Conformations:** staggered beats eclipsed. Butane: anti < gauche < eclipsed < syn (lowest to highest energy). [Conformations](/learn/oc1/ch4/conformations-and-newman-projections/)
 - **Chairs:** axial bonds point straight up or down; equatorial point out. A ring flip swaps axial ↔ equatorial but up stays up. [Cyclohexane chairs](/learn/oc1/ch4/cyclohexane-chairs/)
 - **More stable chair:** biggest group equatorial (1,3-diaxial clashes). *tert*-Butyl locks the ring.

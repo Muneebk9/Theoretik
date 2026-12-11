@@ -163,3 +163,5 @@ from ss2 s4 270 0.85
 origin 0 0
 text 12.0 -5.0 "2,4-dimethylphenol" start
 ```
+
+**Practice:** seven alcohols to name, with answers, in [Naming practice](/learn/oc1/ch12/naming-practice/).

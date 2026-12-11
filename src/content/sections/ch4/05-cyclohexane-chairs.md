@@ -1,6 +1,6 @@
 ---
 unit: ch4
-order: 4
+order: 5
 slug: cyclohexane-chairs
 title: Cyclohexane chair conformations
 summary: Axial and equatorial bonds, ring flips, turning a flat ring into a chair, and picking the more stable chair.

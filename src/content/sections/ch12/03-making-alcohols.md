@@ -1,6 +1,6 @@
 ---
 unit: ch12
-order: 2
+order: 3
 slug: making-alcohols
 title: Making alcohols
 summary: Alcohols from alkyl halides, from alkenes, and by reducing carbonyls, plus which reducing agent touches what.

@@ -125,3 +125,5 @@ from qs0 q4 270 0.85
 origin 0 0
 text 11.4 -2.1 "4-methylcyclohexene" cap
 ```
+
+**Practice:** six alkenes to name, with answers, in [Naming practice](/learn/oc1/ch8/naming-practice/).

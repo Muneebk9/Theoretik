@@ -1,6 +1,6 @@
 ---
 unit: ch8
-order: 6
+order: 7
 slug: alkene-reactions-summary
 title: "Summary: alkene reactions, and making alkenes"
 summary: Every alkene addition in one table, plus the two main ways to make an alkene.

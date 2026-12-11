@@ -1,6 +1,6 @@
 ---
 unit: ch8
-order: 2
+order: 3
 slug: adding-hx
 title: Adding H–X (Markovnikov and anti-Markovnikov)
 summary: Hydrohalogenation through a carbocation, Markovnikov's rule, and the radical version that gives the opposite product.

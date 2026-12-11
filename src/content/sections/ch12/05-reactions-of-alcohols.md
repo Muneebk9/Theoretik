@@ -1,6 +1,6 @@
 ---
 unit: ch12
-order: 4
+order: 5
 slug: reactions-of-alcohols
 title: Reactions of alcohols
 summary: Dehydration, H–X, SOCl₂ and PBr₃, and turning OH into a tosylate.

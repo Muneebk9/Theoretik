@@ -1,6 +1,6 @@
 ---
 unit: ch4
-order: 5
+order: 6
 slug: stability-and-ring-strain
 title: Stability, heat of combustion and ring strain
 summary: Using heats of combustion to compare stability, the kinds of strain, and why small rings are strained but cyclohexane is not.

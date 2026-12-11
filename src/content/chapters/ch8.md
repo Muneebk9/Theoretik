@@ -37,7 +37,7 @@ status: draft
 updated: 2026-12-11
 ---
 
-- **Alkenes:** C<sub>n</sub>H<sub>2n</sub>; more substituted and trans = more stable. Number so the C=C gets the lowest number; in rings the C=C is C1–C2. [Alkenes: structure and naming](/learn/oc1/ch8/alkenes-structure-and-naming/)
+- **Alkenes:** C<sub>n</sub>H<sub>2n</sub>; more substituted and trans = more stable. Number so the C=C gets the lowest number; in rings the C=C is C1–C2. [Alkenes: structure and naming](/learn/oc1/ch8/alkenes-structure-and-naming/) and [Naming practice](/learn/oc1/ch8/naming-practice/)
 - **Markovnikov:** the most stable carbocation forms, so the nucleophile ends up on the more substituted carbon. [Adding HX](/learn/oc1/ch8/adding-hx/)
 - **Carbocation routes** (H–X, acid hydration) can rearrange. Oxymercuration and hydroboration can't. [Hydration](/learn/oc1/ch8/hydration/)
 - **Hydroboration–oxidation:** anti-Markovnikov, syn. HBr + peroxide (HBr only): anti-Markovnikov through a radical.

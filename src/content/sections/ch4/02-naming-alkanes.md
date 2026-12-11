@@ -103,3 +103,5 @@ from se2 se 330
 text 0 0.6 "1" num
 text 0 -0.6 "4" num
 ```
+
+**Practice:** eight alkanes to name, with answers, in [Naming practice](/learn/oc1/ch4/naming-practice/).

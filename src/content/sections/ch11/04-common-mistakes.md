@@ -1,6 +1,6 @@
 ---
 unit: ch11
-order: 3
+order: 4
 slug: common-mistakes
 title: Common mistakes
 summary: "The slips that cost the most points in Chapter 11: forward vs. retro arrows, reaction order, 2° halides in alkylation and forgetting the regiochemistry."
