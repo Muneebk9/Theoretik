@@ -15,7 +15,7 @@ updated: 2026-12-08
 - Alkyl groups are **moderate activators (EDG)**, **ortho/para** directors. So the product is more reactive than benzene and **polyalkylation** often happens.
 
 ```mol
-alt: Benzene with 2-chloropropane and aluminium chloride gives isopropylbenzene. Benzene with 1-chloropropane and aluminium chloride also gives mainly isopropylbenzene, because the primary cation rearranges to a secondary cation by a hydride shift.
+alt: Benzene with 2-chloropropane and aluminum chloride gives isopropylbenzene. Benzene with 1-chloropropane and aluminum chloride also gives mainly isopropylbenzene, because the primary cation rearranges to a secondary cation by a hydride shift.
 caption: Alkylation can rearrange: you can't make propylbenzene this way.
 origin 1.0 0
 ring a 0 0 6 90
@@ -80,7 +80,7 @@ text 11.0 -4.7 "hydride shift" num start
 - Acylation + Clemmensen = a clean way to add a **straight alkyl chain** without rearrangement.
 
 ```mol
-alt: Benzene with propanoyl chloride and aluminium chloride gives 1-phenylpropan-1-one. Clemmensen reduction with zinc amalgam, HCl and heat then gives propylbenzene.
+alt: Benzene with propanoyl chloride and aluminum chloride gives 1-phenylpropan-1-one. Clemmensen reduction with zinc amalgam, HCl and heat then gives propylbenzene.
 caption: Acylate, then reduce: propylbenzene with no rearrangement.
 origin 1.0 0
 ring a 0 0 6 90

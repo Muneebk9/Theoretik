@@ -65,7 +65,7 @@ text 11.6 -2.4 "pK_{a} ≈ 10" bold
 
 ```mol
 alt: Three C5H12O alcohols ranked by boiling point: pentan-1-ol about 138 degrees Celsius, greater than pentan-3-ol about 115, greater than 2-methylbutan-2-ol about 102.
-caption: Same formula, C5H12O. The more hindered the OH, the lower the boiling point.
+caption: Same formula, C<sub>5</sub>H<sub>12</sub>O. The more hindered the OH, the lower the boiling point.
 origin 0 0
 at a1 0 0
 from a2 a1 30
@@ -111,7 +111,7 @@ Name = **prefix + parent chain + suffix**.
 
 - In a ring, the OH carbon is C1, then go the way that gives the next group the lowest number.
 - **Phenols** are named as substituted phenols: the OH carbon is C1.
-- With stereocentres, put (R)/(S) or (E)/(Z) at the very front.
+- With stereocenters, put (R)/(S) or (E)/(Z) at the very front.
 
 ```mol
 alt: Six named examples: 5-methylhexan-3-ol; pent-3-yn-1-ol, where the OH gets number 1 even though there is a triple bond; 3-methylcyclohexan-1-ol; 4-bromophenol; 2,4-dimethylphenol.

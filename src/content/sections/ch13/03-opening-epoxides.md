@@ -17,7 +17,7 @@ Ring strain makes epoxides react with nucleophiles that would never touch a norm
 - It attacks from the back, so that carbon is **inverted**. Then **H<sub>2</sub>O** (the separate workup step) protonates the O⁻ to give the alcohol.
 
 ```mol
-alt: 2-Ethyloxirane opened by four strong nucleophiles, each followed by water. Sodium methoxide gives 1-methoxybutan-2-ol. Sodium cyanide gives 3-hydroxypentanenitrile. Methylmagnesium bromide gives pentan-3-ol. Lithium aluminium hydride gives butan-2-ol. In every case the new group, shown in violet, is on the CH2 end.
+alt: 2-Ethyloxirane opened by four strong nucleophiles, each followed by water. Sodium methoxide gives 1-methoxybutan-2-ol. Sodium cyanide gives 3-hydroxypentanenitrile. Methylmagnesium bromide gives pentan-3-ol. Lithium aluminum hydride gives butan-2-ol. In every case the new group, shown in violet, is on the CH2 end.
 caption: Strong nucleophile → the less hindered carbon (the CH₂).
 origin 0 -3.0
 at e2 0 0

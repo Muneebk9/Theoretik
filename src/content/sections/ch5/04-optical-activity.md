@@ -45,10 +45,10 @@ From a polarimeter reading:
 
 <div class="formula">ee = |observed [α]| ÷ |[α] of the pure enantiomer| × 100%</div>
 
-<details>
-<summary>Worked example</summary>
+**Try it.** Pure *S* has [α] = +50°. A sample reads +40°. What is the ee, and what percent of the sample is *S*?
 
-Pure *S* has [α] = +50°. A sample reads +40°.
+<details class="reveal">
+<summary>Show the answer</summary>
 
 1. ee = 40 ÷ 50 × 100% = **80%**, in favor of *S* (same sign as pure *S*).
 2. The other 20% is racemic: 10% *S* + 10% *R*.

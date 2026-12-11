@@ -18,7 +18,7 @@ updated: 2026-12-08
 - A **radio wave** with exactly the energy gap ΔE flips α → β. That absorption is the **resonance** the spectrometer records.
 
 ```mol
-alt: An energy diagram. With no magnetic field the two spin states have one energy. In a field B0 they split: alpha, aligned with the field, is lower; beta, against the field, is higher. An arrow labelled delta E shows a radio wave flipping alpha to beta.
+alt: An energy diagram. With no magnetic field the two spin states have one energy. In a field B0 they split: alpha, aligned with the field, is lower; beta, against the field, is higher. An arrow labeled delta E shows a radio wave flipping alpha to beta.
 caption: A field splits the spin states; a radio wave of the right energy flips them.
 line 0 0 1.6 0
 text 0.6 -0.55 "no field: one energy" num
@@ -52,7 +52,7 @@ text 5.6 0 "radio wave of energy ΔE flips α → β" start
 - Samples are dissolved in **CDCl<sub>3</sub>** (deuterated chloroform), which has no <sup>1</sup>H to get in the way.
 
 ```mol
-alt: A ppm axis from 10 on the left to 0 on the right, with a TMS peak at 0. An arrow pointing left is labelled downfield, deshielded, higher delta; an arrow pointing right is labelled upfield, shielded, lower delta.
+alt: A ppm axis from 10 on the left to 0 on the right, with a TMS peak at 0. An arrow pointing left is labeled downfield, deshielded, higher delta; an arrow pointing right is labeled upfield, shielded, lower delta.
 caption: Left = deshielded (downfield); right = shielded (upfield).
 line 0 0 11 0
 line 0.0 0 0.0 -0.12

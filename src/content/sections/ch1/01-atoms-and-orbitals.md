@@ -47,8 +47,8 @@ text 0 -1.7 "four lobes" cap
 ```
 
 - **s**: one orbital per shell, a sphere.
-- **p**: three per shell (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>), same energy, at 90° to each other.
-- **d**: five per shell: d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>, d<sub>x²−y²</sub> and d<sub>z²</sub>. Four have four lobes; d<sub>z²</sub> is two lobes with a ring around the middle.
+- **p**: three per shell from the 2nd shell on (p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>), same energy, at 90° to each other.
+- **d**: five per shell from the 3rd shell on: d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>, d<sub>x²−y²</sub> and d<sub>z²</sub>. Four have four lobes; d<sub>z²</sub> is two lobes with a ring around the middle.
 
 ## Three filling rules
 
@@ -86,12 +86,12 @@ text 1.05 -0.85 "paired too early ✗" cap
 
 ## Valence electrons and bonds
 
-Only the [[valence electrons]] (outer shell) form bonds. The number of bonds a neutral atom makes = the electrons it still needs to fill its shell.
+Only the [[valence electrons]] (outer shell) form bonds. The number of bonds a neutral atom makes = the electrons it still needs to fill its shell (an octet, or 2 for H). Boron is the exception: it makes 3 bonds and stops at 6 electrons.
 
 | Atom | Valence e⁻ | Bonds (neutral) | Example |
 |---|---|---|---|
 | H | 1 | **1** | H–H |
-| B | 3 | **3** | BF<sub>3</sub> |
+| B | 3 | **3** (only 6 e⁻ around B) | BF<sub>3</sub> |
 | C | 4 | **4** | CH<sub>4</sub> |
 | N | 5 | **3** (+ 1 lone pair) | NH<sub>3</sub> |
 | O | 6 | **2** (+ 2 lone pairs) | H<sub>2</sub>O |

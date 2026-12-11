@@ -78,7 +78,7 @@ text 0.87 -0.9 "not a stereocenter ✗" cap
 A **[[meso compound]]** has stereocenters but is **achiral**, because a mirror plane cuts it into two mirror-image halves.
 
 ```mol
-alt: Left: cis-1,2-dimethylcyclohexane with a dashed mirror plane through the ring, labelled meso. Right: trans-1,2-dimethylcyclohexane with no mirror plane, labelled chiral.
+alt: Left: cis-1,2-dimethylcyclohexane with a dashed mirror plane through the ring, labeled meso. Right: trans-1,2-dimethylcyclohexane with no mirror plane, labeled chiral.
 caption: cis: the dashed plane splits it into mirror-image halves, so it is meso. trans: no such plane, so it is chiral.
 ring r 0 0 6 90
 from m1 r1 90

@@ -67,7 +67,7 @@ text 7.3 -3.9 "2-methylbutan-2-ol (3°)" cap
 | 1. BH<sub>3</sub>·THF 2. H<sub>2</sub>O<sub>2</sub>, NaOH | less substituted C ([[anti-Markovnikov\|anti-markovnikov]]) | syn addition |
 
 ```mol
-alt: 2-Methylpent-1-ene with three sets of reagents. Acid-catalysed hydration and oxymercuration-demercuration both give 2-methylpentan-2-ol. Hydroboration-oxidation gives 2-methylpentan-1-ol.
+alt: 2-Methylpent-1-ene with three sets of reagents. Acid-catalyzed hydration and oxymercuration-demercuration both give 2-methylpentan-2-ol. Hydroboration-oxidation gives 2-methylpentan-1-ol.
 caption: Same alkene, two different alcohols.
 origin 0 -1.6
 at a2 0 0
@@ -135,7 +135,7 @@ text 12.0 -4.6 "anti-Markovnikov" start
 | 1. LiAlH<sub>4</sub> (LAH) 2. H<sub>2</sub>O | aldehydes, ketones, **esters, carboxylic acids, amides** | strong; the water step is separate |
 
 ```mol
-alt: Butanal with sodium borohydride gives butan-1-ol. Cyclohexanone with lithium aluminium hydride then water gives cyclohexanol. Methyl pentanoate with lithium aluminium hydride then water gives pentan-1-ol plus methanol.
+alt: Butanal with sodium borohydride gives butan-1-ol. Cyclohexanone with lithium aluminum hydride then water gives cyclohexanol. Methyl pentanoate with lithium aluminum hydride then water gives pentan-1-ol plus methanol.
 caption: An ester is cut in two: both halves come out as alcohols.
 origin 0 0
 at a1 0 0
@@ -208,7 +208,7 @@ text 2.2 -8.0 "methyl pentanoate (ester)" cap
 - **NaBH<sub>4</sub> and LiAlH<sub>4</sub>** reduce the C=O and **leave a C=C alone**.
 
 ```mol
-alt: Hex-5-en-2-one with three sets of reagents. Hydrogen at low pressure gives hexan-2-one, with only the alkene reduced. Hydrogen at high pressure gives hexan-2-ol, with both reduced. Sodium borohydride or lithium aluminium hydride gives hex-5-en-2-ol, with only the ketone reduced.
+alt: Hex-5-en-2-one with three sets of reagents. Hydrogen at low pressure gives hexan-2-one, with only the alkene reduced. Hydrogen at high pressure gives hexan-2-ol, with both reduced. Sodium borohydride or lithium aluminum hydride gives hex-5-en-2-ol, with only the ketone reduced.
 caption: Choose the reagent by which group you want to keep.
 origin 0 -2.6
 at k1 0 0
@@ -275,7 +275,7 @@ text 10.4 -6.6 "C=O reduced" cap
 - With an ester and a ketone in the same molecule: **NaBH<sub>4</sub>** reduces only the ketone; **LiAlH<sub>4</sub>** reduces both.
 
 ```mol
-alt: Methyl 5-oxohexanoate. Sodium borohydride reduces only the ketone, giving methyl 5-hydroxyhexanoate. Lithium aluminium hydride then water reduces both the ketone and the ester, giving hexane-1,5-diol plus methanol.
+alt: Methyl 5-oxohexanoate. Sodium borohydride reduces only the ketone, giving methyl 5-hydroxyhexanoate. Lithium aluminum hydride then water reduces both the ketone and the ester, giving hexane-1,5-diol plus methanol.
 caption: NaBH₄ leaves the ester alone; LiAlH₄ does not.
 origin 3.0 0
 at a1 0 0

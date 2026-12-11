@@ -21,10 +21,10 @@ updated: 2026-12-08
 - The **two H of a CH<sub>2</sub>** are usually equivalent, **unless** the molecule has a **stereocenter**, a **ring** or a **C=C** that makes them different (see below).
 - **OH and NH** H each count as their own signal.
 
-- **How to read the drawings:** each kind of H gets a letter and a colour (H<sub>a</sub> in blue, H<sub>b</sub> in orange, and so on). Same letter = same kind of H = **one signal**. In a spectrum, that signal is drawn in the same colour.
+- **How to read the drawings:** each kind of H gets a letter and a color (H<sub>a</sub> in blue, H<sub>b</sub> in orange, and so on). Same letter = same kind of H = **one signal**. In a spectrum, that signal is drawn in the same color.
 
 ```mol
-alt: Pentan-3-one with its two CH3 groups labelled a and its two CH2 groups labelled b: 2 signals. 2-Methylpropan-1-ol with both CH3 groups labelled a, the CH labelled b, the CH2 labelled c and the OH labelled d: 4 signals.
+alt: Pentan-3-one with its two CH3 groups labeled a and its two CH2 groups labeled b: 2 signals. 2-Methylpropan-1-ol with both CH3 groups labeled a, the CH labeled b, the CH2 labeled c and the OH labeled d: 4 signals.
 caption: Same letter = equivalent H = one signal.
 origin 0 0
 at a1 0 0
@@ -56,7 +56,7 @@ text 7.3 -1.6 "2-methylpropan-1-ol: 4 signals" num
 ```
 
 ```mol
-alt: 1,4-Dimethylbenzene: all four ring H labelled a and both CH3 groups labelled b, 2 signals. Chloroethene: the CH2 hydrogen cis to Cl is a, the one trans to Cl is b, and the H on the Cl carbon is c, 3 signals.
+alt: 1,4-Dimethylbenzene: all four ring H labeled a and both CH3 groups labeled b, 2 signals. Chloroethene: the CH2 hydrogen cis to Cl is a, the one trans to Cl is b, and the H on the Cl carbon is c, 3 signals.
 caption: Symmetry can make many H equivalent. A C=C can make the two H of a CH2 different.
 origin 1.0 0
 ring r 0 0 6 90

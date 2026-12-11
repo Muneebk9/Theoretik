@@ -16,7 +16,7 @@ updated: 2026-12-08
 | [[thiol]], R–SH | sulfhydryl | ≈ 11 |
 
 - Thiols are **more acidic** than alcohols: S is bigger, so the negative charge of RS⁻ is spread over more space.
-- RS⁻ is an excellent nucleophile and a weaker base than RO⁻, so it favours S<sub>N</sub>2 over E2.
+- RS⁻ is an excellent nucleophile and a weaker base than RO⁻, so it favors S<sub>N</sub>2 over E2.
 
 ## Making thiols and sulfides
 

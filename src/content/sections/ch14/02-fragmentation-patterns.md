@@ -12,7 +12,7 @@ Each pattern below starts from the molecular ion [M]<sup>•+</sup>. Only the **
 
 ## Alcohols
 
-- **[[α-cleavage|alpha-cleavage]]:** the bond between the carbinol carbon and its neighbour (the α,β C–C bond) breaks. An alkyl radical leaves and a resonance-stabilized cation with C=OH<sup>+</sup> remains.
+- **[[α-cleavage|alpha-cleavage]]:** the bond between the carbinol carbon and its neighbor (the α,β C–C bond) breaks. An alkyl radical leaves and a resonance-stabilized cation with C=OH<sup>+</sup> remains.
 - **Dehydration:** loss of H<sub>2</sub>O gives an alkene radical cation at **[M − 18]**.
 
 ```mol

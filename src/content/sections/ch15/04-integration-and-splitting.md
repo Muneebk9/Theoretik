@@ -16,7 +16,7 @@ updated: 2026-12-08
   - Example: steps 1.5 : 1 → 3 : 2 → could be 3H : 2H or 6H : 4H. The formula decides.
 
 ```mol
-alt: tert-Butyl methyl ether with the three CH3 groups on the central carbon labelled a and the O–CH3 labelled b. Its spectrum: a singlet at 3.2 ppm (b, 3H) and a singlet at 1.2 ppm (a, 9H). The integration trace above rises one unit at 3.2 and three units at 1.2.
+alt: tert-Butyl methyl ether with the three CH3 groups on the central carbon labeled a and the O–CH3 labeled b. Its spectrum: a singlet at 3.2 ppm (b, 3H) and a singlet at 1.2 ppm (a, 9H). The integration trace above rises one unit at 3.2 and three units at 1.2.
 caption: Step heights 1 : 3 = 3H : 9H.
 origin 4.6 6.6
 at tc 0 0

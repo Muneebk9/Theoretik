@@ -57,5 +57,16 @@ function mountTrainer(el) {
   ask();
 }
 
-const MOUNT = { model3d: mountModel, 'rs-trainer': mountTrainer };
+/* Mechanism frames (```widget mechanism <slug>): the embedded page posts its height; size the frame to fit. */
+function mountMechanism(el) {
+  const frame = el.querySelector('iframe');
+  window.addEventListener('message', (e) => {
+    const d = e.data;
+    if (e.origin !== location.origin || e.source !== frame.contentWindow || !d || d.type !== 'theoretik:mech-height') return;
+    const h = Math.max(320, Math.min(2400, Number(d.h) || 0));
+    if (h && Math.abs(frame.offsetHeight - h) > 2) frame.style.height = `${h}px`;
+  });
+}
+
+const MOUNT = { model3d: mountModel, 'rs-trainer': mountTrainer, mechanism: mountMechanism };
 document.querySelectorAll('[data-widget]').forEach((el) => { const f = MOUNT[el.dataset.widget]; if (f) f(el); });

@@ -92,10 +92,10 @@ text 8.35 0.55 "alkyl C (sp^{3})" end
 - In **DEPT-135**, a **down** peak = CH<sub>2</sub>. An **up** peak that is **not** in DEPT-90 = CH<sub>3</sub>.
 - A carbon in the broadband spectrum but **missing from both DEPTs** = a **C with no H** (C=O, quaternary C).
 
-In this figure the letters label **carbons** (C<sub>a</sub>, C<sub>b</sub>...), and each carbon's peak has the same colour.
+In this figure the letters label **carbons** (C<sub>a</sub>, C<sub>b</sub>...), and each carbon's peak has the same color.
 
 ```mol
-alt: Ethyl 2-methylpropanoate with carbons labelled: a, the C=O; b, the O–CH2; c, the CH; d, the ethyl CH3; e, the two equivalent CH3 groups on the CH. Three spectra on a 200 to 0 ppm axis. Broadband: a at 177, b at 60, c at 34, e at 19, d at 14. DEPT-90: only c. DEPT-135: c, e and d point up, b points down, a is missing.
+alt: Ethyl 2-methylpropanoate with carbons labeled: a, the C=O; b, the O–CH2; c, the CH; d, the ethyl CH3; e, the two equivalent CH3 groups on the CH. Three spectra on a 200 to 0 ppm axis. Broadband: a at 177, b at 60, c at 34, e at 19, d at 14. DEPT-90: only c. DEPT-135: c, e and d point up, b points down, a is missing.
 caption: 6 carbons, 5 signals (the two Ce carbons are equivalent). Ca vanishes in both DEPTs, so it has no H.
 origin 3.2 10.4
 at p1 0 0

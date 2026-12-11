@@ -39,7 +39,7 @@ from m c3 -60
 text -0.75 1.1 "1" num
 text 1.95 1.2 "1" num
 text 1.95 -1.0 "2" num
-text 0.5 -1.4 "Z: 1s on the same side" cap
+text 0.5 -1.9 "Z: 1s on the same side" cap
 origin 4.8 0
 at e2 0 0
 at e3 1 0
@@ -51,7 +51,7 @@ from e5 e4 0
 text -0.75 1.1 "1" num
 text 1.95 1.0 "2" num
 text 1.95 -1.2 "1" num
-text 0.5 -1.4 "E: 1s on opposite sides" cap
+text 0.5 -1.9 "E: 1s on opposite sides" cap
 ```
 
 - Never compare a group on one carbon with a group on the other.
@@ -60,5 +60,5 @@ text 0.5 -1.4 "E: 1s on opposite sides" cap
 
 ## Rings and double bonds
 
-- Rings smaller than about **8 carbons** can only hold a *cis* (*Z*) double bond. Cyclohexene needs no *E*/*Z* label.
+- Rings with **fewer than 7 carbons** can only hold a *cis* (*Z*) double bond (Ch 8). Cyclohexene needs no *E*/*Z* label.
 - **[[Bredt’s rule]]**: a bridgehead carbon of a small bicyclic ring can't be part of a double bond, because the bridgehead can't become flat. Rings of about 8 or more atoms are the exception.

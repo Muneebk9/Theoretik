@@ -16,6 +16,12 @@ updated: 2026-12-08
 - First order: rate = k[R–LG].
 - The base's concentration has **no effect** on the rate.
 
+**Watch it step by step.** The same 3° bromide in water, with heat:
+
+```widget
+mechanism e1
+```
+
 ## What favors E1
 
 - **A better leaving group:** faster.

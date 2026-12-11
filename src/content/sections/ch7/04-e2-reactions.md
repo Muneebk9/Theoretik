@@ -15,6 +15,12 @@ Also called **β-elimination** or **1,2-elimination**: the H comes off the carbo
 - **One step**, second order: rate = k[R–LG][base].
 - Three things happen at once: the base takes the H, the C–H electrons form the π bond, and the leaving group leaves.
 
+**Watch it step by step.** Ethoxide and *tert*-butyl bromide:
+
+```widget
+mechanism e2
+```
+
 ## Anti-periplanar geometry
 
 For E2, the H and the leaving group must be **[[anti-periplanar]]**: in the **same plane** and on **opposite sides** (180° apart in a Newman projection).
@@ -25,7 +31,7 @@ For E2, the H and the leaving group must be **[[anti-periplanar]]**: in the **sa
 | syn-periplanar (0°) | eclipsed | no: same plane but same side |
 | **anti-periplanar (180°)** | staggered | **yes** |
 
-> **Colour key** for reaction drawings: <span style="color:#b3261e">red</span> = leaving group, <span style="color:#1d5bb8">blue</span> = nucleophile and the bond it forms, <span style="color:#b04a00">orange</span> = the H a base removes, <span style="color:#1e7b45">green</span> = a group that moves, <span style="color:#6b509c">violet</span> = the new π bond.
+> **Color key** for reaction drawings: <span style="color:#b3261e">red</span> = leaving group, <span style="color:#1d5bb8">blue</span> = nucleophile and the bond it forms, <span style="color:#b04a00">orange</span> = the H a base removes, <span style="color:#1e7b45">green</span> = a group that moves, <span style="color:#6b509c">violet</span> = the new π bond.
 
 ```mol
 alt: Newman projection of 2-bromobutane with the front-carbon H pointing up and the back-carbon Br pointing down, 180 degrees apart. The two methyl groups are on opposite sides. E2 gives trans-2-butene.

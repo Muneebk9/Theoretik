@@ -13,7 +13,7 @@ updated: 2026-12-08
 | Reaction | Reagents | Adds | Regiochemistry | Stereochemistry | Carbocation? |
 |---|---|---|---|---|---|
 | Hydrohalogenation | H–X | H, X | Markovnikov | racemic | yes (rearranges) |
-| Radical hydrohalogenation | H–X, ROOR, hν or heat | H, X | anti-Markovnikov | racemic | no (radical) |
+| Radical hydrobromination | HBr, ROOR, hν or heat | H, Br | anti-Markovnikov | racemic | no (radical) |
 | Acid-catalyzed hydration | H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O | H, OH | Markovnikov | racemic | yes (rearranges) |
 | Oxymercuration–demercuration | Hg(OAc)<sub>2</sub>, H<sub>2</sub>O; NaBH<sub>4</sub> | H, OH | Markovnikov | racemic | no |
 | Hydroboration–oxidation | BH<sub>3</sub>; H<sub>2</sub>O<sub>2</sub>, NaOH | H, OH | anti-Markovnikov | **syn** | no |
@@ -27,12 +27,12 @@ updated: 2026-12-08
 
 ## Making alkenes
 
-**1. Elimination of H–X (dehalogenation, mostly E2)**
+**1. Elimination of H–X (dehydrohalogenation, mostly E2)**
 
 - Strong base (DBU, DBN, *t*-BuO⁻, LDA) in a polar aprotic solvent (THF, DMF, DMSO, CH<sub>2</sub>Cl<sub>2</sub>, CH<sub>3</sub>CN).
 - Leaving groups: Cl, Br, I, OTs, OTf.
 - Heat favors elimination over substitution.
-- Usually gives the Zaitsev (most substituted) alkene.
+- Usually gives the Zaitsev (most substituted) alkene. Bulky bases such as *t*-BuO⁻ and LDA give more of the Hofmann (less substituted) alkene ([Ch 7](/learn/oc1/ch7/e1-and-zaitsev/)).
 
 **2. Dehydration of alcohols (more in Ch 12)**
 
