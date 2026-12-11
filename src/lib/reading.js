@@ -34,9 +34,11 @@ export function initSectionProgress() {
   const tag = document.querySelector('[data-read-tag]');
   let recordedFor = null;
 
-  function record(u) {             // "Continue where you left off", once per page view per account
-    if (recordedFor === u.id) return;
-    recordedFor = u.id;
+  // "Continue where you left off": once per page view, but again whenever the store swaps in a fresh user object
+  // (the cached copy paints first, then the account's saved data replaces it and would drop an earlier record).
+  function record(u) {
+    if (recordedFor === u) return;
+    recordedFor = u;
     const now = Date.now();
     u.lastSec = { cid: d.cid, unit: d.unit, slug: d.slug, title: d.title, ch: +d.ch, n: +d.n, of: +d.of, ts: now,
       next: d.nextSlug ? { slug: d.nextSlug, title: d.nextTitle } : null };
