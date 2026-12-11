@@ -60,5 +60,5 @@ text 0.5 -1.9 "E: 1s on opposite sides" cap
 
 ## Rings and double bonds
 
-- Rings smaller than about **8 carbons** can only hold a *cis* (*Z*) double bond. Cyclohexene needs no *E*/*Z* label.
+- Rings with **fewer than 7 carbons** can only hold a *cis* (*Z*) double bond (Ch 8). Cyclohexene needs no *E*/*Z* label.
 - **[[Bredt’s rule]]**: a bridgehead carbon of a small bicyclic ring can't be part of a double bond, because the bridgehead can't become flat. Rings of about 8 or more atoms are the exception.

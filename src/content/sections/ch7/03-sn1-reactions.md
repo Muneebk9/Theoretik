@@ -16,6 +16,12 @@ updated: 2026-12-08
 - First order: rate = k[R–X].
 - The nucleophile's concentration has **no effect** on the rate, because it isn't in the slow step.
 
+**Watch it step by step.** 1-Bromo-1-methylcyclohexane in water:
+
+```widget
+mechanism sn1-ring
+```
+
 ## Racemization
 
 The carbocation is **sp<sup>2</sup> and flat**. The nucleophile can attack the top face or the bottom face equally often.

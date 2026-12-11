@@ -8,3 +8,4 @@ the Markdown body as "Chapter summary" below it. Files starting with _ are ignor
   Check stereo drawings with /mnt/project-files/tools/stereo_check.py.
 - `goals`: 4 to 6 "By the end of this chapter you can ..." lines, each starting with a verb.
 - Body: a short cheat sheet of the chapter, linking each part to its section. Same style rules as sections.
+- Quote any YAML value (hook text, a goal) that contains ": ", or the build fails.

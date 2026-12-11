@@ -27,12 +27,12 @@ updated: 2026-12-08
 
 ## Making alkenes
 
-**1. Elimination of H–X (dehalogenation, mostly E2)**
+**1. Elimination of H–X (dehydrohalogenation, mostly E2)**
 
 - Strong base (DBU, DBN, *t*-BuO⁻, LDA) in a polar aprotic solvent (THF, DMF, DMSO, CH<sub>2</sub>Cl<sub>2</sub>, CH<sub>3</sub>CN).
 - Leaving groups: Cl, Br, I, OTs, OTf.
 - Heat favors elimination over substitution.
-- Usually gives the Zaitsev (most substituted) alkene.
+- Usually gives the Zaitsev (most substituted) alkene. Bulky bases such as *t*-BuO⁻ and LDA give more of the Hofmann (less substituted) alkene ([Ch 7](/learn/oc1/ch7/e1-and-zaitsev/)).
 
 **2. Dehydration of alcohols (more in Ch 12)**
 

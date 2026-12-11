@@ -15,6 +15,12 @@ Also called **β-elimination** or **1,2-elimination**: the H comes off the carbo
 - **One step**, second order: rate = k[R–LG][base].
 - Three things happen at once: the base takes the H, the C–H electrons form the π bond, and the leaving group leaves.
 
+**Watch it step by step.** Ethoxide and *tert*-butyl bromide:
+
+```widget
+mechanism e2
+```
+
 ## Anti-periplanar geometry
 
 For E2, the H and the leaving group must be **[[anti-periplanar]]**: in the **same plane** and on **opposite sides** (180° apart in a Newman projection).

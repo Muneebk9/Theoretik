@@ -14,6 +14,12 @@ updated: 2026-12-08
 - The nucleophile attacks the carbon **from the back**, opposite the leaving group (backside attack).
 - Doubling either concentration doubles the rate.
 
+**Watch it step by step.** Cyanide attacks (*R*)-2-bromobutane from the back:
+
+```widget
+mechanism sn2
+```
+
 ## Inversion of configuration
 
 Backside attack flips the carbon inside out, like an umbrella in the wind. This is **[[inversion of configuration]]**.
