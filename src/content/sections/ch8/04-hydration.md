@@ -84,6 +84,12 @@ Reagents: 1. BH<sub>3</sub> (or 9-BBN) &nbsp;2. H<sub>2</sub>O<sub>2</sub>, NaOH
   1. **Hydroboration:** H and B add together in one **concerted** step (syn).
   2. **Oxidation:** B is replaced by OH with **retention of configuration** (the OH takes B's exact spot).
 
+**Watch it step by step.** BH<sub>3</sub> adds to 1-methylcyclohexene, then the B becomes OH:
+
+```widget
+mechanism hydroboration
+```
+
 **About the boranes**
 
 - BH<sub>3</sub> pairs up into a dimer, B<sub>2</sub>H<sub>6</sub>, where two electrons are shared over three atoms (B–H–B bridges). It is usually used as BH<sub>3</sub>·THF.
