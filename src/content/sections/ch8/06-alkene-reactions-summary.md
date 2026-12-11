@@ -13,7 +13,7 @@ updated: 2026-12-08
 | Reaction | Reagents | Adds | Regiochemistry | Stereochemistry | Carbocation? |
 |---|---|---|---|---|---|
 | Hydrohalogenation | H–X | H, X | Markovnikov | racemic | yes (rearranges) |
-| Radical hydrohalogenation | H–X, ROOR, hν or heat | H, X | anti-Markovnikov | racemic | no (radical) |
+| Radical hydrobromination | HBr, ROOR, hν or heat | H, Br | anti-Markovnikov | racemic | no (radical) |
 | Acid-catalyzed hydration | H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O | H, OH | Markovnikov | racemic | yes (rearranges) |
 | Oxymercuration–demercuration | Hg(OAc)<sub>2</sub>, H<sub>2</sub>O; NaBH<sub>4</sub> | H, OH | Markovnikov | racemic | no |
 | Hydroboration–oxidation | BH<sub>3</sub>; H<sub>2</sub>O<sub>2</sub>, NaOH | H, OH | anti-Markovnikov | **syn** | no |

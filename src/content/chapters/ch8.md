@@ -40,7 +40,7 @@ updated: 2026-12-11
 - **Alkenes:** C<sub>n</sub>H<sub>2n</sub>; more substituted and trans = more stable. Number so the C=C gets the lowest number; in rings the C=C is C1–C2. [Alkenes: structure and naming](/learn/oc1/ch8/alkenes-structure-and-naming/)
 - **Markovnikov:** the most stable carbocation forms, so the nucleophile ends up on the more substituted carbon. [Adding HX](/learn/oc1/ch8/adding-hx/)
 - **Carbocation routes** (H–X, acid hydration) can rearrange. Oxymercuration and hydroboration can't. [Hydration](/learn/oc1/ch8/hydration/)
-- **Hydroboration–oxidation:** anti-Markovnikov, syn. Peroxide + H–X: anti-Markovnikov through a radical.
+- **Hydroboration–oxidation:** anti-Markovnikov, syn. HBr + peroxide (HBr only): anti-Markovnikov through a radical.
 - **Syn additions:** H<sub>2</sub>/Pd (cis H's), hydroboration, OsO<sub>4</sub> (cis diol), epoxidation. **Anti additions:** X<sub>2</sub>, halohydrin (OH on the more substituted C), epoxide + H<sub>3</sub>O<sup>+</sup> (trans diol). [Hydrogenation and halogenation](/learn/oc1/ch8/hydrogenation-and-halogenation/)
 - **Ozonolysis** cuts the C=C: DMS gives aldehydes/ketones, H<sub>2</sub>O<sub>2</sub> turns the aldehydes into acids. [Oxidizing alkenes](/learn/oc1/ch8/oxidizing-alkenes/)
 - **Making alkenes:** strong base + heat on an alkyl halide (E2), or conc. H<sub>2</sub>SO<sub>4</sub> + heat on an alcohol. [Alkene reactions summary](/learn/oc1/ch8/alkene-reactions-summary/)

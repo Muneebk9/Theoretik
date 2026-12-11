@@ -29,6 +29,6 @@ updated: 2026-12-11
 - **Naming:** lowest numbers to the multiple bonds together; a tie goes to the alkene (pent-1-en-4-yne).
 - **Making alkynes:** a vicinal or geminal dihalide + 2 equiv NaNH<sub>2</sub>; from an alkene, X<sub>2</sub> first. [Making alkynes](/learn/oc1/ch9/making-alkynes/)
 - **Reducing:** H<sub>2</sub>, Pd/C → alkane; H<sub>2</sub>, Lindlar → cis alkene; Na, NH<sub>3</sub>(l) → trans alkene. [Reducing alkynes](/learn/oc1/ch9/reducing-alkynes/)
-- **Adding HX / X<sub>2</sub>:** 1 equiv stops at the alkene, 2 equiv go all the way. HX alone is Markovnikov; with ROOR anti-Markovnikov. [Adding HX and X<sub>2</sub>](/learn/oc1/ch9/adding-hx-and-x2-to-alkynes/)
+- **Adding HX / X<sub>2</sub>:** 1 equiv stops at the alkene, 2 equiv go all the way. HX alone is Markovnikov; HBr with ROOR is anti-Markovnikov (HBr only). [Adding HX and X<sub>2</sub>](/learn/oc1/ch9/adding-hx-and-x2-to-alkynes/)
 - **Hydration:** H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O, HgSO<sub>4</sub> → ketone (Markovnikov). Hydroboration → aldehyde from a terminal alkyne. Both go through an enol. [Hydration and ozonolysis](/learn/oc1/ch9/hydration-and-ozonolysis-of-alkynes/)
 - **Ozonolysis:** each alkyne carbon becomes a COOH; a terminal carbon leaves as CO<sub>2</sub>.

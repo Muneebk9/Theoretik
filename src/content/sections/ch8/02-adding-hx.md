@@ -54,10 +54,10 @@ text 5.2 -6.1 "Br on the less substituted C" cap
 - A new stereocenter comes out **racemic**: X⁻ can attack either face of the flat cation.
 - A more electron-rich (more substituted) alkene reacts faster.
 
-**Radical H–X:** H–X + ROOR (a peroxide), with light (hν) or heat.
+**Radical H–Br:** HBr + ROOR (a peroxide), with light (hν) or heat. **Only HBr** does this: with HCl and HI the radical chain doesn't keep going, so they stay Markovnikov.
 
-- **Anti-Markovnikov:** X goes to the **less substituted** carbon.
+- **Anti-Markovnikov:** Br goes to the **less substituted** carbon.
 - Goes through a **radical** intermediate, not a carbocation, so **no rearrangements**.
 - Products are racemic.
 
-**Why the switch:** in the radical version the X atom adds first, and it adds where it leaves behind the more stable radical (on the more substituted carbon). The H comes last.
+**Why the switch:** in the radical version the Br atom adds first, and it adds where it leaves behind the more stable radical (on the more substituted carbon). The H comes last.

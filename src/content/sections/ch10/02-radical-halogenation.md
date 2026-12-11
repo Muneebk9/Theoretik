@@ -3,7 +3,7 @@ unit: ch10
 order: 2
 slug: radical-halogenation
 title: Radical halogenation
-summary: Chlorination vs bromination of alkanes, why bromine is selective, allylic and benzylic bromination with NBS, and radical HX addition.
+summary: Chlorination vs bromination of alkanes, why bromine is selective, allylic and benzylic bromination with NBS, and radical HBr addition.
 status: draft
 updated: 2026-12-08
 ---
@@ -142,12 +142,14 @@ origin 0 0
 text 0 -1.5 "NBS (N-bromosuccinimide)" cap
 ```
 
-## Radical H–X addition (review)
+## Radical HBr addition (review)
 
-HX + ROOR with hν or heat adds **anti-Markovnikov** through a radical, with **no rearrangements**.
+HBr + ROOR with hν or heat adds **anti-Markovnikov** through a radical, with **no rearrangements**.
 
-| Substrate | X | Product |
-|---|---|---|
-| alkene (Ch 8) | Cl, Br, I | X on the **less** substituted carbon, racemic |
-| alkyne, 1 equiv (Ch 9) | Cl, Br | vinyl halide, X on the less substituted carbon |
-| alkyne, 2 equiv (Ch 9) | Cl, Br | geminal dihalide on the less substituted carbon |
+Only HBr works: with HCl and HI one of the two propagation steps is too slow or uphill, so the chain stops.
+
+| Substrate | Product |
+|---|---|
+| alkene (Ch 8) | Br on the **less** substituted carbon, racemic |
+| alkyne, 1 equiv (Ch 9) | vinyl bromide, Br on the less substituted carbon |
+| alkyne, 2 equiv (Ch 9) | geminal dibromide on the less substituted carbon |

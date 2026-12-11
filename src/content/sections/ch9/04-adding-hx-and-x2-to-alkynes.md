@@ -3,7 +3,7 @@ unit: ch9
 order: 4
 slug: adding-hx-and-x2-to-alkynes
 title: Adding H–X and X₂ to alkynes
-summary: One or two equivalents of HX (Markovnikov or radical anti-Markovnikov) and of Cl2 or Br2.
+summary: One or two equivalents of HX (Markovnikov), HBr with peroxide (anti-Markovnikov), and Cl2 or Br2.
 status: draft
 updated: 2026-12-08
 ---
@@ -20,9 +20,10 @@ An alkyne has **two** π bonds, so it can add **once** (giving an alkene) or **t
 - **2 equiv:** **geminal dihalide** (both X on the same carbon).
 - **Markovnikov** either way: the halogens go to the **more substituted** carbon.
 
-## Radical hydrohalogenation (H–X + ROOR, hν or heat; X = Cl, Br)
+## Radical hydrobromination (HBr + ROOR, hν or heat)
 
-- **Anti-Markovnikov:** the halogens go to the **less substituted** carbon.
+- **Only HBr** works this way (as with alkenes).
+- **Anti-Markovnikov:** the Br goes to the **less substituted** carbon.
 - 1 equiv → vinyl halide (E and Z); 2 equiv → geminal dihalide.
 - Goes through a **vinyl radical**.
 
