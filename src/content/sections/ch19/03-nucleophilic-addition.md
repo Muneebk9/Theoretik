@@ -137,7 +137,7 @@ text 9.6 -4.9 "(2° alcohol)" start
   - **H<sub>3</sub>O<sup>+</sup>, heat** hydrolyzes CN to **CO<sub>2</sub>H** → an **α-hydroxy acid**.
 
 ```mol
-alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin with OH and CN on the same ring carbon. Lithium aluminium hydride then water turns the CN into CH2NH2, giving an amino alcohol. Aqueous acid with heat turns the CN into CO2H, giving an alpha-hydroxy acid.
+alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin with OH and CN on the same ring carbon. Lithium aluminum hydride then water turns the CN into CH2NH2, giving an amino alcohol. Aqueous acid with heat turns the CN into CO2H, giving an alpha-hydroxy acid.
 caption: One cyanohydrin, two products.
 origin 1.0 0
 ring a 0 0 6 90

@@ -7,22 +7,22 @@ Each chapter page lists its sections; each section is its own page at `/learn/<c
 - Sections follow the course workbook's order and cover the same material in the same depth, but are written
   in our own words with our own drawings. Never copy the workbook's text, figures or problems.
 - Draw structures with a ```mol code block (spec documented at the top of `src/lib/mol.js`). Follow the drawing
-  rules: flat rings, wedge = toward the viewer, dash = away, ACS proportions. Check every stereocentre.
+  rules: flat rings, wedge = toward the viewer, dash = away, ACS proportions. Check every stereocenter.
 - Shared chapters (Ch 12, 13, 16) appear in both courses automatically.
 - Style (MONEY, Dec 7): short and direct like the workbook. Bullets and one-line rules, a short "why" only where
-  it helps. Show examples as drawings (highlight atoms with `mark`, colour groups with `color`), not paragraphs.
+  it helps. Show examples as drawings (highlight atoms with `mark`, color groups with `color`), not paragraphs.
 - Key terms: mark a term with `[[term]]` or `[[shown text|term]]`. Definitions live in `src/data/glossary.js`
   (shared by all chapters); each page lists the terms it marks in its Key terms panel. Unknown terms fail the build.
   Inside a table write `[[shown\|key]]` (escaped pipe). Term marks do not work inside ```mol captions.
 - Write ≈ for "about", never ~ (a single ~ can turn into strikethrough).
 - In a term mark, `_{x}` in the shown text becomes a subscript: `[[S_{N}1|sn1]]`.
 - Changed a remark/rehype plugin or mol.js and the pages did not change? Astro caches rendered Markdown in node_modules/.astro/data-store.json. Delete that file and build again.
-- Meaning colours (MONEY, Dec 9): drawings use colour to show what is what, before and after a reaction. In ```mol: `color ATOM.. red`,
-  `tint red A-B` (bond), and a colour word at the end of text, line, arrow, curve and mark. Key: red = leaving group and the bond
+- Meaning colors (MONEY, Dec 9): drawings use color to show what is what, before and after a reaction. In ```mol: `color ATOM.. red`,
+  `tint red A-B` (bond), and a color word at the end of text, line, arrow, curve and mark. Key: red = leaving group and the bond
   that breaks; blue = nucleophile / incoming group and the bond it forms; orange = an H added or removed (acid/base, the β-H in an
   elimination); green = a group being tracked or that moves (shifts, spectators); violet = the reacting carbon / new π bond.
-  NMR: each kind of H (or C) has its own colour, in order a blue, b orange, c green, d red, e violet; its peak uses the same colour.
-  Always keep a text label as well (letters, names), so colour is never the only cue.
+  NMR: each kind of H (or C) has its own color, in order a blue, b orange, c green, d red, e violet; its peak uses the same color.
+  Always keep a text label as well (letters, names), so color is never the only cue.
 - Search (fix list #13): every `##`/`###` heading becomes its own search result that links straight to it, and
   each key term links to the section whose title starts with it ("SN2 reactions"), else to where it is first
   marked. So name headings by what they teach ("Anti-periplanar geometry", not "Part 2"). The index is built

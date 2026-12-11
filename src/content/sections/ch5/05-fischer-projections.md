@@ -82,7 +82,7 @@ If both stereocenters carry the **same** groups (like 2,3-dibromobutane), erythr
 Picture the zigzag chain as a row of mountains.
 
 ```mol
-alt: A zigzag chain drawn as a row of shaded mountains. The peaks are labelled summit and the low point between them is labelled valley.
+alt: A zigzag chain drawn as a row of shaded mountains. The peaks are labeled summit and the low point between them is labeled valley.
 caption: Every carbon on a peak is a summit. Every carbon at a low point is a valley.
 poly 0 0 1.3 0.75 2.6 0 3.9 0.75 5.2 0 5.2 -0.8 0 -0.8
 at a 0 0

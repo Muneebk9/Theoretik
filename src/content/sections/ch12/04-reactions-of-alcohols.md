@@ -112,7 +112,7 @@ text 8.0 -4.0 "1-bromobutane" cap
 
 - **SOCl<sub>2</sub>, pyridine** → alkyl chloride. Pyridine is required: it soaks up the HCl that forms.
 - **PBr<sub>3</sub>** → alkyl bromide.
-- Both go through S<sub>N</sub>2 at the carbinol carbon, so a stereocentre is **inverted** ([[inversion of configuration]]).
+- Both go through S<sub>N</sub>2 at the carbinol carbon, so a stereocenter is **inverted** ([[inversion of configuration]]).
 
 ```mol
 alt: (R)-Pentan-2-ol with thionyl chloride and pyridine gives (S)-2-chloropentane. (R)-Pentan-2-ol with phosphorus tribromide gives (S)-2-bromopentane. The OH is on a wedge and the halogen ends up on a dash.

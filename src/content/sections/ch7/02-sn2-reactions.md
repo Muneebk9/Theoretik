@@ -24,7 +24,7 @@ mechanism sn2
 
 Backside attack flips the carbon inside out, like an umbrella in the wind. This is **[[inversion of configuration]]**.
 
-> **Colour key** for reaction drawings: <span style="color:#b3261e">red</span> = leaving group, <span style="color:#1d5bb8">blue</span> = nucleophile and the bond it forms, <span style="color:#b04a00">orange</span> = the H a base removes, <span style="color:#1e7b45">green</span> = a group that moves, <span style="color:#6b509c">violet</span> = the new π bond.
+> **Color key** for reaction drawings: <span style="color:#b3261e">red</span> = leaving group, <span style="color:#1d5bb8">blue</span> = nucleophile and the bond it forms, <span style="color:#b04a00">orange</span> = the H a base removes, <span style="color:#1e7b45">green</span> = a group that moves, <span style="color:#6b509c">violet</span> = the new π bond.
 
 ```mol
 alt: (R)-2-Bromobutane with Br on a wedge reacts with NaSH to give butane-2-thiol with SH on a dash, which is (S).

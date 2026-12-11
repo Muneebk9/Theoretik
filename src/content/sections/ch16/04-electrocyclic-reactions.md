@@ -51,9 +51,9 @@ from am2 a4 0
 text 0.8 -2.4 "(2E,4E)-hexa-2,4-diene" cap
 text 0.8 -2.9 "both CH₃ outside" num
 arrow 2.6 0.6 4.6 1.4
-text 3.4 1.6 "hν: disrotatory" num
+text 2.8 1.95 "hν: disrotatory" num
 arrow 2.6 -0.6 4.6 -1.4
-text 3.2 -1.75 "heat: conrotatory" num
+text 2.8 -2.0 "heat: conrotatory" num
 origin 6.0 1.6
 ring c 0 0 4 135
 bond c3=c4
@@ -93,9 +93,9 @@ from ab a3 60
 text 0.8 -2.6 "(2E,4Z,6E)-octa-2,4,6-triene" cap
 text 0.8 -3.1 "both CH₃ outside" num
 arrow 2.6 0.6 4.6 1.4
-text 3.4 1.6 "heat: disrotatory" num
+text 2.8 1.95 "heat: disrotatory" num
 arrow 2.6 -0.6 4.6 -1.4
-text 3.2 -1.75 "hν: conrotatory" num
+text 2.8 -2.0 "hν: conrotatory" num
 at c1 5.4 1.8
 at c2 5.9 2.666
 at c3 6.9 2.666

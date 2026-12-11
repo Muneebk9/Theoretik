@@ -12,7 +12,7 @@ updated: 2026-12-08
 
 - Conjugated dienes **always give a mixture** of a **1,2-product** and a **1,4-product** with electrophiles like H–X.
 - Why: H<sup>+</sup> adds to the end carbon and makes an **allylic carbocation**. Its + charge is shared over **two** carbons by resonance, so X⁻ can attack either one.
-  - **1,2-addition:** Markovnikov addition across **neighbouring** carbons (C1–C2).
+  - **1,2-addition:** Markovnikov addition across **neighboring** carbons (C1–C2).
   - **1,4-addition:** addition to the **two ends** of the diene (C1–C4); the C=C moves to the middle.
 
 ```mol

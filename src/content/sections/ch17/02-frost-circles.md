@@ -20,14 +20,14 @@ A [[Frost circle]] shows the relative energies of a ring's π MOs.
 
 1. Draw a **circle**.
 2. Draw the ring's polygon **inside** it, with **one vertex pointing down**. Each point where the polygon touches the circle is **one MO**.
-3. Draw a **horizontal line through the centre**:
+3. Draw a **horizontal line through the center**:
    - MOs **below** the line are **bonding (π)**,
    - MOs **above** it are **antibonding (π\*)**,
    - MOs **on** it are **nonbonding**.
 4. Fill in the π electrons from the bottom up (Pauli exclusion, Aufbau, Hund's rule).
 
 ```mol
-alt: Frost circles for benzene and cyclobutadiene. Benzene's hexagon, vertex down, gives one MO at the bottom and two pairs of degenerate MOs below and above the centre line; its 6 pi electrons fill the three bonding MOs. Cyclobutadiene's square gives one bonding MO, two nonbonding MOs on the centre line, and one antibonding MO; its 4 pi electrons leave one unpaired electron in each nonbonding MO.
+alt: Frost circles for benzene and cyclobutadiene. Benzene's hexagon, vertex down, gives one MO at the bottom and two pairs of degenerate MOs below and above the center line; its 6 pi electrons fill the three bonding MOs. Cyclobutadiene's square gives one bonding MO, two nonbonding MOs on the center line, and one antibonding MO; its 4 pi electrons leave one unpaired electron in each nonbonding MO.
 caption: Benzene: bonding MOs full → aromatic. Cyclobutadiene: half-filled nonbonding MOs → antiaromatic.
 circle 2.0 0 1.6
 poly 2.0 -1.6 3.386 -0.8 3.386 0.8 2.0 1.6 0.614 0.8 0.614 -0.8 outline

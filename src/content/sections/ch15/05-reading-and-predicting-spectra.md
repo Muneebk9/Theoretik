@@ -18,7 +18,7 @@ updated: 2026-12-08
 5. **Splitting** → neighbors. Build fragments (ethyl, isopropyl, CH<sub>3</sub> singlet...).
 6. **Join the fragments**, using up every atom in the formula. Check that **every signal fits**.
 
-- In the drawings, each kind of H has its own letter and colour, and **its peak in the spectrum has the same colour**.
+- In the drawings, each kind of H has its own letter and color, and **its peak in the spectrum has the same color**.
 
 ## Worked example 1: C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>
 
@@ -31,7 +31,7 @@ Signals: 4.12 (2H, q), 2.04 (3H, s), 1.26 (3H, t)
 - Answer: **ethyl acetate**.
 
 ```mol
-alt: Ethyl acetate with its three kinds of H labelled: b, the CH3 on the carbonyl; a, the O–CH2; c, the CH3 of the ethyl. Below, its spectrum: a at 4.12 ppm (2H, quartet), b at 2.04 ppm (3H, singlet), c at 1.26 ppm (3H, triplet).
+alt: Ethyl acetate with its three kinds of H labeled: b, the CH3 on the carbonyl; a, the O–CH2; c, the CH3 of the ethyl. Below, its spectrum: a at 4.12 ppm (2H, quartet), b at 2.04 ppm (3H, singlet), c at 1.26 ppm (3H, triplet).
 caption: The CH2 on the ester O is the furthest left.
 origin 3.6 3.6
 at e1 0 0
@@ -85,7 +85,7 @@ Signals: 4.3 (1H, septet), 1.7 (6H, d)
 - Answer: **2-bromopropane**, (CH<sub>3</sub>)<sub>2</sub>CHBr. (1-Bromopropane would give 3 signals.)
 
 ```mol
-alt: 2-Bromopropane: the CH bonded to Br is labelled a and both CH3 groups are labelled b. Spectrum: a at 4.3 ppm (1H, septet), b at 1.7 ppm (6H, doublet).
+alt: 2-Bromopropane: the CH bonded to Br is labeled a and both CH3 groups are labeled b. Spectrum: a at 4.3 ppm (1H, septet), b at 1.7 ppm (6H, doublet).
 caption: Isopropyl: a 1H septet and a 6H doublet.
 origin 4.6 3.4
 at g1 0 0
@@ -138,7 +138,7 @@ For each kind of H, write down: **δ** (from the shift table), **integration** (
 | c, end CH<sub>3</sub> | 3H | triplet (2 neighbors) | ≈ 1.1 |
 
 ```mol
-alt: Butan-2-one with its H labelled: a, the CH3 on the carbonyl; b, the CH2; c, the end CH3. The predicted spectrum: b at 2.44 ppm (2H, quartet), a at 2.14 ppm (3H, singlet), c at 1.06 ppm (3H, triplet).
+alt: Butan-2-one with its H labeled: a, the CH3 on the carbonyl; b, the CH2; c, the end CH3. The predicted spectrum: b at 2.44 ppm (2H, quartet), a at 2.14 ppm (3H, singlet), c at 1.06 ppm (3H, triplet).
 caption: Both groups next to the C=O land near 2 to 2.5 ppm.
 origin 4.2 3.6
 at k1 0 0

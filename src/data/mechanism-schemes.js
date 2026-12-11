@@ -43,7 +43,7 @@ from boh b1 30 "OH"
 color boh blue
 tint blue b1-boh`,
 
-  e2: `alt: 2-Bromo-2-methylpropane (tert-butyl bromide) reacts with sodium ethoxide in ethanol to give 2-methylpropene: Br and a neighbouring H are removed and a C=C double bond forms.
+  e2: `alt: 2-Bromo-2-methylpropane (tert-butyl bromide) reacts with sodium ethoxide in ethanol to give 2-methylpropene: Br and a neighboring H are removed and a C=C double bond forms.
 at c 0 0
 from br c 90 "Br"
 from m1 c 180

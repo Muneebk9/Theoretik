@@ -59,7 +59,7 @@ from bm2 b3 300
 text 6.6 -1.6 "6-methylhepta-1,5-diene" cap
 ```
 
-- The equilibrium favours the side with the **more substituted** (more stable) C=C bonds.
+- The equilibrium favors the side with the **more substituted** (more stable) C=C bonds.
 
 ## Claisen rearrangement
 
@@ -97,7 +97,7 @@ bond d5-d6
 text 6.6 -5.2 "pent-4-enal" cap
 ```
 
-- It strongly favours the product because a **C=O** is much stronger than the C=C it replaces.
+- It strongly favors the product because a **C=O** is much stronger than the C=C it replaces.
 
 ## Hydrogen migration
 
