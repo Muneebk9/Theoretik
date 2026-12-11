@@ -129,7 +129,7 @@ bond g1-go
 bond g2-go
 from gm g1 210
 origin 0 0
-text 1.2 -9.0 "methyloxirane (epoxide)" cap
+text 1.2 -8.45 "methyloxirane (epoxide)" cap
 arrow 3.4 -7.1000000000000005 6.0 -7.1000000000000005
 text 4.7 -6.7 "1. PhMgBr" num
 text 4.7 -7.550000000000001 "2. H_{3}O^{+}" num
@@ -141,7 +141,7 @@ from h3 h2 330
 from hp h3 30 "Ph"
 color hp
 origin 0 0
-text 8.4 -9.0 "1-phenylpropan-2-ol (Ph on the less hindered C)" cap
+text 8.4 -8.45 "1-phenylpropan-2-ol (Ph on the less hindered C)" cap
 origin 0 -10.8
 at n1 0 0
 from n2 n1 30
