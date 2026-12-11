@@ -62,7 +62,7 @@ text 7.0 -1.6 "aryl diazonium salt" cap
 ## Azo coupling
 
 - The diazonium ion is a weak electrophile, so it only attacks a ring with a **strong activator**: **EDG = NH<sub>2</sub>, OH, OR**.
-- It adds **para** to the activator, giving an **azo compound**, Ar–N=N–Ar (often brightly coloured dyes).
+- It adds **para** to the activator, giving an **azo compound**, Ar–N=N–Ar (often brightly colored dyes).
 
 ```mol
 alt: The 4-methylbenzenediazonium ion couples with phenol at the carbon para to the OH, giving an azo compound: a 4-methylphenyl group and a 4-hydroxyphenyl group joined by N=N.

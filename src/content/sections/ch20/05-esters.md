@@ -204,7 +204,7 @@ text 14.4 -2.5 "saponification" start
 | **R'<sub>2</sub>CuLi** or **LiAl(Ot-Bu)<sub>3</sub>H** | **no reaction** |
 
 ```mol
-alt: Ethyl butanoate with LiAlH4 gives butan-1-ol. With DIBAL it gives butanal. With excess methylmagnesium bromide it gives 2-methylpentan-2-ol. Lithium dimethylcuprate or lithium tri-tert-butoxyaluminium hydride give no reaction.
+alt: Ethyl butanoate with LiAlH4 gives butan-1-ol. With DIBAL it gives butanal. With excess methylmagnesium bromide it gives 2-methylpentan-2-ol. Lithium dimethylcuprate or lithium tri-tert-butoxyaluminum hydride give no reaction.
 caption: DIBAL stops at the aldehyde. Cuprates and LiAl(Ot-Bu)₃H leave esters alone.
 origin 0 -0.3
 at c1 0 0

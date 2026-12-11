@@ -136,7 +136,7 @@ text 12.4 -2.5 "carboxylic acid" start
 | **R'<sub>2</sub>CuLi** (lithium dialkyl cuprate) | **one** R' | **ketone** |
 
 ```mol
-alt: Propanoyl chloride with LiAlH4 gives propan-1-ol. With lithium tri-tert-butoxyaluminium hydride it gives propanal. With excess methylmagnesium bromide it gives 2-methylbutan-2-ol, a tertiary alcohol with two new methyl groups. With lithium dimethylcuprate it gives butan-2-one.
+alt: Propanoyl chloride with LiAlH4 gives propan-1-ol. With lithium tri-tert-butoxyaluminum hydride it gives propanal. With excess methylmagnesium bromide it gives 2-methylbutan-2-ol, a tertiary alcohol with two new methyl groups. With lithium dimethylcuprate it gives butan-2-one.
 caption: Strong reagents add twice. Mild ones stop after one.
 origin 0 -0.3
 at c1 0 0

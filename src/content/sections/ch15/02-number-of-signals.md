@@ -77,17 +77,14 @@ origin 6.0 0
 at c1 0 0
 from c2 c1 0
 bond c1=c2
-from h1 c1 150 "H"
-from h2 c1 210 "H"
+from h1 c1 150 0.85
+from h2 c1 210 0.85
 from cl c2 30 "Cl"
-from h3 c2 330 "H"
+from h3 c2 330 0.85
 origin 0 0
-color h1 blue
-color h2 orange
-color h3 green
-text 4.7 0.6 "a" cap blue
-text 4.7 -0.6 "b" cap orange
-text 8.3 -0.6 "c" cap green
+text 4.92 0.63 "H_{a}" bold blue
+text 4.92 -0.63 "H_{b}" bold orange
+text 8.08 -0.63 "H_{c}" bold green
 text 6.5 -1.6 "chloroethene: 3 signals" num
 text 6.5 -2.05 "(H_{a} is cis to Cl, H_{b} is trans)" num
 ```
