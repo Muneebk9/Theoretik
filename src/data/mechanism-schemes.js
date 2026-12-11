@@ -1,6 +1,6 @@
 /* Reaction schemes for the mechanism cards (fix list #19): reactant → product with the reagents over the arrow,
    in the ```mol language of src/lib/mol.js (drawing rules: flat rings, wedge = toward you, hash = away).
-   Meaning colours as in lessons: red = leaving group and the bond that breaks, blue = incoming nucleophile and the
+   Meaning colors as in lessons: red = leaving group and the bond that breaks, blue = incoming nucleophile and the
    bond it forms, violet = new π bond. Keep each scheme the same reaction (and stereochemistry) as its animation.
    Kept out of mechanisms.js so the homepage data stays small. */
 export const SCHEMES = {

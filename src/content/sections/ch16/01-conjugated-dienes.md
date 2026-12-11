@@ -118,7 +118,7 @@ text 11.5 -1.6 "(2E,4Z)-hexa-2,4-diene" cap
 
 1. Parent chain: the longest chain that **fully contains** the double (or triple) bonds; if there's a tie, the more substituted one.
 2. Number to give the multiple bonds the **lowest numbers**.
-3. Substituents alphabetically in the prefix, as for alkanes. **Include stereochemistry** for each stereocentre and each C=C (E/Z).
+3. Substituents alphabetically in the prefix, as for alkanes. **Include stereochemistry** for each stereocenter and each C=C (E/Z).
 4. Suffix: **-diene, -triene** for alkenes; **-diyne, -triyne** for alkynes.
 
 ```mol

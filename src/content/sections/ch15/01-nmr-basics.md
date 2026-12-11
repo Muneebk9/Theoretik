@@ -84,8 +84,8 @@ arrow 4.6 -1.45 0.2 -1.45
 text 2.4 -1.95 "downfield · deshielded · higher δ" num
 arrow 6.4 -1.45 10.8 -1.45
 text 8.6 -1.95 "upfield · shielded · lower δ" num
-text 2.4 1.1 "less electron density around the H" num
-text 7.6 1.1 "more electron density around the H" num
+text 2.4 1.1 "less electron density on H" num
+text 8.0 1.1 "more electron density on H" num
 ```
 
 ```mol
