@@ -262,7 +262,7 @@ function build(){
     }
     function trimEnd(a,b,r){var d=nrm(vsub(b,a));return vadd(b,d,-r);}
     function atomText(p,txt,delay,sub2){       /* centres the first letter on the atom position */
-      var t=el('text',{x:p[0]-tw(txt[0],500,aFs)/2,y:p[1]+0.36*aFs,'font-size':aFs,'font-weight':500,class:'atom fade',style:'fill:'+color},gL);
+      var t=el('text',{x:p[0]-tw(txt[0],500,aFs)/2,y:p[1]+0.36*aFs,'font-size':aFs,'font-weight':500,class:'atom fade',style:'fill:'+(color===NAVY?'var(--navy)':color===VIOLET?'var(--violet)':color)},gL);
       t.textContent=txt;
       if(sub2){var s=el('tspan',{'font-size':aFs*0.72,dy:aFs*0.22},t);s.textContent=sub2;}
       addM(t,function(prev){return t0(prev)+delay+80;});

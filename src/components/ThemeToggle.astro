@@ -1,0 +1,6 @@
+---
+/* Light / dark switch for the header (src/lib/theme.js does the switching; colours in src/styles/theme.css).
+   theme.css hides it when JavaScript is off (no data-theme on <html>), since it could not do anything then. */
+import { ICON } from '../lib/theme-icon.js';
+---
+<button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Dark mode" set:html={ICON}></button>

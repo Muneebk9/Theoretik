@@ -67,7 +67,17 @@ Flat rings, never chairs (unless the lesson is about chairs). Wedge = toward the
 they must match the 3D model. ACS proportions: labels 0.46 B outside mechanisms (0.27 B inside the
 mechanism engine), double-bond spacing 0.18 B, wedge 0.14 B wide.
 
+## Dark mode
+
+The sun/moon switch in every header flips `<html data-theme>`; with no saved choice the site follows the
+device setting. Light mode is the original design. Dark colours live in `src/styles/theme.css` only:
+the other stylesheets write colours as `var(--token, light colour)`, so a token does nothing until dark mode
+defines it. After adding CSS with a hard-coded colour, run `python3 scripts/themeify.py` (homepage CSS goes
+through `scripts/port-homepage.py`, which runs it too); it rewrites known colours and lists any it can't map.
+SVG drawn with colour attributes (logo, homepage chain, mechanism engine) is recoloured by attribute rules
+in theme.css. Printing always uses light colours. Check both themes before shipping a page.
+
 ## Accessibility
 
-Every page passes axe WCAG 2.2 AA at desktop and phone widths, with no sideways scrolling at 375 px.
+Every page passes axe WCAG 2.2 AA at desktop and phone widths, in light and dark mode, with no sideways scrolling at 375 px.
 Keep it that way: a skip link and landmarks on each page, visible focus, 4.5:1 text contrast.

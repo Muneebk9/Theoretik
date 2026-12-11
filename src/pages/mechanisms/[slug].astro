@@ -34,7 +34,7 @@ const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
       @media (max-width:560px){.site-header .tks-head{margin-left:auto}}   /* crumbs are hidden: keep Search next to Feedback */
       .mech-foot .left{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
       .mech-foot .tk-report{padding:6px 11px;font-size:12px}
-      .skip{position:fixed;z-index:20;top:8px;left:8px;padding:10px 16px;border-radius:2px;background:var(--navy);color:#fff;font:500 14px var(--font);text-decoration:none;transform:translateY(-200%);transition:transform 150ms ease}
+      .skip{position:fixed;z-index:20;top:8px;left:8px;padding:10px 16px;border-radius:2px;background:var(--navy);color:var(--on-navy,#fff);font:500 14px var(--font);text-decoration:none;transform:translateY(-200%);transition:transform 150ms ease}
       .skip:focus{transform:none;outline:2px solid var(--violet);outline-offset:2px}
       .mech-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:auto;min-height:56px;padding:0 max(28px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(28px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);font-size:12px}
       .mech-foot a{padding:9px 0;color:var(--navy);text-decoration:none}
@@ -67,6 +67,8 @@ const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
       sb.setAttribute('data-search', ''); sb.setAttribute('aria-haspopup', 'dialog'); head.appendChild(sb); }
     if (head) { var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'tkfb-head'; fb.textContent = 'Feedback';
       fb.setAttribute('data-feedback', ''); fb.setAttribute('data-feedback-about', cfg.about); fb.setAttribute('aria-haspopup', 'dialog'); head.appendChild(fb); }
+    if (head) { var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'theme-btn'; tb.setAttribute('data-theme-toggle', '');
+      tb.setAttribute('aria-label', 'Dark mode'); tb.title = 'Dark mode'; head.appendChild(tb); }   /* icon + state: src/lib/theme.js */
     /* remember that a signed-in student opened this mechanism */
     window.addEventListener('theoretik:auth', function () {
       var s = window.TheoretikStore, u = s && s.user();
