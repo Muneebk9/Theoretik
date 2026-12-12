@@ -57,6 +57,13 @@ color bs0
 text 11.6 -2.6 "1-methoxy-4-nitrobenzene" cap
 ```
 
+**Watch it step by step.** Follow the − charge of the Meisenheimer complex from C2 to C4 to a nitro oxygen, then back out as Cl⁻ leaves:
+
+```widget
+mechanism snar
+```
+
+
 ## Elimination–addition (benzyne)
 
 When there is **no EWG**, a very strong base such as NaNH<sub>2</sub> can still replace X, but by a different route.

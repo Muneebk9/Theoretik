@@ -339,6 +339,59 @@ bond bc=bo
 from bm bc 330
 color bo blue
 tint blue b2-bc`,
+  nitration: `alt: Benzene reacts with nitric acid and sulfuric acid to give nitrobenzene: a nitro group replaces one H on the ring.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+arrow 1.85 0.35 4.15 0.35
+text 3.0 0.8 "HNO_{3}" num blue
+text 3.0 -0.1 "H_{2}SO_{4}" num
+origin 6.0 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bn b2 30 "NO2"
+color bn blue
+tint blue b2-bn`,
+  snar: `alt: 1-Chloro-4-nitrobenzene reacts with sodium methoxide to give 1-methoxy-4-nitrobenzene: OCH3 replaces the Cl para to the nitro group.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+from acl a2 30 "Cl"
+from an a5 210 "NO2"
+color acl red
+tint red a2-acl
+arrow 2.4 0.35 4.4 0.35
+text 3.4 0.8 "NaOCH_{3}" num blue
+origin 7.6 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bo b2 30 "O"
+from bm bo 330
+from bn b5 210 "NO2"
+color bo blue
+tint blue b2-bo bo-bm`,
+  'imine-formation': `alt: Cyclohexanone reacts reversibly with methylamine and catalytic tosic acid to give an imine: the C=O becomes C=N with a methyl on nitrogen, and water is lost.
+ring a 0 0 6 0
+from ao a1 0 "O"
+bond a1=ao
+color ao red
+tint red a1-ao
+arrow 2.5 0.35 4.8 0.35 eq
+text 3.65 0.8 "CH_{3}NH_{2}" num blue
+text 3.65 -0.1 "TsOH (cat.)" num
+origin 6.9 0
+ring b 0 0 6 0
+from bn b1 0 "N"
+bond b1=bn
+from bm bn 60
+color bn blue
+tint blue b1-bn bn-bm`,
   saponification: `alt: Ethyl butanoate reacts with sodium hydroxide and water, then acid, to give butanoic acid: the OCH2CH3 group of the ester is replaced by OH, releasing ethanol.
 at c1 0 0
 from c2 c1 30

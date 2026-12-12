@@ -149,3 +149,9 @@ text 12.6 -8.8 "SO_{3}H removed" cap
 - **Halogens:** a Lewis acid is **required** to activate X<sub>2</sub>. Fluorination is too reactive and iodination too slow, so they usually aren't done this way.
 - **Nitro → amine:** Fe (or Zn) + HCl reduces NO<sub>2</sub> to NH<sub>2</sub>. This flips the group from a strong **deactivator (meta)** to a strong **activator (ortho/para)**.
 - **Desulfonation:** **dilute** H<sub>2</sub>SO<sub>4</sub> takes the SO<sub>3</sub>H off again (handy as a temporary blocking group).
+
+**Watch it step by step.** Nitration, from making the nitronium ion to restoring the ring:
+
+```widget
+mechanism nitration
+```

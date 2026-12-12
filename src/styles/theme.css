@@ -67,11 +67,13 @@
   :root[data-theme="dark"] [fill="#b0346b"]{fill:#f39cc0}
   :root[data-theme="dark"] [fill="#3f7a12"]{fill:#9fd46c}
   :root[data-theme="dark"] [fill="#a35f00"]{fill:#f0b25e}
+  :root[data-theme="dark"] [fill="#8a6d00"]{fill:#e6c94f}
   :root[data-theme="dark"] [fill="#7b5f6e"]{fill:#d4bcc8}
   :root[data-theme="dark"] [stroke="#a24a1c"]{stroke:#f2a679}
   :root[data-theme="dark"] [stroke="#b0346b"]{stroke:#f39cc0}
   :root[data-theme="dark"] [stroke="#3f7a12"]{stroke:#9fd46c}
   :root[data-theme="dark"] [stroke="#a35f00"]{stroke:#f0b25e}
+  :root[data-theme="dark"] [stroke="#8a6d00"]{stroke:#e6c94f}
   :root[data-theme="dark"] [stroke="#7b5f6e"]{stroke:#d4bcc8}
   :root[data-theme="dark"] [fill="#2e8b57"]{fill:#72d39c}
   :root[data-theme="dark"] [stroke="#2e8b57"]{stroke:#72d39c}
