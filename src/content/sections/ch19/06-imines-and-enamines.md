@@ -49,6 +49,13 @@ color cs0
 text 11.6 -1.6 "imine" cap
 ```
 
+**Watch it step by step.** Six steps, all reversible. Follow the water that carries every proton:
+
+```widget
+mechanism imine-formation
+```
+
+
 ## Oximes and hydrazones
 
 - **Hydroxylamine (NH<sub>2</sub>OH)** → **[[oxime]]** (C=N–OH).
