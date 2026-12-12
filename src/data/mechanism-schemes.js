@@ -364,4 +364,55 @@ bond d4=do
 from dh d4 330 "OH"
 color dh blue
 tint blue d4-dh`,
+  'aldol-addition': `alt: Two molecules of butanal with sodium hydroxide in water give 2-ethyl-3-hydroxyhexanal: the alpha carbon of one bonds to the carbonyl carbon of the other, which becomes a CH–OH.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from ao a4 330 "O"
+bond a4=ao
+text 1.3 -1.1 "2 ×" cap
+arrow 3.8 0.3 5.8 0.3
+text 4.8 0.75 "NaOH, H_{2}O" num blue
+origin 6.4 -0.4
+at b1 0 0
+from b2 b1 30
+from b3 b2 330
+from b4 b3 30
+from bo b4 90 "OH"
+from b5 b4 330
+from bc b5 30
+from bco bc 330 "O"
+bond bc=bco
+from be1 b5 270
+from be2 be1 330
+color bo blue
+tint blue b4-b5`,
+  'fischer-esterification': `alt: Benzoic acid reacts reversibly with methanol and catalytic sulfuric acid to give methyl benzoate and water: OCH3 replaces the OH of the acid.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+from ac a2 30
+from ao ac 90 "O"
+bond ac=ao
+from aoh ac 330 "OH"
+color aoh red
+tint red ac-aoh
+arrow 3.45 0.35 5.75 0.35 eq
+text 4.6 0.8 "CH_{3}OH" num blue
+text 4.6 -0.1 "H_{2}SO_{4} (cat.)" num
+origin 7.0 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bc b2 30
+from bo bc 90 "O"
+bond bc=bo
+from bom bc 330 "O"
+from bme bom 30
+color bom blue
+tint blue bc-bom
+tint blue bom-bme`,
 };
