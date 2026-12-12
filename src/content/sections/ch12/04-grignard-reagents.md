@@ -92,6 +92,12 @@ text 13.5 -1.6 "2. protonation" cap
 
 - **Aldehyde + R–MgBr** → **2° alcohol**. **Ketone + R–MgBr** → **3° alcohol**.
 
+**Watch it step by step.** CH<sub>3</sub>MgBr adds to propanone, then water protonates the alkoxide:
+
+```widget
+mechanism grignard-addition
+```
+
 ```mol
 alt: Propanal with methylmagnesium bromide then water gives butan-2-ol, a secondary alcohol. Cyclopentanone with ethylmagnesium bromide then water gives 1-ethylcyclopentan-1-ol, a tertiary alcohol.
 caption: Count the R groups on the new carbinol carbon.

@@ -101,6 +101,12 @@ text 10.6 -4.2 "pent-2-yne" cap
 - Works with **methyl and 1°** alkyl halides (LG = Cl, Br, I, OTs, OTf).
 - With **2° and 3°** alkyl halides the acetylide acts as a base instead: **E2 only**, no alkylation.
 
+**Watch it step by step.** Amide deprotonates propyne, then the acetylide does S<sub>N</sub>2 on bromoethane:
+
+```widget
+mechanism acetylide-alkylation
+```
+
 ## Naming
 
 - Same rules as alkenes, with the suffix **-yne**.

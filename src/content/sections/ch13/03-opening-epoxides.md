@@ -88,6 +88,12 @@ text 11.6 -6.6000000000000005 "butan-2-ol" start
 
 - Grignard + epoxide makes a **new C–C bond** with the OH on the very next carbon.
 
+**Watch it step by step.** Methoxide opens 2-ethyloxirane at the CH<sub>2</sub>, then water protonates the alkoxide:
+
+```widget
+mechanism epoxide-opening
+```
+
 ## Acidic conditions
 
 - The acid protonates the epoxide O first. The C–O bonds weaken, and the **more substituted** carbon carries more of the δ+ (like a carbocation).
