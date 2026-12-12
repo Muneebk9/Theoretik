@@ -73,6 +73,12 @@ text 4.6 -5.4 "almost only the 3° bromide" cap
 
 Because bromination's transition state looks like the radical, the more stable radical (3° &gt; 2° &gt; 1°) forms much faster.
 
+**Watch it step by step.** The full chain for brominating 2-methylpropane, with fishhook arrows:
+
+```widget
+mechanism radical-bromination
+```
+
 ## Allylic and benzylic bromination
 
 Allylic and benzylic C–H bonds are weak (they give resonance-stabilized radicals), so substitution happens **there**.

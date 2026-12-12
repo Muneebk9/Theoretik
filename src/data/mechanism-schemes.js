@@ -199,4 +199,43 @@ from f0 f1 150
 from fh f2 90 0.85 "OH"
 color fo blue
 tint blue f3-fo fo-fm`,
+  'radical-bromination': `alt: 2-Methylpropane reacts with bromine and light to give 2-bromo-2-methylpropane; Br replaces the single tertiary hydrogen.
+at m 0 0
+from m1 m 90 0.9
+from m2 m 210 0.9
+from m3 m 330 0.9
+arrow 1.4 0 3.4 0
+text 2.4 0.45 "Br_{2}" num blue
+text 2.4 -0.4 "hν" num
+origin 4.8 0
+at n 0 0
+from n1 n 90 0.9
+from n2 n 210 0.9
+from n3 n 330 0.9
+from nb n 270 0.9 "Br"
+color nb blue`,
+  'epoxide-opening-acid': `alt: 2-Ethyl-2-methyloxirane reacts with methanol and sulfuric acid to give 2-methoxy-2-methylbutan-1-ol; the methoxy group adds to the more substituted carbon.
+at e2 0 0
+at e3 1 0
+at eo 0.5 0.87 "O"
+bond e2-e3
+bond e2-eo
+bond e3-eo
+from em e2 270 0.9
+from e1 e2 180
+from e0 e1 240
+arrow 1.9 0.3 4.3 0.3
+text 3.1 0.75 "CH_{3}OH" num blue
+text 3.1 -0.15 "H_{2}SO_{4}" num
+origin 6.0 0
+at f2 0 0
+from f3 f2 0
+from fo f3 60 0.85 "OH"
+from fx f2 90 0.85 "O"
+from fm fx 30
+from fq f2 270 0.9
+from f1 f2 180
+from f0 f1 240
+color fx blue
+tint blue f2-fx fx-fm`,
 };

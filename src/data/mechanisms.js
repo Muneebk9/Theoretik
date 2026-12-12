@@ -48,5 +48,13 @@ export const MECHANISMS = [
     title: 'Opening an epoxide with a strong nucleophile',
     summary: 'Methoxide attacks the less hindered epoxide carbon by SN2 and the strained ring opens; water then protonates the alkoxide.',
     keywords: ['epoxide', 'oxirane', 'ring opening', 'ring strain', 'SN2', 'less hindered', 'methoxide', 'alkoxide', 'ether', 'regioselectivity'] },
+  { slug: 'radical-bromination', data: 'radical-bromination', unit: 'ch10', name: 'Radical bromination', nameHtml: 'Radical bromination',
+    title: 'Radical bromination: a chain reaction',
+    summary: 'Light splits Br2; Br• takes the 3° H, and the radical takes Br from Br2, making a new Br• that carries the chain.',
+    keywords: ['radical', 'fishhook', 'halogenation', 'bromination', 'chain reaction', 'initiation', 'propagation', 'termination', 'homolysis', 'selectivity', 'hv', 'light'] },
+  { slug: 'epoxide-opening-acid', data: 'epoxide-opening-acid', unit: 'ch13', name: 'Epoxide opening (acid)', nameHtml: 'Epoxide opening (acid)',
+    title: 'Opening an epoxide under acid',
+    summary: 'The acid protonates the epoxide O; methanol attacks the more substituted carbon from the back, inverting it, then loses H+.',
+    keywords: ['epoxide', 'oxirane', 'ring opening', 'acid', 'H2SO4', 'methanol', 'more substituted', 'inversion', 'oxonium', 'regioselectivity', 'anti'] },
 ];
 export const mechanismsForUnit = (unitId) => MECHANISMS.filter((m) => m.unit === unitId);
