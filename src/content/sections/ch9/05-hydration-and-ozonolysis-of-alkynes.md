@@ -22,6 +22,12 @@ Reagents: H<sub>2</sub>SO<sub>4</sub> + H<sub>2</sub>O with Hg(OAc)<sub>2</sub> 
 - **Markovnikov:** the OH (then the C=O) ends up on the **more substituted** carbon → a **ketone**.
 - Unlike alkene hydration, alkynes **need** the mercury catalyst.
 
+**Watch the enol become the ketone.** Hydrating propyne gives prop-1-en-2-ol, and acid turns it into acetone:
+
+```widget
+mechanism keto-enol
+```
+
 ## Hydroboration–oxidation (anti-Markovnikov)
 
 Reagents: 1. BH<sub>3</sub>·THF (or a bulky borane) &nbsp;2. NaOH, H<sub>2</sub>O<sub>2</sub>.

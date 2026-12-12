@@ -67,3 +67,9 @@ mechanism hbr-addition
 - Products are racemic.
 
 **Why the switch:** in the radical version the Br atom adds first, and it adds where it leaves behind the more stable radical (on the more substituted carbon). The H comes last.
+
+**Watch it step by step.** The same alkene and HBr, now with a peroxide. Fishhook arrows move one electron each:
+
+```widget
+mechanism peroxide-hbr
+```

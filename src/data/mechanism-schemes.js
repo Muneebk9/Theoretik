@@ -124,6 +124,24 @@ from bs1 b2 30 0.85 "OH"
 bond b2>bs1
 color bs1 blue
 text 0 -1.6 "trans (racemic)" cap`,
+  'peroxide-hbr': `alt: 2-Methylpropene reacts with HBr and a peroxide (ROOR) under light to give 1-bromo-2-methylpropane: Br adds to the CH2 end, the less substituted carbon (anti-Markovnikov).
+at d 0 -0.2
+from d1 d 210
+from d2 d 330
+from dc d 90
+bond d=dc
+tint violet d-dc
+arrow 1.55 0.35 3.45 0.35
+text 2.5 0.8 "HBr" num blue
+text 2.5 -0.1 "ROOR, hν" num
+origin 4.9 0
+at c 0 -0.3
+from m1 c 210
+from m2 c 330
+from ch c 90
+from br ch 30 "Br"
+color br blue
+tint blue ch-br`,
   'acetylide-alkylation': `alt: Propyne reacts with NaNH2 and then bromoethane to give pent-2-yne; the new carbon-carbon bond joins the alkyne to the ethyl group.
 at a1 0 0
 from a2 a1 0
@@ -142,6 +160,22 @@ bond b2#b3
 from b4 b3 0
 from b5 b4 60
 tint blue b3-b4 b4-b5`,
+  'keto-enol': `alt: The enol prop-1-en-2-ol, with OH on the carbon of a C=C, rearranges with acid to propanone (acetone), a ketone.
+at e 0 0
+from em e 210
+from ec e 330
+bond e=ec
+from eo e 90 "OH"
+tint violet e-ec
+arrow 1.4 0.3 3.2 0.3
+text 2.3 0.75 "H_{3}O^{+}" num blue
+origin 4.6 0
+at k 0 0
+from km k 210
+from kc k 330
+from ko k 90 "O"
+bond k=ko
+tint violet k-ko`,
   'nabh4-reduction': `alt: Butan-2-one reacts with NaBH4 in methanol to give butan-2-ol as a racemic mixture; the new H is on the former carbonyl carbon.
 at a1 0 0
 from a2 a1 30
@@ -177,6 +211,25 @@ from b3 b2 330
 from bo b2 90 "OH"
 from b4 b2 30
 tint blue b2-b4`,
+  williamson: `alt: Butan-2-ol reacts with NaH and then bromoethane to give 2-ethoxybutane: the alcohol oxygen ends up bonded to the ethyl group.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from ao a2 90 "OH"
+arrow 2.9 0.3 5.5 0.3
+text 4.2 0.75 "1. NaH" num
+text 4.2 -0.1 "2. CH_{3}CH_{2}Br" num blue
+origin 6.0 0
+at p1 0 0
+from p2 p1 30
+from p3 p2 330
+from p4 p3 30
+from po p2 90 "O"
+from pe1 po 30
+from pe2 pe1 330
+color pe1 blue
+tint blue po-pe1`,
   'epoxide-opening': `alt: 2-Ethyloxirane reacts with sodium methoxide and then water to give 1-methoxybutan-2-ol; the methoxy group adds to the less hindered CH2 carbon.
 at e2 0 0
 at e3 1 0
@@ -214,6 +267,19 @@ from n2 n 210 0.9
 from n3 n 330 0.9
 from nb n 270 0.9 "Br"
 color nb blue`,
+  'nbs-allylic': `alt: Cyclohexene reacts with NBS and light to give 3-bromocyclohexene: Br replaces an H on the carbon next to the double bond.
+ring a 0 0 6 90
+bond a1=a2
+tint violet a1-a2
+arrow 1.85 0.35 3.85 0.35
+text 2.85 0.8 "NBS" num blue
+text 2.85 -0.1 "hν" num
+origin 5.7 0
+ring b 0 0 6 90
+bond b1=b2
+from bb b3 330 "Br"
+color bb blue
+tint blue b3-bb`,
   'epoxide-opening-acid': `alt: 2-Ethyl-2-methyloxirane reacts with methanol and sulfuric acid to give 2-methoxy-2-methylbutan-1-ol; the methoxy group adds to the more substituted carbon.
 at e2 0 0
 at e3 1 0
