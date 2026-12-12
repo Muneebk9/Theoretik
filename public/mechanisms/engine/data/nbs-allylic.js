@@ -49,7 +49,8 @@ var atoms={C1:{el:'C',label:''},C2:{el:'C',label:''},C3:{el:'C',label:''},C4:{el
   Hf:{el:'H'},Hk:{el:'H',skel:false},h1:{el:'H',skel:false},h2:{el:'H',skel:false},Ba:{el:'Br'},Bc:{el:'Br'},Bd:{el:'Br'}};
 Object.keys(ringH).forEach(function(h){atoms[h]={el:'H',skel:false};});
 function bonds(o){ /* o: {C12, C23, CH, HBr, BrBr, CBr} */
-  var b=[['C1','C2',o.C12],['C2','C3',o.C23],['C3','C4',1],['C4','C5',1],['C5','C6',1],['C6','C1',1],
+  var IN={inner:[0,0,0]};
+  var b=[['C1','C2',o.C12,IN],['C2','C3',o.C23,IN],['C3','C4',1],['C4','C5',1],['C5','C6',1],['C6','C1',1],
          ['C3','Hf',o.CH,{stereo:1}],['C3','Hk',1],['C1','h1',1],['C2','h2',1],['Ba','Hf',o.HBr],['Bc','Bd',o.BrBr],['C1','Bc',o.CBr,{stereo:1}]];
   Object.keys(ringH).forEach(function(h){b.push(['C'+h.charAt(1),h,1]);});
   return b;}

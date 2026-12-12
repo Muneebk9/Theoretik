@@ -304,4 +304,64 @@ from f1 f2 180
 from f0 f1 240
 color fx blue
 tint blue f2-fx fx-fm`,
+  'eas-bromination': `alt: Benzene reacts with bromine and iron tribromide to give bromobenzene: Br replaces one H on the ring.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+arrow 1.85 0.35 3.85 0.35
+text 2.85 0.8 "Br_{2}" num blue
+text 2.85 -0.1 "FeBr_{3}" num
+origin 5.7 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bb b2 30 "Br"
+color bb blue
+tint blue b2-bb`,
+  'fc-acylation': `alt: Benzene reacts with acetyl chloride and aluminum chloride to give acetophenone: an acetyl group (C=O with a methyl) replaces one H on the ring.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+arrow 1.85 0.35 4.15 0.35
+text 3.0 0.8 "CH_{3}COCl" num blue
+text 3.0 -0.1 "AlCl_{3}" num
+origin 6.0 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bc b2 30
+from bo bc 90 "O"
+bond bc=bo
+from bm bc 330
+color bo blue
+tint blue b2-bc`,
+  saponification: `alt: Ethyl butanoate reacts with sodium hydroxide and water, then acid, to give butanoic acid: the OCH2CH3 group of the ester is replaced by OH, releasing ethanol.
+at c1 0 0
+from c2 c1 30
+from c3 c2 330
+from c4 c3 30
+from co c4 90 "O"
+bond c4=co
+from oe c4 330 "O"
+from e1 oe 30
+from e2 e1 330
+color oe red
+tint red c4-oe
+arrow 4.6 0.3 7.6 0.3
+text 6.1 0.75 "1. NaOH, H_{2}O" num blue
+text 6.1 -0.1 "2. H_{3}O^{+}" num
+origin 8.1 0
+at d1 0 0
+from d2 d1 30
+from d3 d2 330
+from d4 d3 30
+from do d4 90 "O"
+bond d4=do
+from dh d4 330 "OH"
+color dh blue
+tint blue d4-dh`,
 };
