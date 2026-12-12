@@ -181,6 +181,7 @@ function mount(M){
   function trimmed(a,b,ra,rb){var d=Math.hypot(b.x-a.x,b.y-a.y)||1,ux=(b.x-a.x)/d,uy=(b.y-a.y)/d;
     return {x1:a.x+ux*ra,y1:a.y+uy*ra,x2:b.x-ux*rb,y2:b.y-uy*rb,ux:ux,uy:uy,len:d-ra-rb};}
   function line(s,w,col,extra){return '<line x1="'+f(s.x1)+'" y1="'+f(s.y1)+'" x2="'+f(s.x2)+'" y2="'+f(s.y2)+'" stroke="'+(col||NAVY)+'" stroke-width="'+f((w||LW)*k)+'" stroke-linecap="round"'+(extra||'')+'/>';}
+  function radDot(c,col,o){var r=Math.max(1.6,0.8*LW)*k*1.15;return '<circle cx="'+f(c.x)+'" cy="'+f(c.y)+'" r="'+f(r)+'" fill="'+col+'" opacity="'+op(o)+'"/>';}
   function lpDots(c,a,col,o){var sp=0.13*FS*k,r=Math.max(1.6,0.8*LW)*k,px=-Math.sin(a)*sp,py=Math.cos(a)*sp;
     return '<g opacity="'+op(o)+'"><circle cx="'+f(c.x+px)+'" cy="'+f(c.y+py)+'" r="'+f(r)+'" fill="'+col+'"/><circle cx="'+f(c.x-px)+'" cy="'+f(c.y-py)+'" r="'+f(r)+'" fill="'+col+'"/></g>';}
   var CR=0.22;   /* charge circle radius, fraction of FS */
@@ -201,26 +202,28 @@ function mount(M){
   function lonePairs(F){
     var res={}, A=F.A, B=F.B;
     ids.forEach(function(id){
-      var na=(A.lp&&A.lp[id])||0, nb=(B.lp&&B.lp[id])||0; if(!na&&!nb) return;
+      var na=(A.lp&&A.lp[id])||0, nb=(B.lp&&B.lp[id])||0, ra=(A.rad&&A.rad[id])||0, rb=(B.rad&&B.rad[id])||0; if(!na&&!nb&&!ra&&!rb) return;
       var p=F.P[id], occ=[], pref=[];
       BLIST.forEach(function(b){if(b.a!==id&&b.b!==id)return;var o=order(b,F);if(o<0.05)return;occ.push(ang(p,F.P[b.a===id?b.b:b.a]));});
-      var common=Math.min(na,nb), extra=Math.abs(na-nb);
-      /* the reacting pair: the arrow source in A (leaving), or the partner of a breaking bond (arriving) */
+      /* the reacting pair: the arrow source in A (leaving), or the partner of a breaking bond (arriving).
+         Lone pairs ('lp') and single electrons of a radical ('rad', drawn as one dot) are handled the same way. */
       var pairs=[];
-      if(na>nb){var tgt=null;(A.arrows||[]).forEach(function(ar){if(ar.from==='lp:'+id)tgt=ar.to.split(':')[1];});
-        for(var x=0;x<extra;x++)pairs.push({o:1-F.e,toward:x===0?tgt:null,react:true});}
-      if(nb>na){var src=null;BLIST.forEach(function(b){if((b.a===id||b.b===id)&&b.ord[F.i+1]<b.ord[F.i])src=b.a===id?b.b:b.a;});
-        for(var y=0;y<extra;y++)pairs.push({o:F.e,toward:y===0?src:null,arrive:true});}
-      /* an arrow that starts from this atom's lone pair at the current arrow state */
-      var arrowT=null; (A.arrows||[]).forEach(function(ar){if(ar.from==='lp:'+id)arrowT=ar.to.split(':')[1];});
-      for(var c=0;c<common;c++)pairs.push({o:1,toward:(c===0&&arrowT&&na===nb)?arrowT:null,react:(c===0&&arrowT&&na===nb)});
+      function add(kind,n0,n1){var common=Math.min(n0,n1), extra=Math.abs(n0-n1), single=kind==='rad';
+        if(n0>n1){var tgt=null;(A.arrows||[]).forEach(function(ar){if(ar.from===kind+':'+id)tgt=ar.to.split(':')[1];});
+          for(var x=0;x<extra;x++)pairs.push({o:1-F.e,toward:x===0?tgt:null,react:true,single:single});}
+        if(n1>n0){var src=null;BLIST.forEach(function(b){if((b.a===id||b.b===id)&&b.ord[F.i+1]<b.ord[F.i])src=b.a===id?b.b:b.a;});
+          for(var y=0;y<extra;y++)pairs.push({o:F.e,toward:y===0?src:null,arrive:true,single:single});}
+        /* an arrow that starts from these electrons at the current arrow state */
+        var arrowT=null; (A.arrows||[]).forEach(function(ar){if(ar.from===kind+':'+id)arrowT=ar.to.split(':')[1];});
+        for(var c=0;c<common;c++)pairs.push({o:1,toward:(c===0&&arrowT&&n0===n1)?arrowT:null,react:(c===0&&arrowT&&n0===n1),single:single});}
+      add('rad',ra,rb); add('lp',na,nb);
       var placed=[];
       pairs.forEach(function(q){if(q.toward&&F.P[q.toward]){q.a=ang(p,F.P[q.toward]);
         /* if the partner sits on a bond line, nudge off it */
         occ.forEach(function(o){if(angDiff(q.a,o)<0.35)q.a=o+(q.a>=o?0.45:-0.45);});
         placed.push(q.a);}});
       pairs.forEach(function(q){if(q.a===undefined){q.a=freeAngle(occ.concat(placed));placed.push(q.a);}});
-      pairs.forEach(function(q){q.c=off(p,q.a,rimPx(id,q.a));});
+      pairs.forEach(function(q){q.c=off(p,q.a,rimPx(id,q.a)+(q.single&&!opt.model&&!labelW(id)?0.22*FS*k:0));});   /* a lone electron on an unlabelled carbon sits clear of the vertex */
       res[id]={pairs:pairs,occ:occ.concat(placed)};
     });
     return res;
@@ -229,8 +232,8 @@ function mount(M){
   /* ---------- curved arrows ---------- */
   function endpoint(spec,F,LP,isHead,other){
     var kind=spec.split(':')[0],ref=spec.split(':')[1];
-    if(kind==='lp'){var L=LP[ref],q=null;if(L)L.pairs.forEach(function(p){if(p.react&&!q)q=p;});
-      if(!q&&L)q=L.pairs[0]; if(!q)return {p:F.P[ref]}; return {p:off(F.P[ref],q.a,rimPx(ref,q.a)+0.3*FS*k),a:q.a};}
+    if(kind==='lp'||kind==='rad'){var L=LP[ref],q=null,single=kind==='rad';if(L)L.pairs.forEach(function(p){if(p.react&&!!p.single===single&&!q)q=p;});
+      if(!q&&L)L.pairs.forEach(function(p){if(!!p.single===single&&!q)q=p;}); if(!q)return {p:F.P[ref]}; return {p:off(F.P[ref],q.a,rimPx(ref,q.a)+0.3*FS*k),a:q.a};}
     if(kind==='bond'){var ab=ref.split('-'),a=F.P[ab[0]],b=F.P[ab[1]];return {p:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},bond:[a,b]};}
     return {p:F.P[ref],atom:ref};
   }
@@ -245,13 +248,17 @@ function mount(M){
     var P3={x:T.x-tx/tl*stop,y:T.y-ty/tl*stop};
     return [P0,P1,P2,P3];
   }
-  function bez(A,prog,title){
+  function bez(A,prog,title,fish){
     if(prog<=0.01)return '';
     var P2=A[2],P3=A[3],tx=P3.x-P2.x,ty=P3.y-P2.y,tl=Math.hypot(tx,ty)||1;tx/=tl;ty/=tl;
     var aw=0.9*LW*k,E={x:P3.x-tx*3*aw,y:P3.y-ty*3*aw};
     var d='M'+f(A[0].x)+' '+f(A[0].y)+' C'+f(A[1].x)+' '+f(A[1].y)+' '+f(P2.x)+' '+f(P2.y)+' '+f(E.x)+' '+f(E.y);
     var out='<g class="arrow"><title>'+(title||'')+'</title><path d="'+d+'" pathLength="1" fill="none" stroke="'+VIOLET+'" stroke-width="'+f(aw)+'" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="'+f((1-prog)*1000)/1000+'"/>';
-    if(prog>.9){var nx=-ty,ny=tx;out+='<polygon opacity="'+op((prog-.9)/.1)+'" points="'+f(P3.x)+','+f(P3.y)+' '+f(P3.x-tx*4.8*aw+nx*2.2*aw)+','+f(P3.y-ty*4.8*aw+ny*2.2*aw)+' '+f(P3.x-tx*3.5*aw)+','+f(P3.y-ty*3.5*aw)+' '+f(P3.x-tx*4.8*aw-nx*2.2*aw)+','+f(P3.y-ty*4.8*aw-ny*2.2*aw)+'" fill="'+VIOLET+'"/>';}
+    if(prog>.9){var nx=-ty,ny=tx;
+      if(fish){   /* fishhook: one barb only, for a single electron; the barb sits on the outside of the curve */
+        var cx=(A[1].x+A[2].x)/2-P3.x,cy=(A[1].y+A[2].y)/2-P3.y,sd=(cx*nx+cy*ny)>0?1:-1;
+        out+='<polygon opacity="'+op((prog-.9)/.1)+'" points="'+f(P3.x)+','+f(P3.y)+' '+f(P3.x-tx*5*aw+nx*sd*2.6*aw)+','+f(P3.y-ty*5*aw+ny*sd*2.6*aw)+' '+f(P3.x-tx*3.4*aw)+','+f(P3.y-ty*3.4*aw)+'" fill="'+VIOLET+'"/>';}
+      else out+='<polygon opacity="'+op((prog-.9)/.1)+'" points="'+f(P3.x)+','+f(P3.y)+' '+f(P3.x-tx*4.8*aw+nx*2.2*aw)+','+f(P3.y-ty*4.8*aw+ny*2.2*aw)+' '+f(P3.x-tx*3.5*aw)+','+f(P3.y-ty*3.5*aw)+' '+f(P3.x-tx*4.8*aw-nx*2.2*aw)+','+f(P3.y-ty*4.8*aw-ny*2.2*aw)+'" fill="'+VIOLET+'"/>';}
     return out+'</g>';
   }
   function bpt(A,u){var v=1-u;return {x:v*v*v*A[0].x+3*v*v*u*A[1].x+3*v*u*u*A[2].x+u*u*u*A[3].x,y:v*v*v*A[0].y+3*v*v*u*A[1].y+3*v*u*u*A[2].y+u*u*u*A[3].y};}
@@ -380,10 +387,12 @@ function mount(M){
     }
     /* lone pairs */
     var lpHot=[];
-    if(opt.lp||opt.prac)for(var id in LP){(function(id){if(F.vis[id]<=0.02)return;LP[id].pairs.forEach(function(q){
+    for(var id in LP){(function(id){if(F.vis[id]<=0.02)return;LP[id].pairs.forEach(function(q){
       var hl=q.react&&hlOK&&(F.A.arrows||[]).length&&!(F.A===F.B);
-      if(opt.lp)out+=lpDots(q.c,q.a,(q.react&&hlOK&&(F.A.arrows||[]).length)?VIOLET:NAVY,q.o*F.vis[id]);
-      if(q.o>0.5)lpHot.push({id:id,c:q.c});});})(id);}
+      var qc=(q.react&&hlOK&&(F.A.arrows||[]).length)?VIOLET:NAVY;
+      if(q.single)out+=radDot(q.c,qc,q.o*F.vis[id]);   /* unpaired electrons are always drawn */
+      else if(opt.lp)out+=lpDots(q.c,q.a,qc,q.o*F.vis[id]);
+      if(q.o>0.5&&(opt.lp||opt.prac||q.single))lpHot.push({id:(q.single?'rad:':'lp:')+id,c:q.c});});})(id);}
     /* formal charges */
     function chargePos(id,biasDeg){var L=LP[id],occ=L?L.occ.slice():[];
       if(!L)BLIST.forEach(function(b){if((b.a===id||b.b===id)&&order(b,F)>0.05)occ.push(ang(P[id],P[b.a===id?b.b:b.a]));});
@@ -409,23 +418,23 @@ function mount(M){
         var show=!opt.prac||(solved[F.i]&&solved[F.i][ai]);
         if(!show)return;
         var A=arrowPath(ar,F,LP);
-        out+=bez(A,fade,ar.title);
+        out+=bez(A,fade,ar.title,ar.fish);
         var fl=clamp(F.u/0.75,0,1);
         if(fl>0.001&&fl<0.999){var fo=Math.sin(fl*Math.PI),q=bpt(A,ease(fl)),q2=bpt(A,Math.max(0,ease(fl)-0.045));
-          out+='<g opacity="'+op(fo)+'"><circle cx="'+f(q.x)+'" cy="'+f(q.y)+'" r="'+f(9*k)+'" fill="url(#eDot)"/><circle cx="'+f(q2.x)+'" cy="'+f(q2.y)+'" r="'+f(9*k)+'" fill="url(#eDot)"/></g>';}
+          out+='<g opacity="'+op(fo)+'"><circle cx="'+f(q.x)+'" cy="'+f(q.y)+'" r="'+f(9*k)+'" fill="url(#eDot)"/>'+(ar.fish?'':'<circle cx="'+f(q2.x)+'" cy="'+f(q2.y)+'" r="'+f(9*k)+'" fill="url(#eDot)"/>')+'</g>';}
       });
     }
     /* arrows also draw IN while approaching an arrow state from the previous one */
     if(F.B.arrows&&F.B.arrows.length&&F.B!==F.A&&!opt.prac){
       F.B.arrows.forEach(function(ar,ai){var Fb=frame(F.i+1);if(opt.model)adjustH(Fb);var LPb=lonePairs(Fb);var A=arrowPath(ar,F,LPb);
-        out+=bez(A,clamp((F.u-0.35-ai*0.12)/0.5,0,1),ar.title);});
+        out+=bez(A,clamp((F.u-0.35-ai*0.12)/0.5,0,1),ar.title,ar.fish);});
     }
 
     /* practice hotspots */
     var practiceLive=opt.prac&&atState&&!playing&&(M.states[si].arrows||[]).length&&!arrowStateSolved(si);
     if(practiceLive){
       var hs=[];
-      lpHot.forEach(function(h){hs.push(['lp:'+h.id,h.c,9]);});
+      lpHot.forEach(function(h){hs.push([h.id,h.c,9]);});
       BLIST.forEach(function(b){if(order(b,F)<0.5)return;if(!opt.model&&(M.atoms[b.a].skel===false||M.atoms[b.b].skel===false))return;
         hs.push(['bond:'+b.a+'-'+b.b,{x:(P[b.a].x+P[b.b].x)/2,y:(P[b.a].y+P[b.b].y)/2},9]);});
       ids.forEach(function(id){if(F.vis[id]<0.5||(!opt.model&&M.atoms[id].skel===false))return;hs.push(['atom:'+id,P[id],(opt.model?ELEMENTS[M.atoms[id].el].r*S/k:labelW(id)?labelW(id)+3:0.3*FS)]);});
@@ -547,7 +556,7 @@ function mount(M){
   $('resetView').addEventListener('click',function(){view.yaw=M.view.yaw;view.pitch=M.view.pitch;render();});
 
   /* practice: source → sink */
-  function isElectrons(h){return h.indexOf('lp:')===0||h.indexOf('bond:')===0;}
+  function isElectrons(h){return h.indexOf('lp:')===0||h.indexOf('rad:')===0||h.indexOf('bond:')===0;}
   function sameBond(a,b){if(a.indexOf('bond:')!==0||b.indexOf('bond:')!==0)return a===b;var x=a.slice(5).split('-'),y=b.slice(5).split('-');return bkey(x[0],x[1])===bkey(y[0],y[1]);}
   function judge(src,dst){
     var s=stateIdx(),ars=M.states[s].arrows||[];
@@ -563,7 +572,7 @@ function mount(M){
   }
   stage.addEventListener('click',function(e){
     if(dragMoved)return;var h=e.target.getAttribute&&e.target.getAttribute('data-hot');if(!h)return;
-    if(!sel){if(!isElectrons(h)){say('Arrows start at electrons, a lone pair or a bond, not at an atom.',true);return;}
+    if(!sel){if(!isElectrons(h)){say('Arrows start at electrons: a lone pair, an unpaired electron or a bond, not at an atom.',true);return;}
       sel=h;say('Now click where those electrons go.');render();return;}
     var src=sel;sel=null;if(src===h){say('');render();return;}
     var r=judge(src,h),s=stateIdx(),n=(M.states[s].arrows||[]).length,done=0;for(var i=0;i<n;i++)if(solved[s]&&solved[s][i])done++;

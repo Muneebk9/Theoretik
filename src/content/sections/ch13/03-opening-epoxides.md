@@ -158,6 +158,12 @@ origin 0 0
 text 11.4 -4.6 "2-methylbutane-1,2-diol" start
 ```
 
+**Watch it step by step.** Methanol opens 2-ethyl-2-methyloxirane under acid, at the more substituted carbon:
+
+```widget
+mechanism epoxide-opening-acid
+```
+
 ## Side by side
 
 | Conditions | Nucleophile | Attacks | Why |
