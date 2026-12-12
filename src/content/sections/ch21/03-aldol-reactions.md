@@ -50,6 +50,12 @@ origin 0 0
 text 9.2 -2.6 "β-hydroxy aldehyde (aldol)" cap
 ```
 
+**Watch it step by step.** Hydroxide makes the enolate, which attacks a second butanal:
+
+```widget
+mechanism aldol-addition
+```
+
 ## Aldol condensation
 
 - Same reaction **with heat** (NaOH, H<sub>2</sub>O, Δ). **Not reversible.**

@@ -120,6 +120,12 @@ text 9.0 -1.6 "methyl benzoate" cap
 text 12.0 0.1 "+ H_{2}O" bold start
 ```
 
+**Watch it step by step.** Fischer esterification is six steps, all reversible: protonate, add, deprotonate, protonate, eliminate, deprotonate. Follow the one methanol that carries every proton.
+
+```widget
+mechanism fischer-esterification
+```
+
 ## Reactions with mild nucleophiles
 
 | Reagents | Product | Name |

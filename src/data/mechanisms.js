@@ -84,5 +84,13 @@ export const MECHANISMS = [
     title: 'Saponification: basic ester hydrolysis',
     summary: 'Hydroxide adds to the ester C=O, ethoxide is pushed out, the acid is deprotonated (irreversible), and an acid workup gives the carboxylic acid.',
     keywords: ['saponification', 'ester', 'hydrolysis', 'NaOH', 'nucleophilic acyl substitution', 'addition-elimination', 'tetrahedral intermediate', 'carboxylate', 'workup', 'carboxylic acid', 'acid derivative'] },
+  { slug: 'aldol-addition', data: 'aldol-addition', unit: 'ch21', name: 'Aldol addition', nameHtml: 'Aldol addition',
+    title: 'Aldol addition (base)',
+    summary: 'Hydroxide makes a little enolate; its α-carbon attacks a second aldehyde’s C=O, and the alkoxide takes H from water: a β-hydroxy aldehyde.',
+    keywords: ['aldol', 'enolate', 'alpha carbon', 'NaOH', 'C-C bond', 'beta-hydroxy aldehyde', 'retro-aldol', 'condensation', 'carbonyl', 'nucleophilic addition', 'butanal'] },
+  { slug: 'fischer-esterification', data: 'fischer-esterification', unit: 'ch20', name: 'Fischer esterification', nameHtml: 'Fischer esterification',
+    title: 'Fischer esterification',
+    summary: 'Six acid-catalyzed steps: protonate the C=O, add methanol, shuttle a proton, turn an OH into water, lose water, deprotonate.',
+    keywords: ['Fischer esterification', 'ester', 'carboxylic acid', 'methanol', 'H2SO4', 'acid catalysis', 'tetrahedral intermediate', 'proton transfer', 'equilibrium', 'Le Chatelier', 'PADPED', 'nucleophilic acyl substitution'] },
 ];
 export const mechanismsForUnit = (unitId) => MECHANISMS.filter((m) => m.unit === unitId);
