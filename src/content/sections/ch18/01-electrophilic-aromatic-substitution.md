@@ -52,6 +52,12 @@ text 11.2 -1.6 "substituted arene" cap
 
 - Benzene is a weak nucleophile, so **strong electrophiles** are required. Each reaction below is really a recipe for making a strong E<sup>+</sup>.
 
+**Watch it step by step.** Bromination with FeBr<sub>3</sub>, including the three resonance forms of the arenium ion:
+
+```widget
+mechanism eas-bromination
+```
+
 ## The reactions
 
 | Reaction | Reagents | Electrophile | New group is a… |

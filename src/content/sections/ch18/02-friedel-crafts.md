@@ -74,6 +74,12 @@ text 11.0 -4.7 "hydride shift" num start
 - **No rearrangements** (the acylium ion is resonance-stabilized).
 - The acyl group is a **moderate deactivator (EWG)**, a **meta** director, so the product is *less* reactive: **no polyacylation**.
 
+**Watch it step by step.** AlCl<sub>3</sub> turns acetyl chloride into the acylium ion, and benzene attacks it:
+
+```widget
+mechanism fc-acylation
+```
+
 ## Clemmensen reduction
 
 - **Zn(Hg) (zinc amalgam), HCl, heat** reduces an **aryl ketone's C=O all the way to CH<sub>2</sub>**.

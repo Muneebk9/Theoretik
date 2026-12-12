@@ -192,6 +192,12 @@ origin 0 0
 text 14.4 -2.5 "saponification" start
 ```
 
+**Watch it step by step.** Saponification is addition, then elimination, then a proton transfer that can't reverse. The acid only appears after the H<sub>3</sub>O<sup>+</sup> workup:
+
+```widget
+mechanism saponification
+```
+
 ## Reactions with hydrides and organometallics
 
 - **DIBAL and LiAl(OR)<sub>3</sub>H are different.** DIBAL is **more reactive** and reduces **esters to aldehydes**. **LiAl(Ot-Bu)<sub>3</sub>H does not react with esters**, only with acyl chlorides and anhydrides.

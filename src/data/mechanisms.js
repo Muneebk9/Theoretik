@@ -72,5 +72,17 @@ export const MECHANISMS = [
     title: 'Opening an epoxide under acid',
     summary: 'The acid protonates the epoxide O; methanol attacks the more substituted carbon from the back, inverting it, then loses H+.',
     keywords: ['epoxide', 'oxirane', 'ring opening', 'acid', 'H2SO4', 'methanol', 'more substituted', 'inversion', 'oxonium', 'regioselectivity', 'anti'] },
+  { slug: 'eas-bromination', data: 'eas-bromination', unit: 'ch18', name: 'EAS bromination', nameHtml: 'EAS bromination',
+    title: 'Electrophilic aromatic substitution: bromination',
+    summary: 'FeBr3 activates Br2; the ring attacks to give the arenium ion, whose + charge sits ortho and para, then loses H+ to restore aromaticity.',
+    keywords: ['EAS', 'electrophilic aromatic substitution', 'benzene', 'aromatic', 'bromination', 'halogenation', 'FeBr3', 'Lewis acid', 'arenium ion', 'sigma complex', 'resonance'] },
+  { slug: 'fc-acylation', data: 'fc-acylation', unit: 'ch18', name: 'Friedel–Crafts acylation', nameHtml: 'Friedel–Crafts acylation',
+    title: 'Friedel–Crafts acylation',
+    summary: 'AlCl3 pulls Cl off the acid chloride to make the acylium ion; the ring attacks it, then loses H+ to give an aryl ketone.',
+    keywords: ['Friedel-Crafts', 'acylation', 'acylium ion', 'AlCl3', 'Lewis acid', 'acid chloride', 'EAS', 'aryl ketone', 'acetophenone', 'arenium ion', 'no rearrangement'] },
+  { slug: 'saponification', data: 'saponification', unit: 'ch20', name: 'Saponification', nameHtml: 'Saponification',
+    title: 'Saponification: basic ester hydrolysis',
+    summary: 'Hydroxide adds to the ester C=O, ethoxide is pushed out, the acid is deprotonated (irreversible), and an acid workup gives the carboxylic acid.',
+    keywords: ['saponification', 'ester', 'hydrolysis', 'NaOH', 'nucleophilic acyl substitution', 'addition-elimination', 'tetrahedral intermediate', 'carboxylate', 'workup', 'carboxylic acid', 'acid derivative'] },
 ];
 export const mechanismsForUnit = (unitId) => MECHANISMS.filter((m) => m.unit === unitId);
