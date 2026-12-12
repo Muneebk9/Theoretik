@@ -124,4 +124,79 @@ from bs1 b2 30 0.85 "OH"
 bond b2>bs1
 color bs1 blue
 text 0 -1.6 "trans (racemic)" cap`,
+  'acetylide-alkylation': `alt: Propyne reacts with NaNH2 and then bromoethane to give pent-2-yne; the new carbon-carbon bond joins the alkyne to the ethyl group.
+at a1 0 0
+from a2 a1 0
+from a3 a2 0
+bond a2#a3
+from ah a3 0 0.85 "H"
+color ah orange
+arrow 3.3 0 5.6 0
+text 4.45 0.45 "1. NaNH_{2}" num orange
+text 4.45 -0.4 "2. CH_{3}CH_{2}Br" num blue
+origin 6.2 0
+at b1 0 0
+from b2 b1 0
+from b3 b2 0
+bond b2#b3
+from b4 b3 0
+from b5 b4 60
+tint blue b3-b4 b4-b5`,
+  'nabh4-reduction': `alt: Butan-2-one reacts with NaBH4 in methanol to give butan-2-ol as a racemic mixture; the new H is on the former carbonyl carbon.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from ao a2 90 "O"
+bond a2=ao
+arrow 3.0 0.3 5.0 0.3
+text 4.0 0.75 "NaBH_{4}" num blue
+text 4.0 -0.15 "CH_{3}OH" num
+origin 5.6 0
+at b1 0 0
+from b2 b1 30
+from b3 b2 330
+from b4 b3 30
+from bo b2 90 "OH"
+from bh b2 150 0.85 "H"
+color bh blue
+text 1.3 -1.1 "racemic" cap`,
+  'grignard-addition': `alt: Propanone reacts with methylmagnesium bromide and then water to give 2-methylpropan-2-ol; the new methyl group sits on the former carbonyl carbon.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from ao a2 90 "O"
+bond a2=ao
+arrow 2.3 0.3 4.6 0.3
+text 3.45 0.75 "1. CH_{3}MgBr" num blue
+text 3.45 -0.15 "2. H_{2}O" num
+origin 5.2 0
+at b1 0 0
+from b2 b1 30
+from b3 b2 330
+from bo b2 90 "OH"
+from b4 b2 30
+tint blue b2-b4`,
+  'epoxide-opening': `alt: 2-Ethyloxirane reacts with sodium methoxide and then water to give 1-methoxybutan-2-ol; the methoxy group adds to the less hindered CH2 carbon.
+at e2 0 0
+at e3 1 0
+at eo 0.5 0.87 "O"
+bond e2-e3
+bond e2-eo
+bond e3-eo
+from e1 e2 210
+from e0 e1 150
+arrow 1.9 0.3 4.1 0.3
+text 3.0 0.75 "1. NaOCH_{3}" num blue
+text 3.0 -0.15 "2. H_{2}O" num
+origin 5.6 0
+at f2 0 0
+from f3 f2 330
+from fo f3 30 "O"
+from fm fo 330
+from f1 f2 210
+from f0 f1 150
+from fh f2 90 0.85 "OH"
+color fo blue
+tint blue f3-fo fo-fm`,
 };

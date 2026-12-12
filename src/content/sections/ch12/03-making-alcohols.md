@@ -201,6 +201,12 @@ text 2.2 -8.0 "methyl pentanoate (ester)" cap
 
 - Esters and acids give **1° alcohols** with LAH. Amides give amines, not alcohols.
 
+**Watch it step by step.** NaBH<sub>4</sub> reduces butan-2-one: hydride adds to the C=O carbon, then methanol protonates the alkoxide:
+
+```widget
+mechanism nabh4-reduction
+```
+
 ## Which reagent touches what
 
 - **H<sub>2</sub> at low pressure** reduces only the C=C.
