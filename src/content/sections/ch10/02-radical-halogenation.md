@@ -148,11 +148,21 @@ origin 0 0
 text 0 -1.5 "NBS (N-bromosuccinimide)" cap
 ```
 
+**Watch it step by step.** Br• takes an allylic H from cyclohexene, the allylic radical shares its electron between two carbons, and it takes Br from Br<sub>2</sub>:
+
+```widget
+mechanism nbs-allylic
+```
+
 ## Radical HBr addition (review)
 
 HBr + ROOR with hν or heat adds **anti-Markovnikov** through a radical, with **no rearrangements**.
 
 Only HBr works: with HCl and HI one of the two propagation steps is too slow or uphill, so the chain stops.
+
+```widget
+mechanism peroxide-hbr
+```
 
 | Substrate | Product |
 |---|---|

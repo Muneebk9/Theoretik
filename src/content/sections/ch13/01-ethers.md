@@ -94,6 +94,12 @@ text 12.9 -1.0 "2-ethoxybutane" cap
 - It's S<sub>N</sub>2, so use a **methyl or 1° halide**. A 2° or 3° halide with a strong base like RO⁻ mostly gives E2.
 - To make an unsymmetrical ether, put the more crowded group on the **alkoxide** and the less crowded one on the **halide**.
 
+**Watch it step by step.** NaH turns butan-2-ol into its alkoxide, which then does S<sub>N</sub>2 on bromoethane:
+
+```widget
+mechanism williamson
+```
+
 ## From alkenes, with an alcohol as solvent
 
 Same reactions as hydration (Ch 8), but the alcohol plays the part of water, so an **OR** adds instead of an OH. Both are **Markovnikov**.
