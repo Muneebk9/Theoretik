@@ -422,6 +422,31 @@ from b2o b1 320 "O"
 from b2m b2o 0
 color b1o b2o blue
 tint blue b1-b1o b1-b2o`,
+  claisen: `alt: Two molecules of ethyl acetate react with sodium ethoxide, then acid, to give ethyl acetoacetate: the alpha carbon of one ester bonds to the carbonyl carbon of the other, which loses its ethoxy group.
+at a1 0 0
+from a2 a1 30
+from ao a2 90 "O"
+bond a2=ao
+from ae a2 330 "O"
+from a3 ae 30
+from a4 a3 330
+text 1.4 -1.3 "2 ×" num
+arrow 3.9 0.35 6.1 0.35
+text 5.0 0.8 "1. NaOEt" num blue
+text 5.0 -0.1 "2. H_{3}O^{+}" num
+origin 6.9 0
+at b1 0 0
+from b2 b1 30
+from bo b2 90 "O"
+bond b2=bo
+from b3 b2 330
+from b4 b3 30
+from bp b4 90 "O"
+bond b4=bp
+from be b4 330 "O"
+from b5 be 30
+from b6 b5 330
+tint blue b2-b3 b3-b4`,
   saponification: `alt: Ethyl butanoate reacts with sodium hydroxide and water, then acid, to give butanoic acid: the OCH2CH3 group of the ester is replaced by OH, releasing ethanol.
 at c1 0 0
 from c2 c1 30

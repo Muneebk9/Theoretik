@@ -53,6 +53,12 @@ origin 0 0
 text 11.0 -1.9 "a β-keto ester" cap
 ```
 
+**Watch it step by step.** Shown with ethyl acetate, the classic example; ethyl propanoate goes the same way:
+
+```widget
+mechanism claisen
+```
+
 ## Crossed Claisen
 
 - **Two different esters**: one **with α-H** (nucleophile), one **without** (electrophile; R = Ph, H or t-butyl).
