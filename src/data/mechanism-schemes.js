@@ -485,6 +485,63 @@ from be b4 330 "O"
 from b5 be 30
 from b6 b5 330
 tint blue b2-b3 b3-b4`,
+  'alpha-bromination': `alt: 2-Methylcyclohexanone with bromine and acid gives 2-bromo-2-methylcyclohexanone: one bromine on the alpha carbon that already carries the methyl.
+ring a 0 0 6 90
+from ao a1 90 "O"
+bond a1=ao
+from am a2 30
+mark a2
+arrow 1.9 0.1 4.4 0.1
+text 3.15 0.55 "Br_{2}" num blue
+text 3.15 -0.35 "H_{3}O^{+}" num
+origin 6.2 0
+ring b 0 0 6 90
+from bo b1 90 "O"
+bond b1=bo
+from bm b2 30
+from bb b2 330 "Br"
+color bb blue
+tint blue b2-bb`,
+  'lda-alkylation': `alt: 2-Methylcyclohexanone with LDA at minus 78 degrees, then bromoethane, gives 2-ethyl-6-methylcyclohexanone: the ethyl goes on the less substituted alpha carbon.
+ring a 0 0 6 90
+from ao a1 90 "O"
+bond a1=ao
+from am a2 30
+mark a6
+arrow 1.9 0.1 4.4 0.1
+text 3.15 0.55 "1. LDA, −78 °C" num blue
+text 3.15 -0.35 "2. CH_{3}CH_{2}Br" num
+origin 6.8 0
+ring b 0 0 6 90
+from bo b1 90 "O"
+bond b1=bo
+from bm b2 30
+from be b6 150
+from bf be 90
+tint blue b6-be be-bf`,
+  decarboxylation: `alt: 3-Oxobutanoic acid, a beta-keto acid, with aqueous acid and heat gives propanone plus carbon dioxide: the CO2H group is replaced by H.
+at a0 0 -0.25
+from a1 a0 30
+from ao a1 90 "O"
+bond a1=ao
+from a2 a1 330
+from a3 a2 30
+from a3o a3 90 "O"
+bond a3=a3o
+from a3h a3 330 "OH"
+color a3o a3h red
+tint red a2-a3
+arrow 4.0 0.1 6.2 0.1
+text 5.1 0.55 "H_{3}O^{+}" num blue
+text 5.1 -0.35 "heat" num
+origin 6.9 0
+at b0 0 -0.25
+from b1 b0 30
+from bo b1 90 "O"
+bond b1=bo
+from b2 b1 330
+tint blue b1-b2
+text 2.6 0.1 "+ CO_{2}" num`,
   'michael-addition': `alt: Diethyl malonate adds to the beta carbon of but-3-en-2-one with sodium ethoxide, then acid, to give diethyl 2-(3-oxobutyl)malonate: the malonate carbon is bonded to the former beta carbon.
 at mc 0 0
 from ma mc 150 "EtO2{C}"

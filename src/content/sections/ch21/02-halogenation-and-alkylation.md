@@ -53,6 +53,12 @@ color cx
 text 11.8 -1.9 "acid: one Br, on the more substituted α-C" start
 ```
 
+**Watch the acid route step by step.** Enol first, then Br<sub>2</sub>:
+
+```widget
+mechanism alpha-bromination
+```
+
 ## Haloform reaction
 
 - **Methyl ketones only** (R–CO–CH<sub>3</sub>).
@@ -180,4 +186,10 @@ from te1 t6 180
 from te2 te1 240
 color te1 te2
 text 11.8 -1.9 "thermodynamic product" start
+```
+
+**Watch the LDA route step by step.** Kinetic enolate, then S<sub>N</sub>2:
+
+```widget
+mechanism lda-alkylation
 ```
