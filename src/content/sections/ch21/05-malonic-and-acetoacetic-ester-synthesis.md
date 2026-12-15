@@ -144,4 +144,10 @@ text 12.2 -1.9 "4-phenylbutan-2-one (a methyl ketone)" cap
 text 15.6 0.1 "+ CO_{2}" bold start
 ```
 
+**Watch the last step.** After H<sub>3</sub>O<sup>+</sup> hydrolyzes the ester, the β-keto acid loses CO<sub>2</sub>:
+
+```widget
+mechanism decarboxylation
+```
+
 - **Tip:** to plan one, find the **α-carbon** of the target acid or methyl ketone. Each group on it (other than H) is an **R–X** you add.
