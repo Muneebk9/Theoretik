@@ -200,3 +200,9 @@ color sz
 origin 0 0
 text 14.0 -4.15 "basic hydrolysis" start
 ```
+
+**Watch the acid route step by step.** Water adds across the C≡N to give the amide, which then hydrolyzes like any amide:
+
+```widget
+mechanism nitrile-hydrolysis
+```
