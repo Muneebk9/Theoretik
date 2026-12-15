@@ -450,6 +450,26 @@ bond b4=bo
 from bh b4 330 "OH"
 color bh red
 text 5.0 0.1 "+ NH_{4}^{+}" num`,
+  'nitrile-hydrolysis': `alt: Butanenitrile with aqueous acid adds water to give butanamide, which with more acid and heat hydrolyzes to butanoic acid.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from an a4 30 "N"
+bond a4#an
+color an blue
+arrow 4.4 0.1 6.4 0.1
+text 5.4 0.55 "H_{3}O^{+}" num blue
+origin 7.0 0
+at b1 0 0
+from b2 b1 30
+from b3 b2 330
+from b4 b3 30
+from bo b4 90 "O"
+bond b4=bo
+from bn b4 330 "NH2"
+color bn blue
+color bo red`,
   cyanohydrin: `alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin: OH and CN on the same ring carbon.
 ring a 0 0 6 0
 from ao a1 0 "O"
