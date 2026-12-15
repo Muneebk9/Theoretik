@@ -428,6 +428,28 @@ from bs b2 30 0.85
 from bm bs 330
 tint blue b2-bs bs-bm
 text 2.75 0.1 "+ N_{2}" num`,
+  'amide-hydrolysis': `alt: Butanamide with aqueous acid and heat gives butanoic acid plus ammonium ion: the NH2 is replaced by OH.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from ao a4 90 "O"
+bond a4=ao
+from an a4 330 "NH2"
+color an blue
+arrow 4.4 0.1 6.8 0.1
+text 5.6 0.55 "H_{3}O^{+}" num blue
+text 5.6 -0.35 "heat" num
+origin 7.4 0
+at b1 0 0
+from b2 b1 30
+from b3 b2 330
+from b4 b3 30
+from bo b4 90 "O"
+bond b4=bo
+from bh b4 330 "OH"
+color bh red
+text 5.0 0.1 "+ NH_{4}^{+}" num`,
   cyanohydrin: `alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin: OH and CN on the same ring carbon.
 ring a 0 0 6 0
 from ao a1 0 "O"

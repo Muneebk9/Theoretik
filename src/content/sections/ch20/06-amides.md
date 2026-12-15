@@ -196,3 +196,9 @@ color sz
 origin 0 0
 text 14.2 -4.15 "basic hydrolysis" start
 ```
+
+**Watch the acid route step by step.** Protonate, add water, move a proton to N, and NH<sub>3</sub> leaves:
+
+```widget
+mechanism amide-hydrolysis
+```
