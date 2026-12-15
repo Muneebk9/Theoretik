@@ -211,3 +211,9 @@ color eh
 origin 0 0
 text 8.2 -10.0 "benzoic acid" cap
 ```
+
+**Watch it step by step.** The peroxyacid adds, then a ring carbon moves onto oxygen as acetate leaves:
+
+```widget
+mechanism baeyer-villiger
+```

@@ -104,6 +104,12 @@ text 13.2 0.0 "CHBr_{3}" bold
 text 13.2 -0.6 "bromoform" num
 ```
 
+**Watch it step by step.** One round of enolate + Br<sub>2</sub>, then the CBr<sub>3</sub> ketone splits:
+
+```widget
+mechanism haloform
+```
+
 ## α-Halogenation of carboxylic acids
 
 - **1. Br<sub>2</sub>, PBr<sub>3</sub>, 2. H<sub>2</sub>O, H<sup>+</sup>** → **α-bromo acid**.

@@ -376,6 +376,36 @@ from bm bo 330
 from bn b5 210 "NO2"
 color bo blue
 tint blue b2-bo bo-bm`,
+  'baeyer-villiger': `alt: Cyclopentanone with peroxyacetic acid gives a six-membered lactone, with an oxygen inserted between the carbonyl carbon and the ring.
+at a1 0 0.851
+at a2 0.809 0.263
+at a3 0.5 -0.688
+at a4 -0.5 -0.688
+at a5 -0.809 0.263
+bond a1-a2
+bond a2-a3
+bond a3-a4
+bond a4-a5
+bond a5-a1
+from ao a1 90 "O"
+bond a1=ao
+arrow 1.4 0.1 3.8 0.1
+text 2.6 0.55 "CH_{3}CO_{3}H" num blue
+at l1 5.0 0.866
+at l2 6.0 0.866 "O"
+at l3 6.5 0
+at l4 6.0 -0.866
+at l5 5.0 -0.866
+at l6 4.5 0
+bond l1-l2
+bond l2-l3
+bond l3-l4
+bond l4-l5
+bond l5-l6
+bond l6-l1
+from lo l1 120 "O"
+bond l1=lo
+color l2 blue`,
   cyanohydrin: `alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin: OH and CN on the same ring carbon.
 ring a 0 0 6 0
 from ao a1 0 "O"
@@ -519,6 +549,55 @@ from bm b2 30
 from be b6 150
 from bf be 90
 tint blue b6-be be-bf`,
+  'stork-enamine': `alt: The pyrrolidine enamine of cyclohexanone reacts with bromoethane, then aqueous acid, to give 2-ethylcyclohexanone: the ethyl goes on the alpha carbon.
+ring a 0 0 6 90
+bond a1=a6
+at p1 0 2 "N"
+at p2 0.809 2.588
+at p3 0.5 3.539
+at p4 -0.5 3.539
+at p5 -0.809 2.588
+bond a1-p1
+bond p1-p2
+bond p2-p3
+bond p3-p4
+bond p4-p5
+bond p5-p1
+mark a6
+arrow 1.9 0.1 4.4 0.1
+text 3.15 0.55 "1. CH_{3}CH_{2}Br" num blue
+text 3.15 -0.35 "2. H_{2}O, H^{+}" num
+origin 6.8 0
+ring b 0 0 6 90
+from bo b1 90 "O"
+bond b1=bo
+from be b6 150
+from bf be 90
+tint blue b6-be be-bf`,
+  haloform: `alt: Acetophenone with excess bromine and sodium hydroxide, then acid, gives benzoic acid plus bromoform, CHBr3: the methyl carbon leaves.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+from as a2 30 0.85
+from ao as 90 "O"
+bond as=ao
+from am as 330
+mark am
+arrow 3.3 0.1 7.3 0.1
+text 5.3 0.55 "1. Br_{2} (excess), NaOH" num blue
+text 5.3 -0.35 "2. H_{3}O^{+}" num
+origin 8.9 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bs b2 30 0.85
+from bo bs 90 "O"
+bond bs=bo
+from bh bs 330 "OH"
+color bh red
+text 3.9 0.1 "+ CHBr_{3}" num`,
   decarboxylation: `alt: 3-Oxobutanoic acid, a beta-keto acid, with aqueous acid and heat gives propanone plus carbon dioxide: the CO2H group is replaced by H.
 at a0 0 -0.25
 from a1 a0 30

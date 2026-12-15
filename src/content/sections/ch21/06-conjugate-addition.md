@@ -262,3 +262,9 @@ from ke2 ke1 30
 color ke1 ke2
 text 12.8 -1.6 "2-ethylcyclohexanone" cap
 ```
+
+**Watch it step by step.** The enamine does S<sub>N</sub>2 on bromoethane, then water undoes the enamine and gives back the ketone:
+
+```widget
+mechanism stork-enamine
+```
