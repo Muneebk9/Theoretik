@@ -376,6 +376,24 @@ from bm bo 330
 from bn b5 210 "NO2"
 color bo blue
 tint blue b2-bo bo-bm`,
+  cyanohydrin: `alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin: OH and CN on the same ring carbon.
+ring a 0 0 6 0
+from ao a1 0 "O"
+bond a1=ao
+color ao red
+tint red a1-ao
+arrow 2.5 0.35 4.8 0.35 eq
+text 3.65 0.8 "NaCN" num blue
+text 3.65 -0.1 "HCl" num
+origin 6.9 0
+ring b 0 0 6 0
+from bo b1 315 "OH"
+from bc b1 45
+from bn bc 45 "N"
+bond bc#bn
+color bo red
+color bn blue
+tint blue b1-bc`,
   'imine-formation': `alt: Cyclohexanone reacts reversibly with methylamine and catalytic tosic acid to give an imine: the C=O becomes C=N with a methyl on nitrogen, and water is lost.
 ring a 0 0 6 0
 from ao a1 0 "O"
@@ -496,6 +514,54 @@ bond c3=co
 from c4 c3 30
 color pc blue
 tint blue pc-c1`,
+  'grignard-ester': `alt: Ethyl butanoate reacts with two equivalents of methylmagnesium bromide, then acid workup, to give 2-methylpentan-2-ol: the ethoxy group is lost and two methyls add to the carbonyl carbon.
+at a0 0 -0.25
+from a1 a0 30
+from a2 a1 330
+from a3 a2 30
+from ao a3 90 "O"
+bond a3=ao
+from ae a3 330 "O"
+from a4 ae 30
+from a5 a4 330
+color ao red
+tint red a3-ae
+arrow 5.6 0.1 7.9 0.1
+text 6.75 0.55 "1. 2 CH_{3}MgBr" num blue
+text 6.75 -0.35 "2. H_{3}O^{+}" num
+origin 8.6 0
+at b0 0 -0.25
+from b1 b0 30
+from b2 b1 330
+from b3 b2 30
+from bo b3 90 "OH"
+from bm1 b3 30
+from bm2 b3 330
+color bo red
+tint blue b3-bm1 b3-bm2`,
+  'lialh4-ester': `alt: Ethyl butanoate reacts with lithium aluminum hydride, then water workup, to give butan-1-ol: the C=O carbon becomes a CH2OH, and the ethoxy group leaves as ethanol.
+at a0 0 -0.25
+from a1 a0 30
+from a2 a1 330
+from a3 a2 30
+from ao a3 90 "O"
+bond a3=ao
+from ae a3 330 "O"
+from a4 ae 30
+from a5 a4 330
+color ao red
+tint red a3-ae
+arrow 5.6 0.1 7.9 0.1
+text 6.75 0.55 "1. LiAlH_{4}" num blue
+text 6.75 -0.35 "2. H_{2}O" num
+origin 8.6 0
+at b0 0 -0.25
+from b1 b0 30
+from b2 b1 330
+from b3 b2 30
+from bo b3 330 "OH"
+color bo red
+tint blue b3-bo`,
   'acyl-chloride-amine': `alt: Propanoyl chloride reacts with dimethylamine and pyridine to give N,N-dimethylpropanamide: the Cl on the carbonyl carbon is replaced by N(CH3)2.
 at c1 0 -0.25
 from c2 c1 330
