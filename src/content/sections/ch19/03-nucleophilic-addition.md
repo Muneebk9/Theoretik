@@ -175,3 +175,9 @@ origin 0 0
 color ds1
 text 13.4 -3.6 "α-hydroxy acid" start
 ```
+
+**Watch it step by step.** Cyanide adds, then HCN hands over its proton:
+
+```widget
+mechanism cyanohydrin
+```

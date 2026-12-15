@@ -283,3 +283,15 @@ origin 10.4 -3.9
 origin 0 0
 text 15.2 -3.7 "no reaction" start
 ```
+
+**Watch it step by step.** Why the Grignard adds twice:
+
+```widget
+mechanism grignard-ester
+```
+
+And the same two-step pattern with hydride as the nucleophile:
+
+```widget
+mechanism lialh4-ester
+```
