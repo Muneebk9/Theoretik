@@ -66,6 +66,12 @@ origin 0 0
 text 14.3 -1.6 "ethylbenzene" cap
 ```
 
+**Watch stage 2 step by step.** Starting from the hydrazone: two N–H’s come off, two H’s go on carbon, and N<sub>2</sub> leaves:
+
+```widget
+mechanism wolff-kishner
+```
+
 ## Baeyer–Villiger oxidation
 
 - **Peroxyacid (RCO<sub>3</sub>H)** + aldehyde or ketone → **ester**. An **O is inserted** between the C=O carbon and one of its groups.

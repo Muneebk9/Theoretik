@@ -406,6 +406,28 @@ bond l6-l1
 from lo l1 120 "O"
 bond l1=lo
 color l2 blue`,
+  'wolff-kishner': `alt: Acetophenone with hydrazine, then potassium hydroxide, water and heat, gives ethylbenzene: the C=O becomes CH2.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+from as a2 30 0.85
+from ao as 90 "O"
+bond as=ao
+from am as 330
+mark as
+arrow 3.0 0.1 6.6 0.1
+text 4.8 0.55 "1. H_{2}NNH_{2}" num blue
+text 4.8 -0.35 "2. KOH, H_{2}O, heat" num
+origin 8.2 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bs b2 30 0.85
+from bm bs 330
+tint blue b2-bs bs-bm
+text 2.75 0.1 "+ N_{2}" num`,
   cyanohydrin: `alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin: OH and CN on the same ring carbon.
 ring a 0 0 6 0
 from ao a1 0 "O"
