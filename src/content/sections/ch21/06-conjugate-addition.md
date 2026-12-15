@@ -148,6 +148,12 @@ origin 0 0
 text 11.6 -5.0 "new C–C bond to the β-carbon" num start
 ```
 
+**Watch it step by step.** Make the enolate, add to the β-carbon, then protonate:
+
+```widget
+mechanism michael-addition
+```
+
 ## Robinson annulation
 
 - **Two steps** in one pot (**NaOH, excess**): a **Michael addition**, then an **aldol condensation**.

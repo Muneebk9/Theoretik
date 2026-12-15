@@ -126,6 +126,12 @@ origin 0 0
 text 12.4 -2.5 "carboxylic acid" start
 ```
 
+**Watch it step by step.** The amine version: add, kick out Cl⁻, then pyridine takes the H.
+
+```widget
+mechanism acyl-chloride-amine
+```
+
 ## Reactions with hydrides and organometallics
 
 | Reagent | Adds | Product |

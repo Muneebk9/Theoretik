@@ -151,3 +151,9 @@ color q1
 mark e1 e2
 text 9.2 -2.0 "enamine" cap
 ```
+
+**Watch it step by step.** Steps 1–5 match the imine page; step 6 is where a 2° amine is different:
+
+```widget
+mechanism enamine-formation
+```

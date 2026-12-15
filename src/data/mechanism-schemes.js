@@ -392,6 +392,26 @@ bond b1=bn
 from bm bn 60
 color bn blue
 tint blue b1-bn bn-bm`,
+  'enamine-formation': `alt: Cyclohexanone reacts reversibly with pyrrolidine, a cyclic secondary amine, and catalytic tosic acid to give an enamine: the ring now has a C=C with the pyrrolidine nitrogen on one end, and water is lost.
+ring a 0 0 6 0
+from ao a1 0 "O"
+bond a1=ao
+color ao red
+tint red a1-ao
+arrow 2.5 0.35 4.8 0.35 eq
+text 3.65 0.8 "pyrrolidine" num blue
+text 3.65 -0.1 "TsOH (cat.)" num
+origin 6.9 0
+ring b 0 0 6 0
+bond b1=b2
+from bn b1 0 "N"
+from c2 bn -54
+from c3 c2 18
+from c4 c3 90
+from c5 c4 162
+bond c5-bn
+color bn blue
+tint blue b1-bn`,
   wittig: `alt: Cyclohexanone reacts with the ylide Ph3P=CH2 to give methylenecyclohexane: the C=O becomes C=CH2, and Ph3P=O is the by-product.
 ring a 0 0 6 0
 from ao a1 0 "O"
@@ -447,6 +467,58 @@ from be b4 330 "O"
 from b5 be 30
 from b6 b5 330
 tint blue b2-b3 b3-b4`,
+  'michael-addition': `alt: Diethyl malonate adds to the beta carbon of but-3-en-2-one with sodium ethoxide, then acid, to give diethyl 2-(3-oxobutyl)malonate: the malonate carbon is bonded to the former beta carbon.
+at mc 0 0
+from ma mc 150 "EtO2{C}"
+from mb mc 30 "CO2Et"
+color mc blue
+text 2.5 -0.05 "+" bold
+at v1 3.1 -0.25
+from v2 v1 30
+bond v1=v2
+from v3 v2 330
+from vo v3 270 "O"
+bond v3=vo
+from v4 v3 30
+mark v1
+arrow 6.1 0.1 8.1 0.1
+text 7.1 0.55 "1. NaOEt" num blue
+text 7.1 -0.35 "2. H_{3}O^{+}" num
+origin 10.8 0.2
+at pc 0 0
+from pa pc 210 "EtO2{C}"
+from pb pc 90 "CO2Et"
+from c1 pc 330
+from c2 c1 30
+from c3 c2 330
+from co c3 270 "O"
+bond c3=co
+from c4 c3 30
+color pc blue
+tint blue pc-c1`,
+  'acyl-chloride-amine': `alt: Propanoyl chloride reacts with dimethylamine and pyridine to give N,N-dimethylpropanamide: the Cl on the carbonyl carbon is replaced by N(CH3)2.
+at c1 0 -0.25
+from c2 c1 330
+from c3 c2 30
+from co c3 90 "O"
+bond c3=co
+from cz c3 330 "Cl"
+color cz red
+tint red c3-cz
+arrow 3.2 0 5.6 0
+text 4.4 0.45 "(CH_{3})_{2}NH" num blue
+text 4.4 -0.4 "pyridine" num
+origin 6.2 0
+at a1 0 -0.25
+from a2 a1 330
+from a3 a2 30
+from ao a3 90 "O"
+bond a3=ao
+from az a3 330 "N"
+from am1 az 30
+from am2 az 270
+color az blue
+tint blue a3-az`,
   saponification: `alt: Ethyl butanoate reacts with sodium hydroxide and water, then acid, to give butanoic acid: the OCH2CH3 group of the ester is replaced by OH, releasing ethanol.
 at c1 0 0
 from c2 c1 30
