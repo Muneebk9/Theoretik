@@ -392,6 +392,36 @@ bond b1=bn
 from bm bn 60
 color bn blue
 tint blue b1-bn bn-bm`,
+  wittig: `alt: Cyclohexanone reacts with the ylide Ph3P=CH2 to give methylenecyclohexane: the C=O becomes C=CH2, and Ph3P=O is the by-product.
+ring a 0 0 6 0
+from ao a1 0 "O"
+bond a1=ao
+color ao red
+tint red a1-ao
+arrow 2.5 0.35 4.8 0.35
+text 3.65 0.8 "Ph_{3}P=CH_{2}" num blue
+origin 6.9 0
+ring b 0 0 6 0
+from bm b1 0
+bond b1=bm
+tint blue b1-bm`,
+  'acetal-formation': `alt: Cyclohexanone reacts reversibly with two methanols and catalytic tosic acid to give an acetal: the carbonyl carbon now holds two OCH3 groups, and water is lost.
+ring a 0 0 6 0
+from ao a1 0 "O"
+bond a1=ao
+color ao red
+tint red a1-ao
+arrow 2.5 0.35 4.8 0.35 eq
+text 3.65 0.8 "2 CH_{3}OH" num blue
+text 3.65 -0.1 "TsOH (cat.)" num
+origin 6.9 0
+ring b 0 0 6 0
+from b1o b1 40 "O"
+from b1m b1o 0
+from b2o b1 320 "O"
+from b2m b2o 0
+color b1o b2o blue
+tint blue b1-b1o b1-b2o`,
   saponification: `alt: Ethyl butanoate reacts with sodium hydroxide and water, then acid, to give butanoic acid: the OCH2CH3 group of the ester is replaced by OH, releasing ethanol.
 at c1 0 0
 from c2 c1 30

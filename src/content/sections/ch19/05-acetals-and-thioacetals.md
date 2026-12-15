@@ -47,6 +47,12 @@ color cs0 cs1
 text 12.0 -1.6 "acetal" cap
 ```
 
+**Watch it step by step.** Seven steps, all reversible: the hemiacetal forms first, then water leaves and a second methanol adds:
+
+```widget
+mechanism acetal-formation
+```
+
 - A **diol** (such as ethylene glycol, HOCH<sub>2</sub>CH<sub>2</sub>OH) gives a **cyclic acetal** in one molecule.
 
 ```mol

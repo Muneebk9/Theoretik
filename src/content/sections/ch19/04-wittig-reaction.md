@@ -57,6 +57,13 @@ from pq po 0 "O"
 bond po=pq
 ```
 
+**Watch it step by step.** The ylide closes the four-membered ring, then the ring splits the other way:
+
+```widget
+mechanism wittig
+```
+
+
 ## Making the ylide
 
 1. **Ph<sub>3</sub>P + R–X** (X = Cl, Br, I, OTs, OTf): S<sub>N</sub>2 → **phosphonium salt**. Use a 1° or methyl halide.
