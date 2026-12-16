@@ -212,6 +212,12 @@ origin 0 0
 text 11.0 -1.6 "fused bicyclic enone" cap
 ```
 
+**Watch the Robinson annulation step by step.** Follow one hydroxide as it moves protons on and off, and watch the new ring close.
+
+```widget
+mechanism robinson-annulation
+```
+
 ## Stork enamine synthesis
 
 1. Ketone + **2° amine** → **[[enamine]]** (Ch 19).

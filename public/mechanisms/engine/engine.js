@@ -175,7 +175,9 @@ function mount(M){
     var i=Math.min(LAST-1,Math.floor(tt)),u=clamp(tt-i,0,1),e=ease(u),A=M.states[i],B=M.states[i+1]||A;
     var P3={},P={},vis={};
     ids.forEach(function(id){P3[id]=Geo.lerp(A.pos[id],B.pos[id],e);P[id]=proj(P3[id]);
-      var va=(A.hide&&A.hide.indexOf(id)>=0)?0:1, vb=(B.hide&&B.hide.indexOf(id)>=0)?0:1; vis[id]=va+(vb-va)*e;});
+      var va=(A.hide&&A.hide.indexOf(id)>=0)?0:1, vb=(B.hide&&B.hide.indexOf(id)>=0)?0:1; vis[id]=va+(vb-va)*e;
+      /* skelHide: hidden in the skeletal view only (e.g. an H that is drawn only while it moves) */
+      if(!opt.model&&(A.skelHide||B.skelHide)){var sa=(A.skelHide&&A.skelHide.indexOf(id)>=0)?0:1, sb=(B.skelHide&&B.skelHide.indexOf(id)>=0)?0:1; vis[id]*=sa+(sb-sa)*e;}});
     return {i:i,u:u,e:e,A:A,B:B,P3:P3,P:P,vis:vis};
   }
   function order(b,F){return b.ord[F.i]+(b.ord[F.i+1]-b.ord[F.i])*F.e;}
