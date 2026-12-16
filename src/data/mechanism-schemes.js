@@ -470,6 +470,30 @@ bond b4=bo
 from bn b4 330 "NH2"
 color bn blue
 color bo red`,
+  'ester-hydrolysis': `alt: Ethyl butanoate with water and acid gives butanoic acid plus ethanol, reversibly: the OEt is replaced by OH.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from ao a4 90 "O"
+bond a4=ao
+from az a4 330 "O"
+from ae1 az 30
+from ae2 ae1 330
+color az blue
+tint blue az-ae1 ae1-ae2
+arrow 5.3 0.1 7.9 0.1 eq
+text 6.6 0.55 "H_{2}O, H^{+}" num blue
+origin 8.6 0
+at b1 0 0
+from b2 b1 30
+from b3 b2 330
+from b4 b3 30
+from bo b4 90 "O"
+bond b4=bo
+from bh b4 330 "OH"
+color bh red
+text 4.95 0.1 "+ EtOH" num`,
   cyanohydrin: `alt: Cyclohexanone reacts reversibly with sodium cyanide and HCl to give a cyanohydrin: OH and CN on the same ring carbon.
 ring a 0 0 6 0
 from ao a1 0 "O"
