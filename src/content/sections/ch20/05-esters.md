@@ -198,6 +198,12 @@ origin 0 0
 text 14.4 -2.5 "saponification" start
 ```
 
+**Watch the acid route step by step.** It is Fischer esterification run backward. Saponification, the one-way basic version, follows below:
+
+```widget
+mechanism ester-hydrolysis
+```
+
 **Watch it step by step.** Saponification is addition, then elimination, then a proton transfer that can't reverse. The acid only appears after the H<sub>3</sub>O<sup>+</sup> workup:
 
 ```widget
