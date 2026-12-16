@@ -885,4 +885,50 @@ from bme bom 30
 color bom blue
 tint blue bc-bom
 tint blue bom-bme`,
+  'robinson-annulation': `alt: Cyclohexanone plus but-3-en-2-one with excess sodium hydroxide and heat gives a fused bicyclic enone: a new six-membered ring sharing an edge with the first, with a C=C conjugated to its ketone.
+origin 0.9 0
+ring a 0 0 6 90
+from as0 a1 90 0.85 "O"
+origin 0 0
+bond a1=as0
+text 2.2 0.1 "+" bold
+origin 3.05 0
+at v1 0 0
+from v2 v1 330
+from v3 v2 30
+from v4 v3 330
+bond v1=v2
+from vo v3 90 "O"
+bond v3=vo
+mark v1
+origin 0 0
+arrow 6.1 0.1 8.1 0.1
+text 7.1 0.55 "NaOH (excess)" num blue
+text 7.1 -0.35 "heat" num
+origin 9.6 0
+at x1 0 1
+at x2 0.866 0.5
+at x3 0.866 -0.5
+at x4 0 -1
+at x5 -0.866 -0.5
+at x6 -0.866 0.5
+at y1 1.732 1
+at y2 2.598 0.5
+at y3 2.598 -0.5
+at y4 1.732 -1
+bond x1-x2
+bond x2-x3
+bond x3-x4
+bond x4-x5
+bond x5-x6
+bond x6-x1
+bond x2=y1
+bond y1-y2
+bond y2-y3
+bond y3-y4
+bond y4-x3
+from yo y2 30 "O"
+bond y2=yo
+tint blue x3-y4
+tint blue x2-y1`,
 };
