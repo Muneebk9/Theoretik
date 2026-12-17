@@ -90,3 +90,34 @@ lp o2 0 300
 ```
 
 The same idea works with a metal cation: the lone pair of a C=O oxygen can bond to Li⁺, leaving + on the oxygen.
+
+```quiz
+- q: Which of these is a Lewis acid?
+  choices:
+    - text: NH_{3}
+      why: NH_{3} has a lone pair to give, so it’s a Lewis base.
+    - text: CH_{3}O^{−}
+      why: Methoxide has lone pairs and a − charge, so it’s a Lewis base (and a nucleophile).
+    - text: BF_{3}
+      ok: true
+      why: Right. Boron has only 6 electrons and an empty p orbital, so it accepts an electron pair.
+    - text: Cl^{−}
+      why: Chloride has four lone pairs to give, so it’s a Lewis base.
+  steps:
+    - "Lewis acid = **accepts** an electron pair, so look for an empty orbital (a vacancy)."
+    - "NH_{3}, CH_{3}O^{−} and Cl^{−} all have lone pairs: Lewis bases."
+    - "BF_{3}: boron makes 3 bonds and stops at 6 electrons, leaving an empty p orbital → **Lewis acid**."
+- q: Ethoxide attacks the carbonyl carbon of acetone. Why does the C=O π bond have to move onto oxygen at the same time?
+  choices:
+    - text: The carbonyl carbon already has 8 electrons
+      ok: true
+      why: Right. A new bond to carbon would give it 10. One π bond has to leave so carbon keeps its octet.
+    - text: Oxygen is a stronger nucleophile than ethoxide
+      why: Nucleophile strength isn’t the issue. The problem is carbon’s octet, which can’t go past 8.
+    - text: Every Lewis acid–base reaction breaks a π bond
+      why: Not always. When BF_{3} reacts, nothing has to move, because boron has an empty orbital.
+  steps:
+    - "Count electrons on the carbonyl carbon: 4 bonds (two to C, a double to O) = 8 electrons. It’s full."
+    - "A new bond from ethoxide would push it to 10, which is never allowed for carbon."
+    - "So the C=O π electrons move onto oxygen as ethoxide attacks, and O ends up with the − charge."
+```

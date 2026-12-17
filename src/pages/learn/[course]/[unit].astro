@@ -6,6 +6,7 @@ import Page from '../../../layouts/Page.astro';
 import { getCollection, render } from 'astro:content';
 import { UNITS, COURSE_ORDER, COURSE_META, plain } from '../../../data/courses.js';
 import { mechanismsForUnit } from '../../../data/mechanisms.js';
+import { quizKeys } from '../../../lib/quiz.js';
 import MechCard from '../../../components/MechCard.astro';
 import { renderMol } from '../../../lib/mol.js';
 
@@ -16,7 +17,7 @@ export async function getStaticPaths() {
   return Object.entries(COURSE_ORDER).flatMap(([cid, ids]) =>
     ids.map((id, ui) => ({ params: { course: cid, unit: id }, props: { cid, ui, lesson: lessons.find((l) => l.data.unit === id) || null,
       chapter: chapters.find((c) => c.data.unit === id) || null,
-      secs: sections.filter((x) => x.data.unit === id).map((x) => x.data) } })));
+      secs: sections.filter((x) => x.data.unit === id).map((x) => ({ ...x.data, qkeys: quizKeys(id, x.data.slug, x.body) })) } })));
 }
 const { cid, ui, lesson, chapter, secs } = Astro.props;
 const course = COURSE_META[cid];
@@ -25,6 +26,7 @@ const u = UNITS[ids[ui]];
 const other = Object.keys(COURSE_ORDER).find((c) => c !== cid && COURSE_ORDER[c].includes(u.id));
 const canonical = `/learn/${other && COURSE_ORDER.oc1.includes(u.id) ? 'oc1' : cid}/${u.id}/`;
 const mechs = mechanismsForUnit(u.id);
+const qkeys = secs.flatMap((x) => x.qkeys);
 const prev = ui > 0 ? UNITS[ids[ui - 1]] : null;
 const next = ui < ids.length - 1 ? UNITS[ids[ui + 1]] : null;
 const Content = lesson ? (await render(lesson)).Content : null;
@@ -89,6 +91,14 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
         </ol>
         <a class="btn" id="sec-go" href={`/learn/${cid}/${u.id}/${secs[0].slug}/`}><span class="lbl">Start reading</span> <span aria-hidden="true">&rarr;</span></a>
       </section>
+    )}
+
+    {qkeys.length > 0 && (
+      <a class="prac-cta" href={`/learn/${cid}/${u.id}/practice/`} id="prac-cta" data-keys={JSON.stringify(qkeys)}>
+        <span class="mini">Practice</span>
+        <span class="t">{qkeys.length} questions with step-by-step feedback <span aria-hidden="true">&rarr;</span></span>
+        <span class="s" id="prac-cta-score">The checkpoint questions from every section, in one place.</span>
+      </a>
     )}
 
     <h2 id="concepts-h">Key concepts</h2>
@@ -189,6 +199,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
   .sec-list .tick path{fill:none;stroke:var(--violet);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .sec-list a.done .tick{visibility:visible}
   .sec-list a.done .n{color:var(--violet)}
+  .prac-cta{display:flex;flex-direction:column;gap:3px;max-width:760px;margin:28px 0 8px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:2px;color:var(--navy);text-decoration:none;transition:border-color 160ms ease}
+  .prac-cta:hover{border-color:var(--violet)}
+  .prac-cta:hover .t{color:var(--violet)}
+  .prac-cta .mini{margin:0;color:var(--violet)}
+  .prac-cta .t{font-size:17px;font-weight:500}
+  .prac-cta .s{color:var(--muted);font-size:13px}
   .sec-progress{max-width:760px;margin:0 0 16px}
   .sec-progress .bar{position:relative;height:4px;border-radius:2px;background:var(--track,#eeeaf3);overflow:hidden}
   .sec-progress .bar>span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--violet);border-radius:2px;transition:width 300ms ease}
@@ -211,7 +227,16 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
 
 <script>
   import { initChapterProgress } from '../../../lib/reading.js';
+  import { results as quizResults } from '../../../lib/checkpoint.js';
   initChapterProgress();   // sections read + "Continue reading" (fix list #18)
+  /* practice score (fix list #30) */
+  const pc = document.getElementById('prac-cta');
+  if (pc) {
+    const qk = JSON.parse(pc.dataset.keys || '[]');
+    const paintQ = () => { const r = quizResults(); const done = qk.filter((k) => r[k]); const right = done.filter((k) => r[k].f).length;
+      if (done.length) document.getElementById('prac-cta-score').textContent = `${right} of ${qk.length} right on the first try · ${qk.length - done.length} not tried yet`; };
+    window.addEventListener('theoretik:auth', paintQ); paintQ();
+  }
   /* progress, saves and notes for this unit, through the shared account store */
   const root = document.getElementById('unit-root');
   const unitId = root.dataset.unit, cid = root.dataset.cid, ui = +root.dataset.ui, total = +root.dataset.count;

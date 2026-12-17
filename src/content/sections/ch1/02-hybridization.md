@@ -188,3 +188,34 @@ text 3.1 -1.75 "stronger and shorter" cap
 
 - More bonds between two atoms → **stronger and shorter**.
 - Bigger atoms → **longer** bonds (C–I is longer than C–F).
+
+```quiz
+- q: What is the hybridization of the nitrogen in acetonitrile, CH_{3}C≡N?
+  choices:
+    - text: sp³
+      why: It looks like you counted the three bonds of the triple bond as three groups. A triple bond counts once, so N has only 2 groups.
+    - text: sp²
+      why: sp² needs 3 groups. The nitrogen has 2, the carbon and one lone pair.
+    - text: sp
+      ok: true
+      why: Right. The N has 2 groups (the carbon and its lone pair), so it is sp, like the carbon it’s bonded to.
+  steps:
+    - "Count groups on N: bonded atoms + lone pairs."
+    - "Bonded atoms: just the carbon (a triple bond is still **one** bonded atom). Lone pairs: 1."
+    - 2 groups → **sp**, linear, with 2 free p orbitals that make the two π bonds.
+- q: How many σ and π bonds are in ethyne, H–C≡C–H?
+  choices:
+    - text: 3 σ and 2 π
+      ok: true
+      why: Right. Each C–H is one σ bond, and the triple bond is 1 σ + 2 π.
+    - text: 5 σ
+      why: Only the first bond between two atoms is σ. The second and third bonds of a triple bond are π bonds.
+    - text: 3 σ and 1 π
+      why: That would be a double bond between the carbons. A triple bond has 2 π bonds.
+    - text: 2 σ and 3 π
+      why: The C≡C triple bond has one σ bond, and the two C–H bonds are σ too. Every single bond is σ.
+  steps:
+    - "Every single bond is 1 σ: the two C–H bonds give **2 σ**."
+    - "A triple bond is 1 σ + 2 π: the C≡C gives **1 σ + 2 π**."
+    - "Total: 3 σ and 2 π."
+```

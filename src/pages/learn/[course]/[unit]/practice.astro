@@ -1,0 +1,101 @@
+---
+/* Chapter practice (fix list #30): every checkpoint question from the chapter's sections, in order, numbered
+   across the chapter, with a running score. Answers are shared with the section pages (src/lib/checkpoint.js),
+   so a question answered in a section counts here too. Only chapters with at least one question get a page. */
+import Page from '../../../../layouts/Page.astro';
+import { getCollection } from 'astro:content';
+import { UNITS, COURSE_ORDER, COURSE_META } from '../../../../data/courses.js';
+import { quizBlocks, parseQuiz, renderQuiz } from '../../../../lib/quiz.js';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('sections')).sort((a, b) => a.data.order - b.data.order);
+  return Object.entries(COURSE_ORDER).flatMap(([cid, ids]) => ids.flatMap((id) => {
+    const secs = all.filter((s) => s.data.unit === id).map((s, i) => ({ n: i + 1, slug: s.data.slug, title: s.data.title, blocks: quizBlocks(s.body), where: s.id }))
+      .filter((s) => s.blocks.length);
+    secs.forEach((s) => { if (s.blocks.length > 1) throw new Error(`${s.where}: use one quiz block per section (list all its questions in it)`); });
+    return secs.length ? [{ params: { course: cid, unit: id }, props: { cid, unitId: id, secs } }] : [];
+  }));
+}
+const { cid, unitId, secs } = Astro.props;
+const course = COURSE_META[cid];
+const u = UNITS[unitId];
+const base = `/learn/${cid}/${unitId}/`;
+const canonical = `/learn/${COURSE_ORDER.oc1.includes(unitId) ? 'oc1' : cid}/${unitId}/practice/`;
+let start = 1;
+const groups = secs.map((s) => {
+  const html = s.blocks.map((b) => { const h = renderQuiz(b, { where: s.where, start, title: '' }); start += parseQuiz(b).length; return h; }).join('');
+  const keys = s.blocks.flatMap((b) => parseQuiz(b).map((_, i) => `${unitId}/${s.slug}/${i + 1}`));
+  return { ...s, html, keys };
+});
+const total = start - 1;
+const keys = groups.flatMap((g) => g.keys);
+---
+<Page title={`Practice · Ch ${u.ch} ${u.t}`} description={`${total} practice questions for ${course.name} Chapter ${u.ch}: ${u.t}, each with step-by-step feedback.`} canonical={canonical}
+      crumbs={[{ label: course.name, href: `/learn/${cid}/` }, { label: `Ch ${u.ch} ${u.t}`, href: base }, { label: 'Practice' }]}>
+  <article class="prac">
+    <p class="kicker"><a href={base}>Ch {u.ch} · {u.t}</a></p>
+    <h1>Practice</h1>
+    <p class="lede">{total} questions from this chapter’s sections. Pick an answer and press Check: a wrong pick tells you what went wrong, and every question ends with the worked steps.</p>
+    <div class="prac-score" id="prac-score" data-keys={JSON.stringify(keys)}>
+      <div class="bar" role="progressbar" aria-labelledby="prac-label" aria-valuemin="0" aria-valuemax={total} aria-valuenow="0"><span class="r"></span><span class="w"></span></div>
+      <p class="prac-label" id="prac-label" aria-live="polite">{total} questions</p>
+      <p class="muted small" id="prac-guest" hidden>Your answers are kept in this browser. <a href="/#account">Sign in</a> to keep them on your account.</p>
+    </div>
+
+    {groups.map((g) => (
+      <section class="prac-sec" aria-labelledby={`ps-${g.slug}`}>
+        <h2 id={`ps-${g.slug}`}><span class="n">Section {g.n}</span> <a href={`${base}${g.slug}/`}>{g.title}</a></h2>
+        <div data-cp-key={`${unitId}/${g.slug}`} set:html={g.html} />
+      </section>
+    ))}
+
+    <nav class="prac-end" aria-label="Chapter">
+      <a class="btn ghost" href={base}><span aria-hidden="true">&larr;</span> Back to the chapter</a>
+    </nav>
+  </article>
+</Page>
+
+<style>
+  .prac{max-width:760px}
+  .kicker a{color:inherit;text-decoration:none}
+  .kicker a:hover{text-decoration:underline}
+  .prac-score{max-width:68ch;margin:22px 0 8px}
+  .prac-score .bar{position:relative;display:flex;height:6px;border-radius:3px;background:var(--track,#eeeaf3);overflow:hidden}
+  .prac-score .bar span{display:block;height:100%;width:0;transition:width 300ms ease}
+  .prac-score .bar .r{background:var(--violet)}
+  .prac-score .bar .w{background:var(--line-strong,#cbc6ce)}
+  .prac-label{margin:8px 0 0;color:var(--muted);font-size:13px}
+  #prac-guest{margin:4px 0 0}
+  .prac-sec{margin-top:42px}
+  .prac-sec h2{display:flex;flex-direction:column;gap:2px;margin:0 0 -26px;font-size:20px}
+  .prac-sec h2 .n{color:var(--faint);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+  .prac-sec h2 a{color:var(--navy);text-decoration:none}
+  .prac-sec h2 a:hover{color:var(--violet);text-decoration:underline}
+  .prac-sec :global(.cp){margin-top:40px}
+  .prac-end{margin-top:48px}
+  @media (prefers-reduced-motion:reduce){.prac-score .bar span{transition:none}}
+</style>
+
+<script>
+  import { initCheckpoints, results } from '../../../../lib/checkpoint.js';
+  initCheckpoints();
+  const box = document.getElementById('prac-score');
+  const keys: string[] = JSON.parse(box.dataset.keys || '[]');
+  function paint() {
+    const r = results(); let right = 0, done = 0;
+    keys.forEach((k) => { if (r[k]) { done++; if (r[k].f) right++; } });
+    const n = keys.length;
+    (box.querySelector('.r') as HTMLElement).style.width = `${(right * 100) / n}%`;
+    (box.querySelector('.w') as HTMLElement).style.width = `${((done - right) * 100) / n}%`;
+    const bar = box.querySelector('.bar');
+    bar.setAttribute('aria-valuenow', String(right));
+    const label = done ? `${right} of ${n} right on the first try · ${n - done} not tried yet` : `${n} questions`;
+    bar.setAttribute('aria-valuetext', label);
+    document.getElementById('prac-label').textContent = label;
+    const S = (window as any).TheoretikStore;
+    document.getElementById('prac-guest').hidden = !(done && S && !S.user());
+  }
+  window.addEventListener('theoretik:quiz', paint);
+  window.addEventListener('theoretik:auth', paint);
+  paint();
+</script>

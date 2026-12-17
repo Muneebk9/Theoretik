@@ -107,3 +107,34 @@ text 0 -1.6 "2,2-dimethylpropane, bp 10 °C" cap
 **Melting point** also goes up with stronger forces (same order). For the same functional group, more **symmetry** → higher mp, because symmetric molecules pack into a solid better. 2,2-dimethylpropane melts at −17 °C; pentane at −130 °C.
 
 **Solubility: like dissolves like.** Polar dissolves polar (ethanol mixes with water); nonpolar dissolves nonpolar (hexane doesn't mix with water but does dissolve oil).
+
+```quiz
+- q: These three have almost the same mass. Which has the highest boiling point?
+  choices:
+    - text: butane, CH_{3}CH_{2}CH_{2}CH_{3}
+      why: Butane is nonpolar, so it only has van der Waals forces, the weakest kind. It has the lowest boiling point here.
+    - text: methoxyethane, CH_{3}OCH_{2}CH_{3}
+      why: It’s polar (dipole–dipole), but its H’s are all on carbon, so it can’t hydrogen-bond with itself.
+    - text: propan-1-ol, CH_{3}CH_{2}CH_{2}OH
+      ok: true
+      why: Right. Only the alcohol has an H on O, so only it hydrogen-bonds, the strongest of the three forces.
+  steps:
+    - Same size, so compare the **strongest force** each one has.
+    - "Butane: van der Waals only. Methoxyethane: dipole–dipole (polar C–O). Propan-1-ol: hydrogen bonding (O–H)."
+    - "H-bonding > dipole–dipole > van der Waals, so propan-1-ol boils highest (97 °C, vs. 7 °C and −1 °C)."
+- q: Which of these can **not** hydrogen-bond with itself?
+  choices:
+    - text: methanol, CH_{3}OH
+      why: Methanol has an O–H, so it can H-bond with itself.
+    - text: fluoromethane, CH_{3}F
+      ok: true
+      why: Right. F has lone pairs, but all the H’s are on carbon. A hydrogen bond needs an H on O, N or F.
+    - text: methylamine, CH_{3}NH_{2}
+      why: Methylamine has N–H bonds, so it can H-bond with itself.
+    - text: water, H_{2}O
+      why: Water’s H’s are on O, the textbook hydrogen bonder.
+  steps:
+    - "A hydrogen bond needs an **H bonded to O, N or F** (the δ+ H) and a lone pair on another O, N or F."
+    - "CH_{3}OH (O–H), CH_{3}NH_{2} (N–H) and H_{2}O (O–H) all have one."
+    - "In CH_{3}F the H’s are on carbon. C–H isn’t polar enough, so it has only dipole–dipole forces."
+```

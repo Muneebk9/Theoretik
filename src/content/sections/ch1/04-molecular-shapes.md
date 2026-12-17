@@ -84,3 +84,33 @@ lp o 45 135
 text 0 -1.3 "4 groups (2 lone pairs)" cap
 text 0 -1.75 "shape: bent" cap
 ```
+
+```quiz
+- q: What is the shape of a water molecule, H_{2}O?
+  choices:
+    - text: Linear
+      why: The two lone pairs on O count as groups too, so the H’s are pushed down from a straight line.
+    - text: Bent
+      ok: true
+      why: Right. O has 4 groups (tetrahedral arrangement), but the shape is named from the atoms only, so it’s bent.
+    - text: Tetrahedral
+      why: Tetrahedral is how the 4 groups are arranged, lone pairs included. The shape’s name only looks at the atoms.
+    - text: Trigonal pyramidal
+      why: That’s ammonia (3 atoms + 1 lone pair). Water has 2 atoms + 2 lone pairs.
+  steps:
+    - "Count groups on O: 2 H atoms + 2 lone pairs = 4 → tetrahedral arrangement (≈109.5°)."
+    - "Name the shape from the atoms only: O with 2 H’s and 2 lone pairs is **bent**."
+- q: Which bond to hydrogen is the longest?
+  choices:
+    - text: C–H
+      ok: true
+      why: Right. Carbon is the largest of the three, and atoms shrink from left to right across a row.
+    - text: N–H
+      why: N sits between C and O, so N–H is in the middle.
+    - text: O–H
+      why: O is the smallest of the three (it’s farthest right in the row), so O–H is the shortest.
+  steps:
+    - C, N and O are in the same row of the periodic table.
+    - Across a row, left → right, atoms get **smaller**, so their bonds get **shorter**.
+    - "So C–H > N–H > O–H: C–H is the longest."
+```
