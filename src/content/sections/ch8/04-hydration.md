@@ -65,6 +65,12 @@ Reagents: H<sub>2</sub>SO<sub>4</sub> (or TsOH) + H<sub>2</sub>O.
 - Racemic at any new stereocenter.
 - More substituted alkenes react faster.
 
+**Watch it step by step.** 1-Methylcyclohexene takes a proton, water adds to the 3° carbocation, and a proton is lost:
+
+```widget
+mechanism acid-hydration
+```
+
 ## 2. Oxymercuration–demercuration
 
 Reagents: 1. Hg(OAc)<sub>2</sub>, H<sub>2</sub>O &nbsp;2. NaBH<sub>4</sub>.
@@ -73,6 +79,12 @@ Reagents: 1. Hg(OAc)<sub>2</sub>, H<sub>2</sub>O &nbsp;2. NaBH<sub>4</sub>.
 - **No free carbocation** → **no rearrangements**. This is its advantage over acid hydration.
 - Racemic at any new stereocenter.
 - More substituted alkenes react faster.
+
+**Watch it step by step.** Hg forms a bridged mercurinium ion, water opens it at the more substituted carbon, and NaBH<sub>4</sub> swaps Hg for H:
+
+```widget
+mechanism oxymercuration
+```
 
 ## 3. Hydroboration–oxidation
 
