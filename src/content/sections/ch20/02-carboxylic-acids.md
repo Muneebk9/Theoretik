@@ -354,3 +354,9 @@ color lz
 origin 0 0
 text 11.6 -2.5 "acyl chloride (+ SO_{2}, HCl)" start
 ```
+
+**Watch it step by step.** How SOCl<sub>2</sub> swaps the OH for Cl:
+
+```widget
+mechanism socl2-acid
+```

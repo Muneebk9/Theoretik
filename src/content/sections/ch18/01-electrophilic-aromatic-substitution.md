@@ -155,3 +155,9 @@ text 12.6 -8.8 "SO_{3}H removed" cap
 ```widget
 mechanism nitration
 ```
+
+**Watch it step by step.** Sulfonation works the same way, from the ⁺SO<sub>3</sub>H electrophile to benzenesulfonic acid:
+
+```widget
+mechanism sulfonation
+```
