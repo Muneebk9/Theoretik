@@ -54,5 +54,5 @@ text 8.6 2.1 "nonbonding MOs on the line" num
 | Method | What to look for |
 |---|---|
 | IR | C(sp<sup>2</sup>)–H at **3000–3150 cm<sup>−1</sup>** (alkenes and arenes); benzene C=C at **1500–1600 cm<sup>−1</sup>** |
-| <sup>1</sup>H NMR | **aryl H** (on the ring): **6.5–8 ppm**; **[[benzylic]] H** (on the carbon next to the ring): **1.5–2.5 ppm** |
+| <sup>1</sup>H NMR | **aryl H** (on the ring): **6.5–8 ppm**; **[[benzylic]] H** (on the carbon next to the ring): **1.5–2.5 ppm** (most often 2.2–2.5, as in the Ch 15 table) |
 | <sup>13</sup>C NMR | ring sp<sup>2</sup> carbons: **120–150 ppm** |

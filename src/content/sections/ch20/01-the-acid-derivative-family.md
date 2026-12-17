@@ -97,9 +97,9 @@ text 9.0 -5.6 "C≡N ≈ 2200 cm⁻¹" num
 | IR | C=O of acyl chloride | **≈ 1800 cm<sup>−1</sup>** |
 | IR | C=O of anhydride | **1760 and 1820 cm<sup>−1</sup>** (two peaks) |
 | IR | C=O of ester | **1740 cm<sup>−1</sup>** |
-| IR | C=O of carboxylic acid | **1760 cm<sup>−1</sup>** |
+| IR | C=O of carboxylic acid | **1760 cm<sup>−1</sup>** (in most real spectra ≈ 1710: acids pair up by H-bonding, which lowers it) |
 | IR | C=O of amide | **1660 cm<sup>−1</sup>** |
-| IR | C≡N of nitrile | **2200 cm<sup>−1</sup>** |
+| IR | C≡N of nitrile | **2200 cm<sup>−1</sup>** (nitriles fall at 2210–2260; Ch 14 rounds it to 2250) |
 | <sup>1</sup>H NMR | carboxylic acid O–H | **12 ppm** (very deshielded) |
 | <sup>1</sup>H NMR | amide N–H | **7.5–8.5 ppm** |
 | <sup>1</sup>H NMR | α-H | **2–2.5 ppm** |
