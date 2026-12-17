@@ -283,6 +283,56 @@ from ch c4 330 "NH2"
 color ch blue
 tint blue c4-ch`,
 
+  'cyclic-hemiacetal': `alt: 4-Hydroxybutanal with a trace of acid closes into a five-membered ring: the OH adds to the C=O, giving a cyclic hemiacetal with an OH on the carbon next to the ring oxygen.
+at a1 0 0
+from ao a1 90 "O"
+bond a1=ao
+from a2 a1 330
+from a3 a2 30
+from a4 a3 330
+from ah a4 30 "OH"
+color ao ah red
+tint red a1-ao
+arrow 4.4 0.2 6.4 0.2 eq
+text 5.4 0.65 "H_{3}O^{+} (cat.)" num
+at r1 7.9 0.851
+at r2 8.709 0.263 "O"
+at r3 8.4 -0.688
+at r4 7.4 -0.688
+at r5 7.091 0.263
+bond r1-r2
+bond r2-r3
+bond r3-r4
+bond r4-r5
+bond r5-r1
+from rh r1 90 0.8 "OH"
+color r2 rh red
+tint red r1-r2`,
+
+  'dcc-coupling': `alt: A carboxylic acid R–CO2H and an amine H2N–R′ with DCC give the amide R–CO–NH–R′: the acid's OH is replaced by the amine's N.
+at r 0 0 "R"
+from c r 30
+from o c 90 "O"
+bond c=o
+from x c 330 "OH"
+color x red
+tint red c-x
+text 2.9 0 "+" bold
+at n 3.85 0 "H2N"
+from n2 n 0 "R′"
+color n blue
+arrow 5.65 0 7.35 0
+text 6.5 0.4 "DCC" num
+origin 7.95 0
+at s 0 0 "R"
+from sc s 30
+from so sc 90 "O"
+bond sc=so
+from sn sc 330 "NH"
+from sr sn 30 "R′"
+color sn blue
+tint blue sc-sn`,
+
   'hbr-addition': `alt: 2-Methylpropene reacts with HBr to give 2-bromo-2-methylpropane: H adds to the CH2 end and Br to the carbon with two methyls (Markovnikov).
 at d 0 -0.2
 from d1 d 210

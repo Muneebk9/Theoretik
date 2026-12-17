@@ -180,3 +180,9 @@ mark zc zn2
 origin 0 0
 text 12.2 -2.7 "Boc-Ala-Gly-OEt: new amide bond" cap
 ```
+
+**Watch it step by step.** DCC activates the acid as an O-acylisourea, the amine adds to the C=O, and the urea leaves:
+
+```widget
+mechanism dcc-coupling
+```
