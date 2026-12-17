@@ -296,7 +296,8 @@ function mount(M){
       var n=Math.floor(o+0.03),fr=clamp(o-n,0,1),inner=b.flags.inner;
       if(inner){ /* ring double bond: one line on the ring bond, the second inside the ring, shortened (ACS style) */
         var ci=proj(inner),mx=(s.x1+s.x2)/2,my=(s.y1+s.y2)/2,side=((ci.x-mx)*nx+(ci.y-my)*ny)>=0?1:-1,sh=0.6*g;
-        if(n>=2)return par(0,0)+par(g*side,sh);
+        if(n>=3)return par(0,0)+par(g*side,sh)+par(-g*side,sh);   /* ring triple (benzyne): third line outside */
+        if(n===2)return par(0,0)+par(g*side,sh)+(fr>0.03?par(-g*side,sh,LW,DOT+' opacity="'+op(clamp(fr*1.6,0,1))+'"'):'');
         if(fr>0.03)return par(0,0)+par(g*side,sh,LW,DOT+' opacity="'+op(clamp(fr*1.6,0,1))+'"');
       } else {   /* acyclic: double centred on the bond axis, triple = centre ± spacing */
         if(n>=3)return par(0,0)+par(g,0)+par(-g,0);

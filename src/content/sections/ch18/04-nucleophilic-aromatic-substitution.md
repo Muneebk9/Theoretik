@@ -120,3 +120,9 @@ origin 0 0
 color qs0
 text 12.6 -2.6 "3-methylaniline" start
 ```
+
+**Watch it step by step.** Elimination to benzyne, then addition of amide and protonation:
+
+```widget
+mechanism benzyne
+```

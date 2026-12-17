@@ -586,6 +586,45 @@ bond b5=b6
 from bb b2 30 "Br"
 color bb blue
 tint blue b2-bb`,
+  benzyne: `alt: 4-Chlorotoluene reacts with sodium amide in liquid ammonia through benzyne to give 4-methylaniline (plus 3-methylaniline).
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+from acl a1 90 "Cl"
+from am a4 270
+color acl red
+tint red a1-acl
+arrow 1.85 0.35 4.15 0.35
+text 3.0 0.8 "NaNH_{2}" num blue
+text 3.0 -0.1 "NH_{3}(l)" num
+origin 6.0 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bn b1 90 "NH2"
+from bm b4 270
+color bn blue
+tint blue b1-bn`,
+  'fc-alkylation': `alt: Benzene reacts with 1-chloropropane and aluminum chloride to give isopropylbenzene: the chain attaches through its middle carbon because the cation rearranges.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+arrow 1.85 0.35 4.75 0.35
+text 3.3 0.8 "CH_{3}CH_{2}CH_{2}Cl" num blue
+text 3.3 -0.1 "AlCl_{3}" num
+origin 6.6 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bc b2 30
+from bm1 bc 90
+from bm2 bc 330
+color bc blue
+tint blue b2-bc`,
   'fc-acylation': `alt: Benzene reacts with acetyl chloride and aluminum chloride to give acetophenone: an acetyl group (C=O with a methyl) replaces one H on the ring.
 ring a 0 0 6 90
 bond a1=a2
@@ -621,6 +660,22 @@ bond b5=b6
 from bn b2 30 "NO2"
 color bn blue
 tint blue b2-bn`,
+  sulfonation: `alt: Benzene reacts with fuming sulfuric acid (SO3 in H2SO4) to give benzenesulfonic acid: SO3H replaces one H on the ring.
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+arrow 1.85 0.35 4.15 0.35
+text 3.0 0.8 "SO_{3}" num blue
+text 3.0 -0.1 "H_{2}SO_{4}" num
+origin 6.0 0
+ring b 0 0 6 90
+bond b1=b2
+bond b3=b4
+bond b5=b6
+from bs b2 30 "SO3H"
+color bs blue
+tint blue b2-bs`,
   snar: `alt: 1-Chloro-4-nitrobenzene reacts with sodium methoxide to give 1-methoxy-4-nitrobenzene: OCH3 replaces the Cl para to the nitro group.
 ring a 0 0 6 90
 bond a1=a2
@@ -1054,6 +1109,26 @@ from b3 b2 30
 from bo b3 330 "OH"
 color bo red
 tint blue b3-bo`,
+  'socl2-acid': `alt: Propanoic acid reacts with thionyl chloride to give propanoyl chloride: Cl replaces the OH, and SO2 and HCl are released.
+at a1 0 0
+from a2 a1 330
+from a3 a2 30
+from ao a3 90 "O"
+bond a3=ao
+from ah a3 330 "OH"
+color ah red
+tint red a3-ah
+arrow 3.3 0.1 5.3 0.1
+text 4.3 0.55 "SOCl_{2}" num blue
+origin 5.9 0
+at b1 0 0
+from b2 b1 330
+from b3 b2 30
+from bo b3 90 "O"
+bond b3=bo
+from bc b3 330 "Cl"
+color bc blue
+tint blue b3-bc`,
   'acyl-chloride-amine': `alt: Propanoyl chloride reacts with dimethylamine and pyridine to give N,N-dimethylpropanamide: the Cl on the carbonyl carbon is replaced by N(CH3)2.
 at c1 0 -0.25
 from c2 c1 330

@@ -63,6 +63,12 @@ text 11.0 -4.2 "1° cation → 2° by a" num start
 text 11.0 -4.7 "hydride shift" num start
 ```
 
+**Watch it step by step.** 1-Chloropropane and AlCl<sub>3</sub>: an H shifts over as Cl leaves, and the ring attacks the 2° cation:
+
+```widget
+mechanism fc-alkylation
+```
+
 **When it fails (no reaction):**
 - The halide is on an **sp<sup>2</sup>** carbon (vinyl or aryl halides). Only **sp<sup>3</sup>** alkyl halides work.
 - The ring has a **strong deactivator** such as NO<sub>2</sub>.
