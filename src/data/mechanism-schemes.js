@@ -224,6 +224,27 @@ from ch c 90
 from br ch 30 "Br"
 color br blue
 tint blue ch-br`,
+  'double-elimination': `alt: 2,3-Dibromopentane reacts with two equivalents of sodium amide to give pent-2-yne: both bromines and two hydrogens are removed.
+at a1 0 0
+from a2 a1 30
+from a3 a2 330
+from a4 a3 30
+from a5 a4 330
+from bx a2 90 0.8 "Br"
+from by a3 270 0.8 "Br"
+color bx red
+color by red
+arrow 4.0 0.2 5.8 0.2
+text 4.9 0.65 "2 NaNH_{2}" num blue
+origin 6.4 0
+at p1 0 0
+from p2 p1 0
+from p3 p2 0
+bond p2#p3
+from p4 p3 0
+from p5 p4 30
+tint blue p2#p3`,
+
   'acetylide-alkylation': `alt: Propyne reacts with NaNH2 and then bromoethane to give pent-2-yne; the new carbon-carbon bond joins the alkyne to the ethyl group.
 at a1 0 0
 from a2 a1 0
@@ -242,6 +263,24 @@ bond b2#b3
 from b4 b3 0
 from b5 b4 60
 tint blue b3-b4 b4-b5`,
+  'dissolving-metal': `alt: Pent-2-yne with sodium in liquid ammonia gives (E)-pent-2-ene, the trans alkene.
+at s1 0 0
+from s2 s1 0
+from s3 s2 0
+bond s2#s3
+from s4 s3 0
+from s5 s4 30
+arrow 4.5 0.2 6.3 0.2
+text 5.4 0.65 "Na, NH_{3}(l)" num blue
+origin 6.9 0
+at w1 0 0
+from w2 w1 30
+from w3 w2 330
+bond w2=w3
+from w4 w3 30
+from w5 w4 330
+tint blue w2=w3`,
+
   'keto-enol': `alt: The enol prop-1-en-2-ol, with OH on the carbon of a C=C, rearranges with acid to propanone (acetone), a ketone.
 at e 0 0
 from em e 210
@@ -477,6 +516,60 @@ from f1 f2 180
 from f0 f1 240
 color fx blue
 tint blue f2-fx fx-fm`,
+  'diene-hbr': `alt: Isoprene reacts with HBr to give the 1,4-product, 1-bromo-3-methylbut-2-ene, in which H and Br have added to the two ends and the C=C has moved to the middle.
+at a1 0 0
+from a2 a1 30
+bond a1=a2
+from a3 a2 330
+from a4 a3 30
+bond a3=a4
+from am a2 90
+arrow 3.0 0.2 4.6 0.2
+text 3.8 0.65 "HBr" num blue
+origin 5.2 0
+at p1 0 0
+from p2 p1 30
+from p3 p2 330
+bond p2=p3
+from p4 p3 30
+from pm p2 90
+from pb p4 330 "Br"
+color pb blue
+tint blue p4-pb`,
+
+  'diels-alder': `alt: Buta-1,3-diene in the s-cis shape and methyl acrylate react with heat to give methyl cyclohex-3-ene-1-carboxylate; the two new sigma bonds close a six-membered ring.
+at d1 0.6 1.0
+at d6 -0.266 0.5
+at d5 -0.266 -0.5
+at d4 0.6 -1.0
+bond d1=d6
+bond d6-d5
+bond d5=d4
+text 1.6 0 "+" bold
+at e2 2.366 0.5
+at e3 2.366 -0.5
+bond e2=e3
+from ex2 e2 30
+from eo ex2 90 "O"
+bond ex2=eo
+from ex ex2 330 "O"
+from em ex 30
+color eo red
+color ex red
+arrow 5.0 0.2 6.6 0.2
+text 5.8 0.65 "heat" num
+origin 8.0 0
+ring r 0 0 6 90
+bond r5=r6
+from rc r2 30
+from ro rc 90 "O"
+bond rc=ro
+from rx rc 330 "O"
+from rm rx 30
+color ro red
+color rx red
+tint blue r1-r2 r3-r4`,
+
   'eas-bromination': `alt: Benzene reacts with bromine and iron tribromide to give bromobenzene: Br replaces one H on the ring.
 ring a 0 0 6 90
 bond a1=a2

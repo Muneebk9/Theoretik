@@ -73,3 +73,9 @@ text 12.0 -2.4 "(E)-pent-2-ene: trans only" cap start
 - The metal (Na or Li) gives the alkyne **electrons**, one at a time.
 - This makes a **vinyl carbanion**; liquid ammonia supplies the **protons**.
 - The intermediate settles into the less crowded trans shape before the second H is added → **trans**.
+
+**Watch it step by step.** Electron, proton, electron, proton: each sodium gives one electron (fishhook arrows), and ammonia gives each proton.
+
+```widget
+mechanism dissolving-metal
+```
