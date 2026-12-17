@@ -103,6 +103,12 @@ origin 0 0
 text 9.5 -5.7 "butan-1-amine (1° amine only)" cap
 ```
 
+**Watch it step by step.** Hydroxide takes the imide N–H, the anion does S<sub>N</sub>2 on 1-bromobutane, and hydrazine sets the amine free.
+
+```widget
+mechanism gabriel
+```
+
 ## Reductive amination
 
 - [[Reductive amination]] turns an **aldehyde or ketone** into a **1°, 2° or 3° amine**.
@@ -144,4 +150,10 @@ from ch cs0 150 0.7 "H"
 from cm cs0 30
 color cs0
 text 12.2 -1.6 "N-methylcyclohexanamine" cap
+```
+
+**Watch it step by step.** The iminium ion forms, then cyanoborohydride adds a hydride to its carbon:
+
+```widget
+mechanism reductive-amination
 ```

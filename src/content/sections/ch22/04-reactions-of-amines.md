@@ -81,6 +81,12 @@ origin 0 0
 text 15.9 -5.7 "pent-2-ene: Zaitsev (minor)" cap
 ```
 
+**Watch it step by step.** The E2 step, with hydroxide reaching the H on the less crowded CH<sub>3</sub> end:
+
+```widget
+mechanism hofmann-elimination
+```
+
 ## Amines with nitrous acid (NaNO<sub>2</sub>, HCl)
 
 | Amine | Product |
