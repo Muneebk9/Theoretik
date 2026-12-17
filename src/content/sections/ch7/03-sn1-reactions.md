@@ -149,6 +149,12 @@ text 0.9 -1.3 "3° (more stable)" cap
 - A rearrangement only happens if it makes a **more stable** carbocation (usually 2° → 3°).
 - Watch for it whenever a 2° carbocation sits next to a 3° or 4° carbon.
 
+**Watch it step by step.** 2-Bromo-3-methylbutane ionizes to a 2° cation, the H next door shifts over, and water adds to the new 3° cation:
+
+```widget
+mechanism sn1-rearrangement
+```
+
 ## What makes S<sub>N</sub>1 faster
 
 **1. A more substituted carbon.** It makes a more stable carbocation (hyperconjugation).

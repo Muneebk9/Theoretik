@@ -43,6 +43,27 @@ from boh b1 30 "OH"
 color boh blue
 tint blue b1-boh`,
 
+  'sn1-rearrangement': `alt: 2-Bromo-3-methylbutane reacts with water to give 2-methylbutan-2-ol: the OH ends up one carbon over from where Br was, because the carbocation rearranges.
+at a 0 0
+from b a 30
+from c b 330
+from d c 30
+from m c 270
+from br b 90 "Br"
+color br red
+tint red b-br
+arrow 3.0 0.2 4.7 0.2
+text 3.85 0.65 "H_{2}O" num blue
+origin 5.6 0
+at a2 0 0
+from b2 a2 30
+from c2 b2 330
+from d2 c2 30
+from m2 c2 240
+from oh c2 300 "OH"
+color oh blue
+tint blue c2-oh`,
+
   e2: `alt: 2-Bromo-2-methylpropane (tert-butyl bromide) reacts with sodium ethoxide in ethanol to give 2-methylpropene: Br and a neighboring H are removed and a C=C double bond forms.
 at c 0 0
 from br c 90 "Br"
@@ -76,6 +97,34 @@ ring b 0 0 6 90
 from bm b1 90
 bond b1=b2
 tint violet b1-b2`,
+  'acid-hydration': `alt: 1-Methylcyclohexene with water and catalytic sulfuric acid gives 1-methylcyclohexan-1-ol: the OH goes on the carbon that holds the methyl (Markovnikov).
+ring a 0 0 6 90
+bond a1=a2
+from am a1 90
+arrow 1.85 0.35 3.85 0.35
+text 2.85 0.8 "H_{2}O" num blue
+text 2.85 -0.1 "H_{2}SO_{4} (cat.)" num
+origin 5.7 0
+ring b 0 0 6 90
+from bm b1 150
+from boh b1 30 "OH"
+color boh blue
+tint blue b1-boh`,
+
+  oxymercuration: `alt: 1-Methylcyclohexene with mercuric acetate in water, then sodium borohydride, gives 1-methylcyclohexan-1-ol: the OH goes on the carbon that holds the methyl (Markovnikov), with no rearrangement.
+ring a 0 0 6 90
+bond a1=a2
+from am a1 90
+arrow 1.85 0.35 4.35 0.35
+text 3.1 0.8 "1. Hg(OAc)_{2}, H_{2}O" num blue
+text 3.1 -0.1 "2. NaBH_{4}" num
+origin 6.2 0
+ring b 0 0 6 90
+from bm b1 150
+from boh b1 30 "OH"
+color boh blue
+tint blue b1-boh`,
+
   'hbr-addition': `alt: 2-Methylpropene reacts with HBr to give 2-bromo-2-methylpropane: H adds to the CH2 end and Br to the carbon with two methyls (Markovnikov).
 at d 0 -0.2
 from d1 d 210
