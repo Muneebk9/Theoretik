@@ -57,6 +57,7 @@ text 7.0 -1.6 "aryl diazonium salt" cap
 | H<sub>2</sub>O, heat | **Ar–OH** | hydroxylation |
 | H<sub>3</sub>PO<sub>2</sub> | **Ar–H** | removes the group completely |
 
+- For **Ar–I**, many textbooks simply use **KI**: iodide is reactive enough that no copper is needed.
 - Diazonium chemistry lets you put groups where direct S<sub>E</sub>Ar can't, e.g. use an NH<sub>2</sub> (o/p director) to place groups, then remove it with H<sub>3</sub>PO<sub>2</sub>.
 
 ## Azo coupling

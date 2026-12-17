@@ -94,7 +94,7 @@ text 4.3 -3.8 "as a nucleophile (S_{N}2)" num
 | Amine | [[pKa]] of the amine | pK<sub>a</sub> of its [[conjugate acid]] |
 |---|---|---|
 | ethylamine, EtNH<sub>2</sub> | 36 | 11 (EtNH<sub>3</sub><sup>+</sup>) |
-| aniline, PhNH<sub>2</sub> | 25 | 4.5 (PhNH<sub>3</sub><sup>+</sup>) |
+| aniline, PhNH<sub>2</sub> | 25 (other tables give up to ≈ 30) | 4.5 (PhNH<sub>3</sub><sup>+</sup>) |
 | pyridine | 45 (a ring C–H: pyridine has no N–H) | 5 (pyridinium) |
 
 - Higher conjugate-acid pK<sub>a</sub> = **stronger base**. Alkyl amines (≈11) are much stronger bases than aniline or pyridine (≈5).
