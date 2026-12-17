@@ -53,6 +53,12 @@ origin 0 0
 text 8.8 -1.6 "cyclohexene (new ring)" cap
 ```
 
+**Watch it step by step.** Three arrows move in a circle, all in one step: two new σ bonds and one new π bond.
+
+```widget
+mechanism diels-alder
+```
+
 ## The four rules
 
 1. The diene must be in the **s-cis** conformation (both C=C on the same side of the central single bond). An s-trans diene can't reach.

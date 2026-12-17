@@ -78,6 +78,12 @@ origin 0 0
 text 11.8 -3.3 "1,4-product (thermodynamic)" cap
 ```
 
+**Watch it step by step.** H⁺ adds to C1, the allylic cation's + is shared by C2 and C4 (resonance), and bromide adds at C4 to give the 1,4-product.
+
+```widget
+mechanism diene-hbr
+```
+
 ## Kinetic vs thermodynamic product
 
 | | 1,2-product | 1,4-product |

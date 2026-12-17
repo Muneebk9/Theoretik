@@ -77,6 +77,12 @@ from q5 q4 30
 origin 0 0
 ```
 
+**Watch it step by step.** Amide removes an H that is anti to a Br (E2), giving a vinyl bromide. The leftover H and Br are trans, so a second amide does a second E2 and the C=C becomes a C≡C.
+
+```widget
+mechanism double-elimination
+```
+
 **Tip:** to make a **terminal** alkyne this way, add water at the end. NaNH<sub>2</sub> also removes the acidic terminal H, so the product comes out as the acetylide until it is protonated.
 
 ## From a smaller alkyne
