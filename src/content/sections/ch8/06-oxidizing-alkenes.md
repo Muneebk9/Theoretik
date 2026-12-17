@@ -15,6 +15,12 @@ Reagents: 1. OsO<sub>4</sub> &nbsp;2. NaHSO<sub>3</sub>, H<sub>2</sub>O &nbsp;**
 - **Syn addition:** both OH's add to the **same face**, in one **concerted** step.
 - OsO<sub>4</sub> is toxic and expensive, so it is often used in a **catalytic** amount with **NMO** (*N*-methylmorpholine *N*-oxide), which re-oxidizes the osmium.
 
+**Watch it step by step.** OsO<sub>4</sub> adds both O’s to one face, then the workup frees the cis diol:
+
+```widget
+mechanism oso4-dihydroxylation
+```
+
 ## Epoxidation
 
 Reagent: a **peroxyacid** (RCO<sub>3</sub>H). Common ones: **mCPBA** (*meta*-chloroperoxybenzoic acid) and peroxyacetic acid (CH<sub>3</sub>CO<sub>3</sub>H).
@@ -123,3 +129,9 @@ origin 0 0
 - **Oxidative** workup: 1. O<sub>3</sub> &nbsp;2. H<sub>2</sub>O<sub>2</sub>. That aldehyde is oxidized further to a **carboxylic acid**.
 - A C=C carbon with two R groups becomes a **ketone** either way.
 - **Mechanism:** O<sub>3</sub> adds to make a **molozonide**, which rearranges to an **ozonide**. The workup then reduces or oxidizes the ozonide to the final products.
+
+**Watch it step by step.** Molozonide, split, recombine to the ozonide, then DMS:
+
+```widget
+mechanism ozonolysis
+```
