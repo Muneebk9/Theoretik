@@ -43,6 +43,12 @@ mark r1
 text 8.2 -1.6 "cyclic hemiacetal (favored)" cap
 ```
 
+**Watch it step by step.** With a trace of acid, the C=O is protonated, the chain’s own OH closes the ring, and water takes the extra H.
+
+```widget
+mechanism cyclic-hemiacetal
+```
+
 ## Haworth projections
 
 - The ring is drawn **flat**, seen from the side: ring O at the **back right**, the old C=O carbon (**C1**) at the **right**.

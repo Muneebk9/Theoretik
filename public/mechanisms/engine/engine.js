@@ -161,7 +161,10 @@ function mount(M){
   var ST={line:.034,font:.27,dbl:.18,wedge:.14,hash:.17,margin:.07,stick:.12};
   [M.style,window.THEORETIK_STYLE].forEach(function(o){if(o)for(var key in o)ST[key]=o[key];});
   var FS=ST.font*S, LW=ST.line*S, QS=S/100;   /* base px; multiplied by k (small-screen boost) when drawn */
-  function labelW(id){var A=M.atoms[id],l=A.label===undefined?A.el:A.label;if(!l)return 0;return (A.rv||l.length===1)?0.37*FS:0.62*FS;}
+  /* per-state label override: state.labels = {id:'C'} (e.g. show the C of a linear N=C=N only while it is linear) */
+  var CURLAB={};
+  function lab(id){var A=M.atoms[id];return Object.prototype.hasOwnProperty.call(CURLAB,id)?CURLAB[id]:(A.label===undefined?A.el:A.label);}
+  function labelW(id){var A=M.atoms[id],l=lab(id);if(!l)return 0;return (A.rv||l.length===1)?0.37*FS:0.62*FS;}
   function labelR(id){var w=labelW(id);return w?w+ST.margin*S:0;}
   /* distance from an atom centre to just outside what is drawn there, in direction a (final px) */
   function rimPx(id,a){if(opt.model)return ELEMENTS[M.atoms[id].el].r*S*(1+0.12*(curP[id]?curP[id].z:0))+0.05*S*k;
@@ -325,7 +328,7 @@ function mount(M){
     return out;
   }
   function labelSkel(id,F,o){
-    var A=M.atoms[id],l=A.label===undefined?A.el:A.label,p=F.P[id],col=(ELEMENTS[A.el]||{}).col;
+    var A=M.atoms[id],l=lab(id),p=F.P[id],col=(ELEMENTS[A.el]||{}).col;
     if(!l)return '';
     if(!A.rv)return chem(l,'middle',p.x,p.y,col,o);
     var nb=A.attach&&F.P[A.attach];
@@ -356,6 +359,8 @@ function mount(M){
         out+='<g opacity="'+op(it.v)+'">'+g+'</g>';return;}
       var a=M.atoms[it.a],q2=F.P[it.a],E=ELEMENTS[a.el],R=E.r*S*(1+0.12*q2.z);
       out+='<circle cx="'+f(q2.x)+'" cy="'+f(q2.y)+'" r="'+f(R)+'" fill="url(#'+E.grad+')" stroke="rgba(2,24,61,.25)" stroke-width="0.8" opacity="'+op(F.vis[it.a])+'"/>';
+      /* a condensed group (R, Cy) shown as one ball carries its name */
+      if(a.ball)out+='<text x="'+f(q2.x)+'" y="'+f(q2.y)+'" text-anchor="middle" dominant-baseline="central" font-size="'+f(R*0.9)+'" font-weight="600" fill="#fff" opacity="'+op(F.vis[it.a])+'" aria-hidden="true">'+a.ball+'</text>';
     });
     return out;
   }
@@ -373,13 +378,13 @@ function mount(M){
   /* ---------- render ---------- */
   function render(){
     var w=stage.clientWidth||W; k=clamp(620/w,1,1.55);
-    var F=frame(t);if(opt.model)adjustH(F);curP=F.P;var P=F.P, out='', LP=lonePairs(F);
+    var F=frame(t);CURLAB=(F.e<0.5?F.A:F.B).labels||{};if(opt.model)adjustH(F);curP=F.P;var P=F.P, out='', LP=lonePairs(F);
     var atState=Math.abs(t-Math.round(t))<0.002, si=stateIdx();
     var arrowsHidden=opt.prac&&!arrowStateSolved(F.i);
     var hlOK=!(opt.prac&&!arrowStateSolved(F.i)&&(F.A.arrows||[]).length);
 
     /* halos for labelled heteroatoms / labelled carbons */
-    if(!opt.model)ids.forEach(function(id){var A=M.atoms[id],l=A.label===undefined?A.el:A.label,E=ELEMENTS[A.el];
+    if(!opt.model)ids.forEach(function(id){var A=M.atoms[id],l=lab(id),E=ELEMENTS[A.el];
       if(!l||A.rv||!E.halo||A.el==='H'||A.skel===false)return;var R=(labelW(id)+0.45*FS)*k*(1+0.18*P[id].z);
       out+='<circle cx="'+f(P[id].x)+'" cy="'+f(P[id].y)+'" r="'+f(R)+'" fill="url(#'+E.halo+')" opacity="'+op(F.vis[id])+'"/>';});
     /* glow on the reacting centre */

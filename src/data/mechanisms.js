@@ -276,5 +276,13 @@ export const MECHANISMS = [
     title: 'Gabriel synthesis',
     summary: 'Hydroxide removes the imide N–H, the phthalimide anion does SN2 on a 1° alkyl halide, and hydrazine releases the clean 1° amine.',
     keywords: ['Gabriel synthesis', 'phthalimide', 'potassium phthalimide', 'KOH', 'SN2', '1° amine', 'primary amine', 'hydrazine', 'H2NNH2', 'phthalhydrazide', 'N-alkylphthalimide', 'imide', 'overalkylation', '1-bromobutane', 'butan-1-amine'] },
+  { slug: 'cyclic-hemiacetal', data: 'cyclic-hemiacetal', unit: 'ch24', name: 'Cyclic hemiacetal (ring closing)', nameHtml: 'Cyclic hemiacetal (ring closing)',
+    title: 'Cyclic hemiacetal formation',
+    summary: 'How sugars close into rings: the C=O is protonated, the chain’s own OH attacks the carbonyl carbon, and water removes the extra H.',
+    keywords: ['cyclic hemiacetal', 'hemiacetal', 'ring closing', 'cyclization', 'sugar', 'carbohydrate', 'anomer', 'anomeric carbon', 'alpha', 'beta', 'furanose', 'pyranose', '4-hydroxybutanal', 'intramolecular', 'H3O+', 'acid catalysis', 'mutarotation'] },
+  { slug: 'dcc-coupling', data: 'dcc-coupling', unit: 'ch26', name: 'DCC coupling (amide bond)', nameHtml: 'DCC coupling (amide bond)',
+    title: 'DCC coupling (amide bond)',
+    summary: 'DCC turns the acid’s OH into a leaving group (O-acylisourea); the amine adds to the C=O, the urea leaves, and an amide bond forms.',
+    keywords: ['DCC', 'dicyclohexylcarbodiimide', 'peptide coupling', 'peptide bond', 'amide bond', 'amide formation', 'O-acylisourea', 'DCU', 'dicyclohexylurea', 'carbodiimide', 'peptide synthesis', 'amino acid', 'nucleophilic acyl substitution', 'activated acid'] },
 ];
 export const mechanismsForUnit = (unitId) => MECHANISMS.filter((m) => m.unit === unitId);
