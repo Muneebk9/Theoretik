@@ -264,5 +264,17 @@ export const MECHANISMS = [
     title: 'Fischer esterification',
     summary: 'Six acid-catalyzed steps: protonate the C=O, add methanol, shuttle a proton, turn an OH into water, lose water, deprotonate.',
     keywords: ['Fischer esterification', 'ester', 'carboxylic acid', 'methanol', 'H2SO4', 'acid catalysis', 'tetrahedral intermediate', 'proton transfer', 'equilibrium', 'Le Chatelier', 'PADPED', 'nucleophilic acyl substitution'] },
+  { slug: 'reductive-amination', data: 'reductive-amination', unit: 'ch22', name: 'Reductive amination', nameHtml: 'Reductive amination',
+    title: 'Reductive amination',
+    summary: 'The amine and the C=O form an iminium ion; NaBH3CN then gives hydride to the iminium carbon, turning C=O into C–N.',
+    keywords: ['reductive amination', 'NaBH3CN', 'sodium cyanoborohydride', 'iminium ion', 'imine', 'amine synthesis', 'methylamine', 'cyclohexanone', 'hydride', '2° amine', 'NaBH(OAc)3'] },
+  { slug: 'hofmann-elimination', data: 'hofmann-elimination', unit: 'ch22', name: 'Hofmann elimination', nameHtml: 'Hofmann elimination',
+    title: 'Hofmann elimination',
+    summary: 'Hydroxide takes an H from the less hindered CH3 end, anti to the bulky N(CH3)3+ group, in one E2 step: the less substituted alkene is major.',
+    keywords: ['Hofmann elimination', 'Hofmann product', 'E2', 'trimethylammonium', 'quaternary ammonium', 'exhaustive methylation', 'CH3I', 'Ag2O', 'less substituted alkene', 'anti-Zaitsev', 'anti-periplanar', 'pent-1-ene', 'amine'] },
+  { slug: 'gabriel', data: 'gabriel', unit: 'ch22', name: 'Gabriel synthesis', nameHtml: 'Gabriel synthesis',
+    title: 'Gabriel synthesis',
+    summary: 'Hydroxide removes the imide N–H, the phthalimide anion does SN2 on a 1° alkyl halide, and hydrazine releases the clean 1° amine.',
+    keywords: ['Gabriel synthesis', 'phthalimide', 'potassium phthalimide', 'KOH', 'SN2', '1° amine', 'primary amine', 'hydrazine', 'H2NNH2', 'phthalhydrazide', 'N-alkylphthalimide', 'imide', 'overalkylation', '1-bromobutane', 'butan-1-amine'] },
 ];
 export const mechanismsForUnit = (unitId) => MECHANISMS.filter((m) => m.unit === unitId);

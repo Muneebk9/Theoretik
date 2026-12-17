@@ -214,6 +214,75 @@ bond b2=bo
 color bo blue
 tint blue b2-bo`,
 
+  'reductive-amination': `alt: Cyclohexanone with methylamine and acid, then sodium cyanoborohydride, gives N-methylcyclohexanamine: the C=O becomes C–NH–CH3.
+ring a 0 0 6 90
+from ao a1 90 0.85 "O"
+bond a1=ao
+color ao red
+tint red a1-ao
+arrow 1.9 0.35 4.5 0.35
+text 3.2 0.8 "CH_{3}NH_{2}, H^{+}" num blue
+text 3.2 -0.1 "NaBH_{3}CN" num
+origin 6.3 0
+ring b 0 0 6 90
+from bn b1 90 0.85 "NH"
+from bm bn 30 0.85
+color bn blue
+tint blue b1-bn`,
+
+  'hofmann-elimination': `alt: Pentan-2-amine with excess methyl iodide, then silver oxide, water and heat, gives pent-1-ene: the double bond forms toward the CH3 end, the less substituted side.
+at a1 0 0
+from a2 a1 30
+from an a2 90 "NH2"
+from a3 a2 330
+from a4 a3 30
+from a5 a4 330
+color an red
+tint red a2-an
+arrow 4.3 0.1 7.3 0.1
+text 5.8 0.55 "1. CH_{3}I (excess)" num blue
+text 5.8 -0.35 "2. Ag_{2}O, H_{2}O, heat" num
+origin 7.9 0
+at b1 0 0
+from b2 b1 30
+bond b1=b2
+from b3 b2 330
+from b4 b3 30
+from b5 b4 330
+tint blue b1-b2`,
+
+  'gabriel': `alt: Phthalimide with KOH, then 1-bromobutane, then hydrazine gives butan-1-amine: the butyl group ends up on a clean NH2 with no overalkylation.
+origin 0.866 0
+ring a 0 0 6 90
+bond a1=a2
+bond a3=a4
+bond a5=a6
+origin 0 0
+at ap2 2.683 0.809
+at an 3.271 0 "NH"
+at ap4 2.683 -0.809
+bond a2-ap2
+bond ap2-an
+bond an-ap4
+bond ap4-a3
+from ao1 ap2 72 0.85 "O"
+bond ap2=ao1
+from ao2 ap4 288 0.85 "O"
+bond ap4=ao2
+color an blue
+arrow 4.4 0 7.6 0
+text 6.0 1.2 "1. KOH" num
+text 6.0 0.4 "2. CH_{3}(CH_{2})_{3}Br" num blue
+text 6.0 -0.55 "3. H_{2}NNH_{2}" num
+origin 8.1 -0.25
+at c1 0 0
+from c2 c1 30
+from c3 c2 330
+from c4 c3 30
+from ch c4 330 "NH2"
+color ch blue
+tint blue c4-ch`,
+
   'hbr-addition': `alt: 2-Methylpropene reacts with HBr to give 2-bromo-2-methylpropane: H adds to the CH2 end and Br to the carbon with two methyls (Markovnikov).
 at d 0 -0.2
 from d1 d 210
