@@ -100,3 +100,32 @@ The C–X carbon is an **electrophile**. Two things can happen:
 **Nucleophile vs base:** often the same species (HO⁻, RO⁻). Acting as a **base**, it grabs a proton. Acting as a **nucleophile**, it attacks an electron-poor atom, usually carbon.
 
 - Nucleophilicity increases **going left across a row** and **down a column** of the periodic table. Bigger, more polarizable atoms make better nucleophiles.
+
+```quiz
+- q: Which is the best leaving group?
+  choices:
+    - text: F^{−}
+      why: Fluorine is the most electronegative, but F^{−} is small and fairly basic. It’s the worst halide leaving group.
+    - text: HO^{−}
+      why: Hydroxide is a strong base, so it holds on to carbon. Strong bases are poor leaving groups.
+    - text: Cl^{−}
+      why: Chloride is decent, but bigger halides are better.
+    - text: I^{−}
+      ok: true
+      why: Right. Iodide is the biggest, so it spreads its charge best. It’s the weakest base and the best leaving group here.
+  steps:
+    - "A good leaving group is a **weak base**: happy to leave holding the electron pair."
+    - "Down the halogen column, ions get bigger and spread their charge more → weaker bases."
+    - "So F^{−} ≪ Cl^{−} < Br^{−} < I^{−}; HO^{−} is a strong base and leaves poorly → **I^{−}**."
+- q: Which is the better nucleophile?
+  choices:
+    - text: HO^{−}
+      why: Hydroxide is the stronger base, but nucleophilicity rises **down** a column. S is bigger and more polarizable than O.
+    - text: HS^{−}
+      ok: true
+      why: Right. Sulfur is below oxygen, so HS^{−} is bigger, more polarizable and the better nucleophile.
+  steps:
+    - "O and S are in the same column."
+    - "Down a column, atoms get bigger and more polarizable → better nucleophiles."
+    - "So **HS^{−}** > HO^{−}, even though HO^{−} is the stronger base."
+```

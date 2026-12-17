@@ -427,3 +427,32 @@ A **[[catalyst]]**:
 - **Endothermic step:** the TS is closer to the products, so it is "late" and looks like the products.
 
 **Why it matters:** making a carbocation is uphill, so its TS looks like the carbocation. Anything that stabilizes the carbocation also lowers that TS. That is why more stable carbocations form faster.
+
+```quiz
+- q: Two molecules join to make one ring (acyclic → cyclic). What is the sign of ΔS°?
+  choices:
+    - text: Positive
+      why: Fewer molecules and a closed ring both mean **less** disorder, so ΔS° goes down.
+    - text: Negative
+      ok: true
+      why: Right. 2 molecules → 1 and a ring closing both lower the disorder.
+    - text: Zero
+      why: The number of molecules changes (2 → 1), so the disorder changes too.
+  steps:
+    - "2 molecules → 1 molecule: ΔS° < 0."
+    - "Ring closing: ΔS° < 0."
+    - "Both point the same way → **ΔS° is negative**."
+- q: A step is strongly **endothermic**. By the Hammond postulate, what does its transition state look like?
+  choices:
+    - text: The reactants
+      why: That’s an exothermic step, where the TS is close in energy to the reactants.
+    - text: The products
+      ok: true
+      why: Right. Uphill steps have a late TS that sits close in energy to the products, so it looks like them.
+    - text: Halfway between them, always
+      why: The TS shifts toward whichever side is closer in energy. It’s only halfway when ΔH° is about zero.
+  steps:
+    - "Hammond: the TS looks like the species closest to it in energy."
+    - "Endothermic → products are high, near the top of the hump."
+    - "So the TS is **late** and looks like the products (e.g., carbocation formation: the TS looks like the carbocation)."
+```

@@ -140,3 +140,30 @@ text 2.0 -1.5 "C1" num start
 ```
 
 Check it: both drawings give (2*R*,3*R*), and the result is the threo isomer.
+
+```quiz
+- q: Which change to a Fischer projection still shows the **same** molecule?
+  choices:
+    - text: Rotating it 90°
+      why: A 90° turn puts the horizontal (toward you) bonds on the vertical (away) positions, which inverts every stereocenter.
+    - text: Rotating it 180° in the plane of the page
+      ok: true
+      why: Right. Horizontal bonds stay horizontal and vertical stay vertical, so nothing inverts.
+    - text: Swapping two groups on one stereocenter
+      why: One swap inverts that stereocenter (R ↔ S). It takes two swaps to get back.
+  steps:
+    - "In a Fischer projection, horizontal = toward you, vertical = away."
+    - "A 180° turn keeps every bond on the same kind of line, so it’s the same molecule."
+    - "A 90° turn or a single swap inverts stereocenters."
+- q: In a Fischer projection, H is on a horizontal line and 1 → 2 → 3 runs clockwise. What is the configuration?
+  choices:
+    - text: R
+      why: Horizontal bonds point toward you, so H is toward you. Flip the reading.
+    - text: S
+      ok: true
+      why: Right. H on a horizontal line points toward you, so clockwise flips to *S*.
+  steps:
+    - "Horizontal bonds come toward you."
+    - "Group 4 (H) toward you → read 1 → 2 → 3, then flip."
+    - "Clockwise → flip → **S**."
+```

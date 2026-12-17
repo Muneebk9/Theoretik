@@ -169,3 +169,32 @@ text 0.9 -1.3 "3° (more stable)" cap
 | water | methanol | ethanol | acetic acid | ammonia |
 
 **4. A weak nucleophile.** Usually neutral (H<sub>2</sub>O, ROH). Strong, charged nucleophiles push toward S<sub>N</sub>2 instead.
+
+```quiz
+- q: A single enantiomer of 3-chloro-3-methylhexane reacts with water by S_{N}1. What do you get?
+  choices:
+    - text: One enantiomer, with inversion
+      why: Inversion is the S_{N}2 result. In S_{N}1 the nucleophile attacks a flat carbocation.
+    - text: One enantiomer, with the same configuration
+      why: The stereocenter is lost when the carbocation forms, so the starting configuration isn’t kept.
+    - text: A racemic mixture of 3-methylhexan-3-ol
+      ok: true
+      why: Right. The carbocation is flat (sp^{2}), so water adds to either face equally.
+  steps:
+    - "Step 1: Cl^{−} leaves → 3° carbocation, sp^{2} and flat."
+    - "Step 2: water attacks the top or bottom face equally often."
+    - "Two enantiomers in equal amounts → **racemic** 3-methylhexan-3-ol (after losing H^{+})."
+- q: 2-Bromo-3-methylbutane reacts in water by S_{N}1. What is the main product?
+  choices:
+    - text: 3-methylbutan-2-ol
+      why: That’s what you’d get without a rearrangement. The 2° carbocation sits next to a 3° carbon, so it shifts first.
+    - text: 2-methylbutan-2-ol
+      ok: true
+      why: Right. A 1,2-hydride shift turns the 2° carbocation into a 3° one, and water adds there.
+    - text: 2-methylbutan-1-ol
+      why: That would need a 1° carbocation. Carbocations only shift to become **more** stable.
+  steps:
+    - "Br^{−} leaves → a 2° carbocation on C2."
+    - "C3 is next door and carries an H (it’s a 3° carbon). The H moves over with its electrons: **1,2-hydride shift** → 3° carbocation."
+    - "Water attacks the 3° carbon, then loses H^{+} → **2-methylbutan-2-ol**."
+```

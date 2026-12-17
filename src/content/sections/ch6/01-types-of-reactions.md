@@ -432,3 +432,34 @@ from pb p 90 "Br"
 - The **more stable carbocation** is the one that forms.
 - Step 1 involves two species (alkene and HBr) and is the slow step, so: rate = k[alkene][HBr].
 - Two steps with an intermediate, so the energy diagram has **two humps**.
+
+```quiz
+- q: In an S_{N}1 reaction, you double the concentration of the nucleophile. What happens to the rate?
+  choices:
+    - text: It doubles
+      why: That’s S_{N}2, where the nucleophile is in the slow step. In S_{N}1 it only reacts after the slow step.
+    - text: It stays the same
+      ok: true
+      why: Right. S_{N}1 rate = k[electrophile]. The nucleophile isn’t in the slow step, so it doesn’t appear in the rate law.
+    - text: It quadruples
+      why: Doubling one concentration can at most double the rate. And in S_{N}1 the nucleophile isn’t in the rate law at all.
+  steps:
+    - "S_{N}1 step 1 (slow): the leaving group leaves → carbocation. Only the electrophile is involved."
+    - "Step 2 (fast): the nucleophile attacks."
+    - "Only species in the slow step appear in the rate law: rate = k[electrophile]. More nucleophile → **no change**."
+- q: In a reaction with two steps, which step is the rate-determining step?
+  choices:
+    - text: Always the first step
+      why: It often is (as in S_{N}1 and E1), but the rule is about the highest transition state, wherever it falls.
+    - text: The step with the highest transition state
+      ok: true
+      why: Right. The highest hump on the energy diagram is the hardest to get over, so it sets the overall speed.
+    - text: The step that releases the most energy
+      why: How much energy a step releases (ΔH) doesn’t set its speed. Speed depends on the barrier, the transition state.
+    - text: The last step
+      why: The last step is often fast, like a nucleophile capturing a carbocation. Look for the highest hump instead.
+  steps:
+    - "Each step has its own transition state (a hump) on the energy diagram."
+    - "The reaction can’t go faster than its hardest step to get over."
+    - "So the **rate-determining step** is the one with the **highest transition state**."
+```

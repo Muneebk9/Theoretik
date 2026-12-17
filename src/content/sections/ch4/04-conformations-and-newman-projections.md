@@ -97,3 +97,34 @@ text 10.8 -1.65 "syn (fully eclipsed)" cap
 - **[[Steric strain]]:** big groups crowding each other in space. The gauche CH<sub>3</sub>'s bump slightly; syn CH<sub>3</sub>'s collide head-on.
 
 **Rule of thumb:** staggered beats eclipsed, and big groups want to be as far apart as possible. So anti is the most stable and syn the least.
+
+```quiz
+- q: Looking down the C2–C3 bond of butane, which conformation has the lowest energy?
+  choices:
+    - text: Gauche
+      why: Gauche is staggered, but the two CH_{3}’s are only 60° apart and bump slightly (steric strain).
+    - text: Anti
+      ok: true
+      why: Right. It’s staggered (no torsional strain) and the CH_{3}’s are 180° apart (no steric strain).
+    - text: Eclipsed (CH_{3} behind H)
+      why: Every eclipsed conformation has torsional strain, so it’s higher than both staggered ones.
+    - text: Syn (CH_{3} behind CH_{3})
+      why: That’s the highest one. It’s eclipsed and the two CH_{3}’s collide head-on.
+  steps:
+    - "Staggered beats eclipsed (no torsional strain): that leaves anti or gauche."
+    - "Big groups want to be far apart: anti (180°) beats gauche (60°)."
+    - "So the order is anti < gauche < eclipsed < syn (lowest to highest energy)."
+- q: Ethane has only H’s on each carbon. What makes its eclipsed conformation higher in energy than staggered?
+  choices:
+    - text: Torsional strain
+      ok: true
+      why: Right. When bonds line up, their electron clouds push on each other. Every eclipsed conformation has it.
+    - text: Steric strain
+      why: Steric strain comes from big groups crowding each other. Ethane only has small H’s, so this is minor here.
+    - text: Angle strain
+      why: Rotation doesn’t change any bond angle; they stay at 109.5°. Angle strain is a ring problem.
+  steps:
+    - "Eclipsed = the back C–H bonds sit right behind the front C–H bonds (0° apart)."
+    - "The bonding electron clouds repel each other when lined up: that’s **torsional strain**."
+    - "Angles stay 109.5° during rotation, and H’s are too small for much steric strain."
+```

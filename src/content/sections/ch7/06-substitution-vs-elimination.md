@@ -57,3 +57,36 @@ For a charged Nu⁻, the general rules above still apply: a good nucleophile tha
    - 2°: look at the solvent, the charge on the nucleophile and heat.
    - 1°: never S<sub>N</sub>1 or E1; only S<sub>N</sub>2 and E2.
 5. **Is the reagent an obvious base?** Bulky bases mean elimination.
+
+```quiz
+- q: 2-Bromopropane reacts with NaCN in DMSO. Which mechanism wins?
+  choices:
+    - text: S_{N}1
+      why: CN^{−} is a strong, charged nucleophile and DMSO is aprotic, so there’s no carbocation step.
+    - text: S_{N}2
+      ok: true
+      why: Right. 2° carbon, a charged nucleophile that’s a weak base, and a polar aprotic solvent → S_{N}2.
+    - text: E2
+      why: E2 needs a strong base. CN^{−} is a good nucleophile but a weak base, so it substitutes.
+    - text: E1
+      why: E1 needs a carbocation (weak base, protic solvent, often heat). None of that is here.
+  steps:
+    - "Charged nucleophile (CN^{−}) → S_{N}2 or E2."
+    - "Polar aprotic solvent (DMSO) → S_{N}2 or E2."
+    - "CN^{−} is a good nucleophile but a weak base, and the carbon is 2° → **S_{N}2**."
+- q: 2-Bromo-2-methylpropane is heated in ethanol with no other reagent. What happens?
+  choices:
+    - text: S_{N}2
+      why: A 3° carbon never does S_{N}2. The back side is blocked.
+    - text: E2 only
+      why: E2 needs a strong base. Ethanol is neutral and weak.
+    - text: An S_{N}1 + E1 mixture, mostly E1
+      ok: true
+      why: Right. 3°, neutral nucleophile/base, protic solvent → carbocation, and the heat tips it toward elimination.
+    - text: No reaction
+      why: A 3° bromide ionizes readily in a polar protic solvent like ethanol.
+  steps:
+    - "3° carbon → no S_{N}2."
+    - "Neutral ethanol in a protic solvent → carbocation path: S_{N}1 + E1."
+    - "Heat favors elimination → **mostly E1** (2-methylpropene), with some ether from S_{N}1."
+```

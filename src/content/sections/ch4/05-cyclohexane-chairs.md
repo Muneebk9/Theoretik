@@ -273,3 +273,32 @@ What that means in a chair:
 | 1,4 | axial + equatorial | both equatorial or both axial |
 
 When "both equatorial" is possible, that chair wins.
+
+```quiz
+- q: In the more stable chair of methylcyclohexane, where is the CH_{3}?
+  choices:
+    - text: Axial
+      why: An axial CH_{3} clashes with the axial H’s two carbons away (1,3-diaxial interactions). That chair is less stable.
+    - text: Equatorial
+      ok: true
+      why: Right. Pointing out to the side, it avoids the 1,3-diaxial interactions (Barton rule).
+    - text: It spends equal time axial and equatorial
+      why: The ring does flip back and forth, but the two chairs aren’t equal in energy. Most molecules sit in the one with CH_{3} equatorial.
+  steps:
+    - "A ring flip swaps axial and equatorial, so methylcyclohexane has two chairs."
+    - "Axial CH_{3}: bumps the axial H’s on C3 and C5 (1,3-diaxial interactions)."
+    - "Equatorial CH_{3}: points away from the ring, no clash → **more stable chair**."
+- q: What is the more stable chair of *cis*-1,3-dimethylcyclohexane?
+  choices:
+    - text: One CH_{3} axial and one equatorial
+      why: For 1,3 positions, axial + equatorial means trans. A ring flip can’t turn cis into trans.
+    - text: Both CH_{3}’s axial
+      why: That’s one of the two cis chairs, but both groups suffer 1,3-diaxial interactions. Flip it.
+    - text: Both CH_{3}’s equatorial
+      ok: true
+      why: Right. Cis-1,3 can be both equatorial or both axial, and both equatorial wins.
+  steps:
+    - "Cis = both groups on the same face (both up)."
+    - "For 1,3 positions on a chair, cis means **both equatorial** or **both axial** (they swap on a ring flip)."
+    - "Barton rule: put the big groups equatorial → both equatorial is the more stable chair."
+```
