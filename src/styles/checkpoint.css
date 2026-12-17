@@ -1,0 +1,54 @@
+/* Checkpoint questions (fix list #30): src/lib/quiz.js renders them, src/lib/checkpoint.js runs them. */
+.cp{max-width:68ch;margin:44px 0 8px;padding:20px 22px 8px;border:1px solid var(--line);border-top:3px solid var(--violet);border-radius:2px;background:var(--surface,#fff)}
+.cp-kicker{margin:0 0 4px;color:var(--violet);font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.cp-q{padding:14px 0 18px}
+.cp-q + .cp-q{border-top:1px solid var(--hair)}
+.cp-stem{display:flex;gap:10px;margin:0 0 12px;color:var(--navy);font-size:16px;line-height:1.55}
+.cp-n{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--violet-soft);color:var(--violet);font-size:12px;font-weight:500}
+.cp .mol-fig{margin:8px 0 14px}
+.cp-choices{display:grid;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.cp-choice{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px 8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface,#fff);color:var(--navy);font-size:15px;line-height:1.45;cursor:pointer;transition:border-color 160ms ease,background 160ms ease}
+.cp-choice:hover{border-color:var(--violet)}
+.cp-choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.cp-l{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1.5px solid var(--field,#8f8a96);border-radius:50%;color:var(--muted);font-size:12px;font-weight:500}
+.cp-t{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-width:0}
+.cp-t .mol{max-width:100%;height:auto}
+.cp-choice.has-mol{padding-top:10px;padding-bottom:10px}
+.cp-choice:has(input:checked){border-color:var(--violet);background:var(--violet-soft)}
+.cp-choice:has(input:checked) .cp-l{border-color:var(--violet);background:var(--violet);color:var(--on-navy,#fff)}
+.cp-choice:has(input:focus-visible){outline:2px solid var(--violet);outline-offset:2px}
+.cp-choice:has(input:disabled){cursor:default}
+.cp-choice:has(input:disabled):hover{border-color:var(--line)}
+.cp .cp-choice.no{border-color:var(--danger-line,#e3b3bd);background:var(--danger-soft,#fdf3f5);color:var(--muted)}
+.cp .cp-choice.no .cp-t{text-decoration:line-through;text-decoration-color:var(--danger)}
+.cp .cp-choice.no .cp-l{border-color:var(--danger);color:var(--danger)}
+.cp .cp-choice.ok,.cp .cp-choice.ok:hover{border-color:var(--ok,#1f7a4d);background:var(--c-green-soft,#eef7f1)}
+.cp .cp-choice.ok .cp-l{border-color:var(--ok,#1f7a4d);background:var(--ok,#1f7a4d);color:var(--surface,#fff)}
+.cp-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.cp-act[hidden]{display:none}
+.cp-act button{min-height:44px;padding:0 18px;border:1px solid var(--navy);border-radius:2px;background:var(--navy);color:var(--on-navy,#fff);font:500 14px var(--font);cursor:pointer;transition:background 160ms ease,border-color 160ms ease}
+.cp-act button:hover{background:var(--violet);border-color:var(--violet)}
+.cp-act button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.cp-act button:disabled{opacity:.4;cursor:default;pointer-events:none}
+.cp-act .cp-show,.cp-act .cp-again{background:var(--surface,#fff);color:var(--navy);border-color:var(--line-strong,#cbc6ce)}
+.cp-act .cp-show:hover,.cp-act .cp-again:hover{background:var(--surface,#fff);color:var(--violet);border-color:var(--violet)}
+.cp-act button[hidden]{display:none}
+.cp-last{color:var(--muted);font-size:13px}
+.cp-fb:empty{display:none}
+.cp-fb{margin-top:16px;color:var(--navy);font-size:15px;line-height:1.6}
+.cp-fb p{margin:0 0 8px}
+.cp-verdict{font-size:16px;font-weight:500}
+.cp-verdict.ok{color:var(--ok,#1f7a4d)}
+.cp-verdict.no{color:var(--danger)}
+.cp-verdict.shown{color:var(--violet)}
+.cp-hint{color:var(--muted);font-size:14px}
+.cp-how{margin:14px 0 4px !important;color:var(--violet);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.cp-steps{margin:0 0 4px;padding-left:22px}
+.cp-steps li{margin:4px 0;padding-left:2px}
+.cp-steps li::marker{color:var(--violet);font-weight:500}
+.cp-sol{padding:4px 16px 10px;font-size:15px;line-height:1.6}
+.cp details.reveal{margin:14px 0 4px}
+.cp details.reveal[hidden]{display:none}
+@media (max-width:600px){.cp{padding:16px 14px 6px;margin-left:-4px;margin-right:-4px}.cp-choice{padding-right:10px}}
+@media (prefers-reduced-motion:reduce){.cp-choice{transition:none}}
+@media print{.cp-act,.cp-fb{display:none}.cp details.reveal[hidden]{display:block}}

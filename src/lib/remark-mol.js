@@ -1,7 +1,8 @@
-/* Remark plugin: replaces ```mol code blocks with inline SVG structures (see mol.js) and ```widget blocks with
-   placeholders for interactive parts (see widgets.js). */
+/* Remark plugin: replaces ```mol code blocks with inline SVG structures (see mol.js), ```widget blocks with
+   placeholders for interactive parts (see widgets.js) and ```quiz blocks with checkpoint questions (see quiz.js). */
 import { renderMol } from './mol.js';
 import { MECHANISMS } from '../data/mechanisms.js';
+import { renderQuiz } from './quiz.js';
 
 /* ```widget blocks: "model3d <demo> [title]", "rs-trainer" or "mechanism <slug>". Mounted in the browser by src/lib/widgets.js.
    "mechanism <slug>" embeds that mechanism's page (src/data/mechanisms.js) in a frame that grows to fit it. */
@@ -21,13 +22,15 @@ function widget(src) {
 }
 
 export default function remarkMol() {
+  let where = 'quiz';
   const walk = (node) => {
     if (!node.children) return;
     node.children = node.children.map((c) => {
       if (c.type === 'code' && c.lang === 'mol') return { type: 'html', value: renderMol(c.value) };
       if (c.type === 'code' && c.lang === 'widget') return { type: 'html', value: widget(c.value) };
+      if (c.type === 'code' && c.lang === 'quiz') return { type: 'html', value: renderQuiz(c.value, { where }) };
       walk(c); return c;
     });
   };
-  return (tree) => walk(tree);
+  return (tree, file) => { where = (file && file.path) || 'quiz'; walk(tree); };
 }

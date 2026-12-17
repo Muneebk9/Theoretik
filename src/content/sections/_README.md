@@ -27,3 +27,9 @@ Each chapter page lists its sections; each section is its own page at `/learn/<c
   each key term links to the section whose title starts with it ("SN2 reactions"), else to where it is first
   marked. So name headings by what they teach ("Anti-periplanar geometry", not "Part 2"). The index is built
   by `src/pages/search-index.json.js`; nothing to update by hand.
+- Checkpoint questions (fix list #30): end each section (not the Common mistakes page) with ONE ```quiz block holding
+  1–2 questions. Format at the top of `src/lib/quiz.js` (YAML: q, optional mol drawing, 2–5 choices with exactly one
+  `ok: true`, a `why` for every choice, and `steps` for the worked answer). Every wrong choice's `why` names the
+  mistake that leads to it. The build fails on a malformed block. The chapter's Practice page
+  (`/learn/<course>/<chapter>/practice/`) collects them all; answers are saved per question (src/lib/checkpoint.js).
+  Put the right answer in different positions across questions. Quote YAML text that contains ": ".

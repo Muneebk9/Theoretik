@@ -164,3 +164,34 @@ text 0 -1.65 "negative" cap
 | O | 2 bonds | 3 bonds | 1 bond |
 
 The same patterns hold inside bigger molecules: a ring N with 4 bonds (like in a pyridinium ion) is +, and an O with 1 bond (like in an alkoxide, RO⁻) is −.
+
+```quiz
+- q: What is the degree of unsaturation of C_{4}H_{7}N?
+  choices:
+    - text: "1"
+      why: Nitrogen is **added** in the formula, not subtracted (it brings one extra bond spot). Halogens are the ones you subtract.
+    - text: "2"
+      ok: true
+      why: "Right: (2×4 + 2 + 1 − 7) ÷ 2 = 2. For example, two π bonds, or a C≡N."
+    - text: "4"
+      why: That’s the number before dividing by 2. Always halve at the end.
+  steps:
+    - "Use (2C + 2 + N − H − X) ÷ 2, with C = 4, H = 7, N = 1, X = 0."
+    - "2×4 + 2 + 1 − 7 = 4."
+    - "4 ÷ 2 = **2** rings + π bonds (CH_{3}CH_{2}CH_{2}C≡N, butanenitrile, is one answer: a triple bond counts 2)."
+- q: An oxygen atom has 3 bonds and 1 lone pair. What is its formal charge?
+  choices:
+    - text: "0"
+      why: A neutral oxygen has 2 bonds and 2 lone pairs. This one has an extra bond.
+    - text: "−1"
+      why: A negative oxygen has only 1 bond (and 3 lone pairs), like HO^{−}.
+    - text: "+1"
+      ok: true
+      why: "Right: 6 − (2 + ½ × 6) = +1, like H_{3}O^{+}."
+    - text: "+2"
+      why: "Check the math: it owns its 2 lone-pair electrons plus half of 6 bonding electrons, 5 in all. 6 − 5 = +1."
+  steps:
+    - "Formal charge = valence e⁻ − (lone-pair e⁻ + ½ bonding e⁻)."
+    - "Oxygen has 6 valence electrons. Lone-pair electrons: 2. Bonding electrons: 3 bonds × 2 = 6, half is 3."
+    - "6 − (2 + 3) = **+1**. Pattern shortcut: O with 3 bonds is +."
+```

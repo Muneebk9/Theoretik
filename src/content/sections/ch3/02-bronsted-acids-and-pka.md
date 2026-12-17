@@ -131,3 +131,34 @@ text 4.0 -0.9 "pK_{a} 15.7" num
 ```
 
 **Shortcut:** a base can remove an H only if the base's conjugate acid has a **higher** pKa than the H you're removing.
+
+```quiz
+- q: A terminal alkyne’s C–H has a pKa of 25. Which base can remove that H?
+  choices:
+    - text: NaOH
+      why: The conjugate acid of HO^{−} is water, pKa 15.7. That’s lower than 25, so the equilibrium stays on the alkyne side.
+    - text: NaOCH_{2}CH_{3}
+      why: The conjugate acid of ethoxide is ethanol, pKa 16. Still lower than 25, so it can’t do it.
+    - text: NaNH_{2}
+      ok: true
+      why: Right. NH_{2}^{−} becomes NH_{3}, pKa ≈ 38. That’s higher than 25, so the reaction runs forward.
+    - text: CH_{3}CO_{2}Na
+      why: Acetate’s conjugate acid is acetic acid, pKa ≈ 5. It’s far too weak a base.
+  steps:
+    - "Rule: a base can remove an H only if the base’s **conjugate acid** has a **higher** pKa than that H."
+    - "Conjugate acids: H_{2}O 15.7, EtOH 16, NH_{3} ≈ 38, CH_{3}CO_{2}H ≈ 5."
+    - "Only NH_{3} (38) is above 25, so **NaNH_{2}** works."
+- q: Which side is favored in CH_{3}CO_{2}H + HO^{−} ⇌ CH_{3}CO_{2}^{−} + H_{2}O?
+  choices:
+    - text: The products (right side)
+      ok: true
+      why: Right. The weaker acid is on the right (water, pKa 15.7, vs. acetic acid, ≈ 5), so the equilibrium lies to the right.
+    - text: The reactants (left side)
+      why: The equilibrium favors the weaker acid. Acetic acid (pKa ≈ 5) is the stronger acid here, so it doesn’t stay.
+    - text: Neither; they’re about equal
+      why: That only happens when the two acids have about the same pKa. These differ by more than 10 units.
+  steps:
+    - "Find the acid on each side: CH_{3}CO_{2}H (pKa ≈ 5) on the left, H_{2}O (pKa 15.7) on the right."
+    - "The equilibrium favors the **weaker** acid, the one with the higher pKa: water."
+    - "K_{eq} = 10^{(15.7 − 5)} ≈ 10^{10.7}, so it lies far to the right."
+```

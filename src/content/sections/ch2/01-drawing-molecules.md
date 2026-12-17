@@ -171,3 +171,45 @@ text 4.3 -2.35 "more stable" cap
 - Why: [[hyperconjugation]]. Each neighboring C–H or C–C σ bond leaks a little electron density into the empty p orbital. More alkyl groups → more donation → more stable.
 - [[Primary, secondary, tertiary|substitution-degree]]: the carbon has 1, 2 or 3 carbons attached.
 - Carbocations are **sp²** with an empty p orbital (Ch 1).
+
+```quiz
+- q: How many hydrogens are on the marked carbon? (H's on carbon aren't drawn.)
+  mol: |
+    alt: A bond-line drawing of 2-methylpentane. The marked carbon is the second one, bonded to three other carbons.
+    at a 0 0
+    from b a 30
+    from c b 330
+    from d c 30
+    from e d 330
+    from m b 90
+    mark b
+  choices:
+    - text: "0"
+      why: A carbon with no H’s would need 4 lines to other atoms. The marked carbon has only 3.
+    - text: "1"
+      ok: true
+      why: Right. It has 3 bonds to carbons, so one H fills its fourth bond.
+    - text: "2"
+      why: Count the lines at that corner again. Three lines meet there, and only 1 bond is left over for H.
+    - text: "3"
+      why: That would be a carbon at the end of a line (1 bond to carbon). The marked one is a branch point.
+  steps:
+    - Every carbon makes **4 bonds**. In bond-line drawings the C–H bonds are hidden.
+    - "Count the lines at the marked corner: 3 (two along the chain, one up to the branch)."
+    - "4 − 3 = **1 H** on that carbon (it’s a CH)."
+- q: Which carbocation is the most stable?
+  choices:
+    - text: CH_{3}^{+} (methyl)
+      why: A methyl cation has no carbons attached, so there are no C–C or C–H σ bonds next door to donate into the empty p orbital. It’s the least stable.
+    - text: CH_{3}CH_{2}^{+} (primary)
+      why: A 1° cation has only one carbon attached, so it gets little help from hyperconjugation.
+    - text: (CH_{3})_{2}CH^{+} (secondary)
+      why: 2° is better than 1°, but a carbon with three carbons attached is better still.
+    - text: (CH_{3})_{3}C^{+} (tertiary)
+      ok: true
+      why: Right. Three carbons attached means the most neighboring σ bonds feeding electron density into the empty p orbital.
+  steps:
+    - "Count the carbons attached to C^{+}: methyl 0, primary 1, secondary 2, tertiary 3."
+    - "More alkyl groups → more hyperconjugation into the empty p orbital → more stable."
+    - "So 3° > 2° > 1° > methyl: (CH_{3})_{3}C^{+} wins."
+```

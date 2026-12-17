@@ -98,3 +98,36 @@ Only the [[valence electrons]] (outer shell) form bonds. The number of bonds a n
 | F, Cl, Br, I | 7 | **1** (+ 3 lone pairs) | HCl |
 
 **Shortcut:** for C, N, O and the halogens, bonds = 8 − valence electrons.
+
+```quiz
+- q: How many bonds does a neutral nitrogen atom usually make?
+  choices:
+    - text: "5"
+      why: Five is nitrogen’s number of valence electrons, not its bonds. It only needs 3 more electrons to reach an octet.
+    - text: "4"
+      why: A nitrogen with 4 bonds carries a + charge (like NH_{4}^{+}). A neutral N makes fewer.
+    - text: "3"
+      ok: true
+      why: Nitrogen has 5 valence electrons and needs 3 more for an octet, so it makes 3 bonds and keeps 1 lone pair (NH_{3}).
+    - text: "2"
+      why: A nitrogen with only 2 bonds carries a − charge (like NH_{2}^{−}).
+  steps:
+    - Nitrogen is in group 15, so it has **5 valence electrons**.
+    - For C, N, O and the halogens, bonds = 8 − valence electrons = 8 − 5 = **3**.
+    - The 2 electrons it doesn’t share stay as **1 lone pair**, as in NH_{3}.
+- q: Carbon has two electrons in its 2p orbitals. How are they arranged?
+  choices:
+    - text: Both in one 2p orbital, with opposite spins
+      why: That breaks Hund’s rule. Equal-energy orbitals each get one electron before any of them pairs up.
+    - text: One in each of two 2p orbitals, the third 2p orbital empty
+      ok: true
+      why: Right. Hund’s rule spreads them out, one per orbital, before pairing.
+    - text: Both in one 2p orbital, with the same spin
+      why: Two electrons in one orbital must have opposite spins (Pauli exclusion principle). And here they shouldn’t share an orbital at all.
+    - text: In the 2p orbitals before the 2s orbital is filled
+      why: The Aufbau principle fills the lower-energy 2s first, so carbon is 1s² 2s² 2p².
+  steps:
+    - "Aufbau: fill 1s, then 2s, then 2p. That leaves 2 electrons for the 2p orbitals."
+    - "The three 2p orbitals have the same energy, so Hund’s rule applies: one electron in each before any pairing."
+    - So two 2p orbitals get one electron each, and the third stays empty.
+```

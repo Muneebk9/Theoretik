@@ -185,3 +185,34 @@ The [[major contributor]] follows these rules, in order:
 4. Two charges of the **same sign** are better **farther apart**.
 
 Example: for the enone above, the left structure (no charges) is the major contributor. The right one still matters: it shows why the end carbon is δ+.
+
+```quiz
+- q: Which move is **not** allowed when you draw resonance structures?
+  choices:
+    - text: A lone pair forms a π bond to the atom next door
+      why: That’s allowed (the n – σ – π and n – σ – v patterns). Lone pairs can move.
+    - text: A π bond moves onto the more electronegative atom
+      why: That’s allowed. It’s how C=O puts a − charge on oxygen.
+    - text: A C–H σ bond breaks and its electrons form a new π bond
+      ok: true
+      why: Right. Resonance only moves π electrons and lone pairs. Breaking a σ bond moves atoms, so you’d get a different molecule, not a resonance structure.
+    - text: A π bond moves toward a neighboring carbocation
+      why: That’s allowed (π – σ – v). It’s how the allyl cation spreads its + charge.
+  steps:
+    - "Resonance structures keep every atom in the same place."
+    - "So only **π electrons and lone pairs** move. σ bonds never break."
+    - "Breaking a C–H bond would move an H somewhere else: that’s a reaction, not resonance."
+- q: An enolate has two resonance structures, CH_{2}=CH–O^{−} and ^{−}CH_{2}–CH=O. Which is the major contributor?
+  choices:
+    - text: CH_{2}=CH–O^{−}
+      ok: true
+      why: Right. Both have full octets and one charge, so rule 3 decides it. The − charge sits better on oxygen, the more electronegative atom.
+    - text: ^{−}CH_{2}–CH=O
+      why: A C=O is nice to have, but the rules come in order. Octets and number of charges tie, so rule 3 decides it, and it puts the − on oxygen.
+    - text: They count equally
+      why: Only identical structures count equally, like acetate’s two oxygens. Here the − charge is on O in one and on C in the other.
+  steps:
+    - "Rule 1, full octets: both have them. Tie."
+    - "Rule 2, fewest formal charges: one each. Tie."
+    - "Rule 3, the − charge on the more electronegative atom: O beats C, so **CH_{2}=CH–O^{−}** is the major contributor."
+```

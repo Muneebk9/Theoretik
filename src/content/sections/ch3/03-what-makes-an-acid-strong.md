@@ -101,3 +101,34 @@ A base can't survive in a solvent that is a **stronger acid than the base's own 
 - Example: NaNH<sub>2</sub> (NH<sub>3</sub> pKa ≈ 38) in water (pKa 15.7) instantly becomes NaOH + NH<sub>3</sub>.
 - So pick a solvent whose pKa is **higher** than that of the base's conjugate acid.
 - Use polar solvents that dissolve anionic bases: THF (tetrahydrofuran), diethyl ether (Et<sub>2</sub>O), DMSO, DMF.
+
+```quiz
+- q: Which is the strongest acid?
+  choices:
+    - text: HF
+      why: F is the most electronegative, but down a column **size** wins. F^{−} is tiny, so its − charge is packed tight. HF is the weakest of the four (pKa ≈ 3).
+    - text: HCl
+      why: HCl is strong (pKa −7), but Br and I are bigger still.
+    - text: HBr
+      why: HBr is very strong (pKa −9), but I is bigger again.
+    - text: HI
+      ok: true
+      why: Right. I is the biggest atom, so I^{−} spreads its − charge over the most space (pKa −11).
+  steps:
+    - All four are in the same column, so use the **down-a-column** rule.
+    - "Bigger atom → − charge spread over more space → more stable conjugate base → stronger acid."
+    - "Size: F < Cl < Br < I, so HI is the strongest acid (pKa ≈ 3, −7, −9, −11)."
+- q: Which is the most acidic?
+  choices:
+    - text: CH_{3}CO_{2}H, acetic acid
+      why: Acetate is stabilized by resonance, but a nearby electron-withdrawing group would stabilize it more.
+    - text: CF_{3}CO_{2}H, trifluoroacetic acid
+      ok: true
+      why: Right. It has the same resonance as acetic acid, plus three F’s pulling electron density through the σ bonds (inductive effect).
+    - text: CH_{3}CH_{2}OH, ethanol
+      why: Ethoxide’s − charge is stuck on one oxygen (no resonance), so ethanol is much weaker (pKa ≈ 16).
+  steps:
+    - "Compare the conjugate bases. Both carboxylates share the − charge over two O’s by resonance; ethoxide can’t."
+    - "Between the two carboxylates, CF_{3} is an electron-withdrawing group: its F’s pull charge away through σ bonds."
+    - "More stable conjugate base → stronger acid: CF_{3}CO_{2}H > CH_{3}CO_{2}H > CH_{3}CH_{2}OH."
+```

@@ -47,7 +47,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
           <dl class="terms-list">{terms.map((t) => (<Fragment><dt set:html={t.term} /><dd set:html={t.def} /></Fragment>))}</dl>
         </details>
       )}
-      <div class="section-body prose"><Content /></div>
+      <div class="section-body prose" data-cp-key={key(sec)}><Content /></div>
 
       <div class="read-row" id="read-row" data-key={key(sec)} data-title={sec.data.title} data-cid={cid} data-unit={unitId} data-ui={ui}
            data-slug={sec.data.slug} data-ch={u.ch} data-n={si + 1} data-of={secs.length}
@@ -166,7 +166,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'LearningResource', name
 <script>
   import '../../../../lib/widgets.js';
   import { initSectionProgress } from '../../../../lib/reading.js';
+  import { initCheckpoints } from '../../../../lib/checkpoint.js';
   initSectionProgress();
+  initCheckpoints();
   /* side-panel tabs */
   const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
   const select = (t) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); };

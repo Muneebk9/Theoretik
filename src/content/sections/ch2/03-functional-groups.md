@@ -215,3 +215,44 @@ text 1.3 -1.6 "3° amide" cap
 ```
 
 **Tip:** an ester looks like a ketone + an ether joined at the C=O; an amide like a ketone + an amine. They are their **own** groups, with their own reactions.
+
+```quiz
+- q: What is the functional group in CH_{3}CO_{2}CH_{3}?
+  choices:
+    - text: Ketone
+      why: A ketone has two carbons on the C=O. Here one of them is an O.
+    - text: Ester
+      ok: true
+      why: Right. The C=O carries an –OR group (here –OCH_{3}).
+    - text: Carboxylic acid
+      why: A carboxylic acid has –OH on the C=O. Here the O carries a CH_{3}, not an H.
+    - text: Ether
+      why: There is a C–O–C, but it’s attached to a C=O. A C=O with –OR on it is its own group.
+  steps:
+    - "Write it out: CH_{3}–C(=O)–O–CH_{3}."
+    - "Look at what’s on the C=O carbon: a CH_{3} and an –OCH_{3}."
+    - "C=O with –OR = **ester** (methyl acetate)."
+- q: Name the functional group in this molecule.
+  mol: |
+    alt: N-methylacetamide in bond-line form. A CH3 carbon bonds to a C=O carbon, which bonds to an NH, which bonds to a CH3 drawn going down.
+    at a 0 0
+    from c a 30
+    from o c 90 "O"
+    bond c=o
+    from n c 330 "NH"
+    from m n 270
+  choices:
+    - text: 2° amine
+      why: The N is bonded to a C=O carbon. N on a carbonyl makes an amide, its own group with its own reactions.
+    - text: 1° amide
+      why: A 1° amide has NH_{2}. This N has one H and one carbon (besides the C=O).
+    - text: 2° amide
+      ok: true
+      why: Right. N is on the C=O, and it carries one H and one other carbon.
+    - text: Ketone
+      why: A ketone has two carbons on the C=O. Here one of the groups on it is an N.
+  steps:
+    - "Find the C=O, then look at what’s on it: a CH_{3} and an N."
+    - "C=O with N on it = **amide**."
+    - "Count the carbons on N besides the C=O: one (the CH_{3}), plus one H → **2° amide** (N-methylacetamide)."
+```
