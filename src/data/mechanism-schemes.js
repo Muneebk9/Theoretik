@@ -158,6 +158,62 @@ bond b3-bo
 color bo blue
 tint blue b2-bo b3-bo`,
 
+  'oso4-dihydroxylation': `alt: Cyclohexene with osmium tetroxide, then sodium bisulfite and water, gives cis-cyclohexane-1,2-diol: both OH groups on wedges, on the same face.
+ring a 0 0 6 90
+bond a2=a3
+arrow 1.85 0.35 4.45 0.35
+text 3.15 0.8 "1. OsO_{4}" num blue
+text 3.15 -0.1 "2. NaHSO_{3}, H_{2}O" num
+origin 6.3 0
+ring b 0 0 6 90
+from bo1 b2 30 0.85 "OH"
+bond b2>bo1
+from bo2 b3 330 0.85 "OH"
+bond b3>bo2
+color bo1 blue
+color bo2 blue
+text 0 -1.9 "cis" cap`,
+
+  ozonolysis: `alt: 2-Methylbut-2-ene with ozone then dimethyl sulfide is cut at the double bond into acetone and acetaldehyde: each alkene carbon becomes a C=O.
+at a2 0 0
+from a1 a2 210
+from a3 a2 90
+from a4 a2 330
+bond a2=a4
+from a5 a4 30
+arrow 1.9 0.1 4.1 0.1
+text 3.0 0.55 "1. O_{3}" num blue
+text 3.0 -0.35 "2. (CH_{3})_{2}S" num
+origin 5.4 0
+at b2 0 -0.3
+from b1 b2 210
+from b3 b2 330
+from bo b2 90 "O"
+bond b2=bo
+color bo blue
+text 1.4 0 "+" num
+origin 7.6 0
+at c2 0 -0.3
+from c1 c2 330
+from co c2 90 "O"
+bond c2=co
+color co blue`,
+
+  'chromic-acid': `alt: Cyclopentanol with sodium dichromate, sulfuric acid and water gives cyclopentanone: the C–OH becomes C=O.
+ring a 0 0 5 90
+from ao a2 0 0.85 "OH"
+color ao red
+tint red a2-ao
+arrow 2.4 0.1 5.2 0.1
+text 3.8 0.55 "Na_{2}Cr_{2}O_{7}" num blue
+text 3.8 -0.35 "H_{2}SO_{4}, H_{2}O" num
+origin 6.5 0
+ring b 0 0 5 90
+from bo b2 0 0.85 "O"
+bond b2=bo
+color bo blue
+tint blue b2-bo`,
+
   'hbr-addition': `alt: 2-Methylpropene reacts with HBr to give 2-bromo-2-methylpropane: H adds to the CH2 end and Br to the carbon with two methyls (Markovnikov).
 at d 0 -0.2
 from d1 d 210

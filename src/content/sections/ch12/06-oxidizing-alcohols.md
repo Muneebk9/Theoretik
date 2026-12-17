@@ -70,6 +70,12 @@ text 5.699999999999999 -7.3500000000000005 "H_{2}SO_{4}, H_{2}O" num
 text 9.8 -6.9 "no reaction" bold
 ```
 
+**Watch it step by step.** The chromate ester, then the step that needs the H on the carbinol carbon:
+
+```widget
+mechanism chromic-acid
+```
+
 ## Selective oxidant: PCC
 
 - [[PCC]] (pyridinium chlorochromate, C<sub>5</sub>H<sub>5</sub>NH<sup>+</sup> CrO<sub>3</sub>Cl⁻) is made from pyridine, CrO<sub>3</sub> and HCl.
