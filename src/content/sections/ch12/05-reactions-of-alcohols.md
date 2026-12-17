@@ -16,6 +16,12 @@ OH⁻ is a bad [[leaving group]]. Every reaction here first turns the OH into so
 - The more substituted the alcohol, the faster: **1° < 2° < 3°** (more stable carbocation, E1).
 - The more substituted alkene is the major product ([[Zaitsev's rule|zaitsev-rule]]).
 
+**Watch it step by step.** 2-Methylbutan-2-ol with H<sub>2</sub>SO<sub>4</sub>: protonate, lose water, lose a β-H (E1):
+
+```widget
+mechanism dehydration
+```
+
 ```mol
 alt: 2-Methylbutan-2-ol with concentrated sulfuric acid and heat gives 2-methylbut-2-ene as the major product plus water. Cyclohexanol with TsOH and heat gives cyclohexene plus water.
 caption: The new C=C is circled.
@@ -62,6 +68,12 @@ text 11.4 -3.4 "+ H_{2}O" start
 - **R–OH + H–X** → R–X + H<sub>2</sub>O. The acid protonates the OH so water can leave.
 - 3° and 2° alcohols go [[S_{N}1|sn1]]; methyl and 1° alcohols go [[S_{N}2|sn2]].
 - **Stronger acid = faster:** HCl < HBr < HI.
+
+**Watch it step by step.** Butan-1-ol + HBr: protonate the OH, then S<sub>N</sub>2 (the S<sub>N</sub>1 version, with a carbocation, is in Ch 7):
+
+```widget
+mechanism alcohol-hbr
+```
 
 ```mol
 alt: 2-Methylbutan-2-ol with HCl gives 2-chloro-2-methylbutane by SN1. Butan-1-ol with HBr gives 1-bromobutane by SN2.

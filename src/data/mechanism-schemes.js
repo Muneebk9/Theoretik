@@ -125,6 +125,39 @@ from boh b1 30 "OH"
 color boh blue
 tint blue b1-boh`,
 
+  halohydrin: `alt: 1-Methylcyclohexene with bromine in water gives trans-2-bromo-1-methylcyclohexan-1-ol: OH on the carbon with the methyl, Br on the next carbon, on opposite faces.
+ring a 0 0 6 90
+bond a1=a2
+from am a1 90
+arrow 1.85 0.35 3.85 0.35
+text 2.85 0.8 "Br_{2}" num blue
+text 2.85 -0.1 "H_{2}O" num
+origin 5.7 0
+ring b 0 0 6 90
+from bm b1 60
+bond b1:bm
+from boh b1 120 "OH"
+bond b1>boh
+from bbr b2 330 "Br"
+bond b2:bbr
+color boh blue
+tint blue b1-boh
+color bbr red
+tint red b2-bbr`,
+
+  epoxidation: `alt: Cyclohexene with mCPBA gives cyclohexene oxide: one oxygen bridges the two former alkene carbons as a three-membered ring.
+ring a 0 0 6 90
+bond a2=a3
+arrow 1.85 0.35 3.85 0.35
+text 2.85 0.8 "mCPBA" num blue
+origin 5.7 0
+ring b 0 0 6 90
+at bo 1.55 0 "O"
+bond b2-bo
+bond b3-bo
+color bo blue
+tint blue b2-bo b3-bo`,
+
   'hbr-addition': `alt: 2-Methylpropene reacts with HBr to give 2-bromo-2-methylpropane: H adds to the CH2 end and Br to the carbon with two methyls (Markovnikov).
 at d 0 -0.2
 from d1 d 210
@@ -225,6 +258,46 @@ from kc k 330
 from ko k 90 "O"
 bond k=ko
 tint violet k-ko`,
+  'alcohol-hbr': `alt: Butan-1-ol reacts with HBr to give 1-bromobutane: Br replaces the OH.
+at a 0 0
+from b a 30
+from c b 330
+from d c 30
+from oh d 330 "OH"
+color oh red
+tint red d-oh
+arrow 4.0 0.2 5.6 0.2
+text 4.8 0.65 "HBr" num blue
+origin 6.4 0
+at a2 0 0
+from b2 a2 30
+from c2 b2 330
+from d2 c2 30
+from br d2 330 "Br"
+color br blue
+tint blue d2-br`,
+
+  dehydration: `alt: 2-Methylbutan-2-ol with sulfuric acid and heat gives 2-methylbut-2-ene: the OH and an H on the neighboring carbon leave as water and a C=C forms.
+at a 0 0
+from b a 30
+from c b 330
+from d c 30
+from m b 90
+from oh b 150 "OH"
+color oh red
+tint red b-oh
+arrow 3.0 0.2 4.9 0.2
+text 3.95 0.65 "H_{2}SO_{4}" num blue
+text 3.95 -0.25 "heat" num
+origin 5.6 0
+at a2 0 0
+from b2 a2 30
+from c2 b2 330
+bond b2=c2
+from d2 c2 30
+from m2 b2 90
+tint blue b2=c2`,
+
   'nabh4-reduction': `alt: Butan-2-one reacts with NaBH4 in methanol to give butan-2-ol as a racemic mixture; the new H is on the former carbonyl carbon.
 at a1 0 0
 from a2 a1 30
