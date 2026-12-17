@@ -22,6 +22,12 @@ Reagent: a **peroxyacid** (RCO<sub>3</sub>H). Common ones: **mCPBA** (*meta*-chl
 - Gives an **[[epoxide]]**: a 3-membered ring with one O.
 - **Syn addition:** the O is delivered to one face in a single concerted step.
 
+**Watch it step by step.** Four arrows in one step: cyclohexene takes the outer O of mCPBA:
+
+```widget
+mechanism epoxidation
+```
+
 ## Anti dihydroxylation
 
 Make the epoxide, then open it with water (acid or base). The water attacks from the **back side**, opposite the epoxide O, so the two OH's end up **trans**.

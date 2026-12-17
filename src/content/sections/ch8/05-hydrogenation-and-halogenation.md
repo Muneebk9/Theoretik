@@ -143,3 +143,9 @@ The product is a **[[halohydrin]]**: a halogen and an OH on neighboring carbons.
 - The **nucleophile (OH) goes to the more substituted carbon**: that carbon holds more of the + charge in the halonium ion.
 - Use an **alcohol** instead of water to add OR instead of OH.
 - More substituted alkenes react faster. Stereospecific, like halogenation.
+
+**Watch it step by step.** Br<sub>2</sub> makes the bromonium ion, then water opens it at the more substituted carbon from the opposite face:
+
+```widget
+mechanism halohydrin
+```
