@@ -178,6 +178,12 @@ origin 0 0
 text 8.9 -4.4 "(S)-2-bromopentane" cap
 ```
 
+**Watch it step by step.** The oxygen attacks phosphorus first, which turns the OH into a good leaving group. Then bromide comes in from the back (S<sub>N</sub>2), so the stereocenter flips. No carbocation forms, so there are no rearrangements.
+
+```widget
+mechanism pbr3
+```
+
 ## Tosylates
 
 - **Ts–Cl, pyridine** turns R–OH into R–OTs, a [[tosylate]]. OTs (like OMs and OTf, Ch 7) is an excellent leaving group.

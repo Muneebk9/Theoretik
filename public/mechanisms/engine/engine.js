@@ -239,7 +239,9 @@ function mount(M){
         /* if the partner sits on a bond line, nudge off it */
         occ.forEach(function(o){if(angDiff(q.a,o)<0.35)q.a=o+(q.a>=o?0.45:-0.45);});
         placed.push(q.a);}});
-      pairs.forEach(function(q){if(q.a===undefined){q.a=freeAngle(occ.concat(placed));placed.push(q.a);}});
+      /* lpAway: {atom: other} keeps this atom's idle pairs on the side away from `other` (e.g. an incoming nucleophile) */
+      var AW=((F.e<0.5?A:B).lpAway||{})[id], awA=(AW&&F.P[AW])?ang(F.P[AW],p):undefined;
+      pairs.forEach(function(q){if(q.a===undefined){q.a=freeAngle(occ.concat(placed),awA,1.0);placed.push(q.a);}});
       pairs.forEach(function(q){q.c=off(p,q.a,rimPx(id,q.a)+(q.single&&!opt.model&&!labelW(id)?0.22*FS*k:0));});   /* a lone electron on an unlabelled carbon sits clear of the vertex */
       res[id]={pairs:pairs,occ:occ.concat(placed)};
     });

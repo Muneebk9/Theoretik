@@ -277,6 +277,29 @@ from br d2 330 "Br"
 color br blue
 tint blue d2-br`,
 
+  pbr3: `alt: (R)-Pentan-2-ol reacts with PBr3 to give (S)-2-bromopentane: Br replaces the OH with inversion, so the wedged OH becomes a dashed Br.
+at a 0 0
+from b a 30
+from c b 330
+from d c 30
+from e d 330
+from oh b 90 "OH"
+bond b>oh
+color oh red
+tint red b-oh
+arrow 3.9 0.2 5.5 0.2
+text 4.7 0.65 "PBr_{3}" num blue
+origin 6.1 0
+at a2 0 0
+from b2 a2 30
+from c2 b2 330
+from d2 c2 30
+from e2 d2 330
+from br b2 90 "Br"
+bond b2:br
+color br blue
+tint blue b2-br`,
+
   dehydration: `alt: 2-Methylbutan-2-ol with sulfuric acid and heat gives 2-methylbut-2-ene: the OH and an H on the neighboring carbon leave as water and a C=C forms.
 at a 0 0
 from b a 30
@@ -352,6 +375,34 @@ from pe1 po 30
 from pe2 pe1 330
 color pe1 blue
 tint blue po-pe1`,
+  'ether-cleavage': `alt: tert-Butyl ethyl ether reacts with HBr to give 2-bromo-2-methylpropane and ethanol: the bond to the tertiary carbon breaks.
+at t1 0 0
+from t2 t1 30
+from t3 t2 90
+from t4 t2 270
+from o t2 330 "O"
+color o red
+from e1 o 30
+from e2 e1 330
+tint red t2-o
+arrow 3.9 0.2 5.5 0.2
+text 4.7 0.65 "HBr" num blue
+origin 6.1 0
+at u1 0 0
+from u2 u1 30
+from u3 u2 90
+from u4 u2 270
+from br u2 330 "Br"
+color br blue
+tint blue u2-br
+origin 0 0
+text 9.0 0.1 "+" bold
+origin 9.5 0
+at h1 0 0
+from h2 h1 30
+from ho h2 330 "OH"
+color ho red`,
+
   'epoxide-opening': `alt: 2-Ethyloxirane reacts with sodium methoxide and then water to give 1-methoxybutan-2-ol; the methoxy group adds to the less hindered CH2 carbon.
 at e2 0 0
 at e3 1 0
