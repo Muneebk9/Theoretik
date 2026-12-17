@@ -187,3 +187,9 @@ origin 0 0
 text 7.1 -1.4 "3° side: S_{N}1" cap
 text 14.9 -1.0 "bromoethane" cap
 ```
+
+**Watch it step by step.** The acid protonates the oxygen, the bond to the 3° carbon breaks to give a carbocation and ethanol, and bromide adds to the carbocation.
+
+```widget
+mechanism ether-cleavage
+```
