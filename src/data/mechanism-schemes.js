@@ -637,7 +637,7 @@ from bm b2 30
 from be b6 150
 from bf be 90
 tint blue b6-be be-bf`,
-  'stork-enamine': `alt: The pyrrolidine enamine of cyclohexanone reacts with bromoethane, then aqueous acid, to give 2-ethylcyclohexanone: the ethyl goes on the alpha carbon.
+  'stork-enamine': `alt: The pyrrolidine enamine of cyclohexanone reacts with allyl bromide, then aqueous acid, to give 2-allylcyclohexanone: the allyl group goes on the alpha carbon.
 ring a 0 0 6 90
 bond a1=a6
 at p1 0 2 "N"
@@ -653,7 +653,7 @@ bond p4-p5
 bond p5-p1
 mark a6
 arrow 1.9 0.1 4.4 0.1
-text 3.15 0.55 "1. CH_{3}CH_{2}Br" num blue
+text 3.15 0.55 "1. CH_{2}=CHCH_{2}Br" num blue
 text 3.15 -0.35 "2. H_{2}O, H^{+}" num
 origin 6.8 0
 ring b 0 0 6 90
@@ -661,7 +661,9 @@ from bo b1 90 "O"
 bond b1=bo
 from be b6 150
 from bf be 90
-tint blue b6-be be-bf`,
+from bg bf 150
+bond bf=bg
+tint blue b6-be be-bf bf-bg`,
   haloform: `alt: Acetophenone with excess bromine and sodium hydroxide, then acid, gives benzoic acid plus bromoform, CHBr3: the methyl carbon leaves.
 ring a 0 0 6 90
 bond a1=a2

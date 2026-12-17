@@ -221,13 +221,13 @@ mechanism robinson-annulation
 ## Stork enamine synthesis
 
 1. Ketone + **2° amine** → **[[enamine]]** (Ch 19).
-2. The enamine is the **nucleophile**: add a **Michael acceptor** or an **alkyl halide (R–X)**.
+2. The enamine is the **nucleophile**: add a **Michael acceptor** or an **alkyl halide (R–X)**. Allylic and benzylic halides work best; with plain 1° halides nitrogen often attacks first, so yields are low.
 3. **H<sub>2</sub>O, H<sup>+</sup>** turns it back into the ketone.
 
 - Puts a group on the α-carbon **without using a strong base**.
 
 ```mol
-alt: Cyclohexanone with pyrrolidine and catalytic acid gives an enamine. The enamine reacts with bromoethane, and aqueous acid then gives 2-ethylcyclohexanone.
+alt: Cyclohexanone with pyrrolidine and catalytic acid gives an enamine. The enamine reacts with allyl bromide, and aqueous acid then gives 2-allylcyclohexanone.
 caption: Enamine in, α-alkylated ketone out, no strong base needed.
 origin 1.0 0
 ring a 0 0 6 90
@@ -256,7 +256,7 @@ bond e1-q1
 mark e2
 text 6.6 -2.0 "enamine (nucleophile)" cap
 arrow 8.4 0.3 11.4 0.3
-text 9.9 0.7 "2. CH_{3}CH_{2}Br" num
+text 9.9 0.7 "2. CH_{2}=CHCH_{2}Br" num
 text 9.9 -0.15000000000000002 "3. H_{2}O, H^{+}" num
 origin 12.8 0
 ring k 0 0 6 90
@@ -265,11 +265,13 @@ origin 0 0
 bond k1=ks0
 from ke1 k2 330
 from ke2 ke1 30
-color ke1 ke2
-text 12.8 -1.6 "2-ethylcyclohexanone" cap
+from ke3 ke2 330
+bond ke2=ke3
+color ke1 ke2 ke3
+text 12.8 -1.6 "2-allylcyclohexanone" cap
 ```
 
-**Watch it step by step.** The enamine does S<sub>N</sub>2 on bromoethane, then water undoes the enamine and gives back the ketone:
+**Watch it step by step.** The enamine does S<sub>N</sub>2 on allyl bromide, then water undoes the enamine and gives back the ketone:
 
 ```widget
 mechanism stork-enamine
