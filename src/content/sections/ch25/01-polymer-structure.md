@@ -453,3 +453,30 @@ color dz dw
 text 8.9 -1.5 "tetrafluoroethylene" cap
 text 13.6 -1.7 "poly(tetrafluoroethylene), Teflon" cap
 ```
+
+```quiz
+- q: In a polymer chain, the side groups on the stereocenters alternate sides in a regular pattern. What is it called?
+  choices:
+    - text: isotactic
+      why: Isotactic means all on the same side.
+    - text: atactic
+      why: Atactic means random, with no pattern.
+    - text: syndiotactic
+      ok: true
+      why: Right. Syndiotactic polymers alternate their side groups regularly.
+  steps:
+    - "Isotactic: all same side. **Syndiotactic: alternating.** Atactic: random."
+- q: A copolymer has a long run of monomer A, then a long run of monomer B. What kind of copolymer is it?
+  choices:
+    - text: block
+      ok: true
+      why: Right. A block copolymer has runs (blocks) of each monomer.
+    - text: alternating
+      why: Alternating is A B A B, one at a time.
+    - text: graft
+      why: A graft copolymer has B chains branching off an A backbone.
+    - text: random
+      why: Random has no pattern at all.
+  steps:
+    - "Alternating: ABAB. **Block: AAAA BBBB.** Random: no pattern. Graft: B branches on an A backbone."
+```

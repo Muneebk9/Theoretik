@@ -186,3 +186,30 @@ text 12.2 -2.7 "Boc-Ala-Gly-OEt: new amide bond" cap
 ```widget
 mechanism dcc-coupling
 ```
+
+```quiz
+- q: Which reagent removes a Boc protecting group?
+  choices:
+    - text: piperidine
+      why: Piperidine, a base, removes Fmoc.
+    - text: DCC
+      why: DCC forms amide bonds. It doesn’t remove protecting groups.
+    - text: TFA (trifluoroacetic acid)
+      ok: true
+      why: Right. Boc comes off with acid.
+  steps:
+    - "Boc: on with (Boc)_{2}O, **off with TFA** (acid)."
+    - "Fmoc: on with Fmoc–Cl, off with piperidine (base)."
+- q: What does DCC do in peptide synthesis?
+  choices:
+    - text: It activates a CO_{2}H so an amine can form an amide bond under mild conditions.
+      ok: true
+      why: Right. DCC turns the acid into an O-acylisourea, the amine adds, and dicyclohexylurea leaves.
+    - text: It protects the amine as a carbamate.
+      why: Boc and Fmoc do that.
+    - text: It removes the Fmoc group.
+      why: Piperidine removes Fmoc.
+  steps:
+    - "Couple an N-protected amino acid (free CO_{2}H) with a C-protected one (free NH_{2})."
+    - "**DCC** forms the amide (peptide) bond."
+```

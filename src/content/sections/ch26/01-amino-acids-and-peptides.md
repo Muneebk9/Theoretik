@@ -129,3 +129,32 @@ mark b1 bm
 origin 0 0
 text 7.3 -1.6 "s-cis" cap
 ```
+
+```quiz
+- q: Which natural amino acid has the *R* configuration at its α-carbon?
+  choices:
+    - text: alanine
+      why: Alanine is one of the 18 *S* amino acids.
+    - text: glycine
+      why: Glycine’s side chain is H, so its α-carbon isn’t a stereocenter.
+    - text: serine
+      why: Serine’s CH_{2}OH side chain doesn’t outrank CO_{2}H, so it is *S*.
+    - text: cysteine
+      ok: true
+      why: Right. Its CH_{2}SH side chain outranks CO_{2}H (S beats O), which flips the label to *R* with the same shape.
+  steps:
+    - "All natural amino acids are L, and most are *S*."
+    - "In cysteine, CH_{2}SH ranks above CO_{2}H, so the same L shape is **R**."
+- q: In the dipeptide Gly-Ala, which residue is the N-terminus?
+  choices:
+    - text: glycine
+      ok: true
+      why: Right. Peptides are written from the N-terminus (left) to the C-terminus (right).
+    - text: alanine
+      why: Alanine is written on the right, so it holds the free CO_{2}H (C-terminus).
+    - text: neither; a dipeptide has no free NH_{2}
+      why: Every peptide has one free NH_{2} end and one free CO_{2}H end.
+  steps:
+    - "Peptides are written N → C, left to right."
+    - "Gly is on the left → **glycine** is the N-terminus."
+```

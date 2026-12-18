@@ -125,3 +125,30 @@ color bu5 bu1
 text 12.0 -3.8 "β-anomer: C1–OH up" cap
 text 12.0 -4.3 "(cis to CH_{2}OH)" num
 ```
+
+```quiz
+- q: In the Haworth projection of a β-D-sugar, where does the C1 OH point?
+  choices:
+    - text: up, cis to the CH_{2}OH
+      ok: true
+      why: Right. In a D-sugar the CH_{2}OH points up, and β means the C1 OH is on the same side.
+    - text: down, trans to the CH_{2}OH
+      why: That is the α-anomer.
+    - text: into the ring, replacing the ring O
+      why: The ring O stays. C1 keeps an OH (the hemiacetal OH) above or below the ring.
+  steps:
+    - "D-sugar: CH_{2}OH on C5 points **up**."
+    - "β = C1 OH **cis** to the CH_{2}OH → **up**. α = down."
+- q: Two anomers of a cyclic sugar differ at which carbon?
+  choices:
+    - text: every stereocenter
+      why: Flipping every stereocenter gives the enantiomer (D vs L), not the other anomer.
+    - text: C5, the carbon whose OH closed the ring
+      why: C5 keeps its configuration. The new stereocenter forms at the old C=O carbon.
+    - text: only C1, the anomeric carbon
+      ok: true
+      why: Right. Closing the ring turns the C=O carbon into a new stereocenter, and α and β differ only there.
+  steps:
+    - "Ring closing: OH attacks the C=O → C1 becomes a hemiacetal stereocenter."
+    - "Anomers differ **only at C1**."
+```

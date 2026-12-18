@@ -50,3 +50,28 @@ color rs ts
 origin 0 0
 text 6.3 -2.6 "disulfide bond (S–S)" cap
 ```
+
+```quiz
+- q: What holds an α-helix or a β-pleated sheet in place?
+  choices:
+    - text: disulfide bonds
+      why: Disulfides help fix the overall (tertiary) fold. Secondary structure comes from backbone H bonds.
+    - text: hydrogen bonds
+      ok: true
+      why: Right. H bonds between backbone N–H and C=O groups hold the helix and the sheet.
+    - text: the amide bonds of the backbone
+      why: Amide bonds set the sequence (primary structure).
+  steps:
+    - "Primary: amide bonds. **Secondary: hydrogen bonds.** Tertiary: side chains + disulfides."
+- q: Which interaction in tertiary structure is covalent?
+  choices:
+    - text: hydrogen bonds between side chains
+      why: H bonds are strong attractions, but not covalent bonds.
+    - text: disulfide (S–S) bonds between cysteines
+      ok: true
+      why: Right. Two cysteine SH groups are oxidized to an S–S bond, the only covalent link among these.
+    - text: ionic attractions between charged side chains
+      why: Salt bridges are ionic, not covalent.
+  steps:
+    - "Cys–SH + HS–Cys + [O] → **Cys–S–S–Cys**: a covalent disulfide."
+```

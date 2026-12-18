@@ -313,3 +313,30 @@ from cb c4 270 0.9 "CO2H"
 color ct cb
 text 11.2 -5.3 "aldaric acid (C1 and C6)" cap
 ```
+
+```quiz
+- q: D-Glucose is treated with NaBH_{4} in CH_{3}OH. What forms?
+  choices:
+    - text: an alditol, with every carbon carrying an OH and no C=O
+      ok: true
+      why: Right. NaBH_{4} reduces the C=O of the open form, and the ring keeps opening as it does, so it all becomes the alditol.
+    - text: an aldonic acid
+      why: That is an oxidation (Ag_{2}O, NH_{4}OH or Br_{2}, H_{2}O). NaBH_{4} reduces.
+    - text: no reaction, because glucose is mostly a ring
+      why: The ring hemiacetal is in equilibrium with the open aldehyde, which NaBH_{4} reduces.
+  steps:
+    - "NaBH_{4} reduces aldehydes and ketones."
+    - "The hemiacetal ring ⇌ open chain, so all of it is reduced → **alditol**."
+- q: An aldose is heated with HNO_{3} and water. What forms?
+  choices:
+    - text: an aldonic acid, with only C1 oxidized
+      why: That comes from mild oxidants like Ag_{2}O, NH_{4}OH. HNO_{3} goes further.
+    - text: an aldaric acid, with C1 and the bottom CH_{2}OH both oxidized to COOH
+      ok: true
+      why: Right. Hot nitric acid oxidizes the aldehyde and the 1° alcohol, giving a dicarboxylic acid.
+    - text: an alditol
+      why: An alditol comes from reduction (NaBH_{4}), not oxidation.
+  steps:
+    - "Partial oxidation (Ag_{2}O, Br_{2}/H_{2}O): C1 only → aldonic acid."
+    - "**Full** oxidation (HNO_{3}, heat): C1 + C6 → **aldaric acid**."
+```

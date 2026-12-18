@@ -109,3 +109,30 @@ from db d3 270 0.9 "CH2OH"
 color d3l
 text 10.8 -4.4 "L-xylose" cap
 ```
+
+```quiz
+- q: In a sugar’s Fischer projection, the OH on the stereocenter farthest from the C=O points left. What kind of sugar is it?
+  choices:
+    - text: a D-sugar
+      why: D-sugars have that OH on the right.
+    - text: an L-sugar
+      ok: true
+      why: Right. The bottom stereocenter decides it. OH on the left means L.
+    - text: a ketose
+      why: Aldose vs ketose depends on where the C=O is, not on the bottom OH.
+  steps:
+    - "Look at the stereocenter just above the bottom CH_{2}OH."
+    - "OH right → D. **OH left → L**."
+- q: A six-carbon sugar has its C=O as a ketone at C2. What is it called?
+  choices:
+    - text: an aldohexose
+      why: An aldose has an aldehyde at C1, not a ketone at C2.
+    - text: a ketopentose
+      why: Pentose means five carbons. This sugar has six.
+    - text: a ketohexose
+      ok: true
+      why: Right. Ketone at C2 → ketose; six carbons → hexose. Fructose is an example.
+  steps:
+    - "Ketone at C2 → **keto**se. Six carbons → **hex**ose."
+    - "Answer: **ketohexose**."
+```
