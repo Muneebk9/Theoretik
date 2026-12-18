@@ -124,3 +124,34 @@ text 1.0 -1.0 "CH_{3}CN (acetonitrile)" cap
 | N<sub>3</sub><sup>−</sup>, NC<sup>−</sup>, H<sub>2</sub>N<sup>−</sup>, RHN<sup>−</sup>, R<sub>2</sub>N<sup>−</sup> | |
 
 Charged nucleophiles come as salts with Li<sup>+</sup>, Na<sup>+</sup> or K<sup>+</sup> (e.g. NaCN, KOH).
+
+```quiz
+- q: Which alkyl bromide reacts fastest by S_{N}2?
+  choices:
+    - text: (CH_{3})_{3}CBr
+      why: A 3° carbon is completely blocked from the back. It never does S_{N}2.
+    - text: (CH_{3})_{2}CHBr
+      why: A 2° carbon can do S_{N}2, but its two R groups slow the backside attack.
+    - text: CH_{3}CH_{2}Br
+      ok: true
+      why: Right. A 1° carbon has only one R group, so the backside is the most open here.
+    - text: bromobenzene, C_{6}H_{5}Br
+      why: The Br is on an sp^{2} ring carbon. Halides on sp^{2} or sp carbons do neither S_{N}2 nor S_{N}1.
+  steps:
+    - "S_{N}2 needs backside attack, so steric hindrance at the C–Br carbon matters most."
+    - "Order: CH_{3}–X > 1° > 2° ⋙ 3°. Aryl halides don’t react."
+    - "The 1° bromide, **CH_{3}CH_{2}Br**, is fastest here."
+- q: (*R*)-2-Bromobutane reacts with NaCN in DMSO. What is the product?
+  choices:
+    - text: (*R*)-2-methylbutanenitrile
+      why: S_{N}2 attacks from the back and inverts the carbon. CN takes Br’s place as priority 1, so the label flips too.
+    - text: (*S*)-2-methylbutanenitrile
+      ok: true
+      why: Right. Backside attack inverts the carbon, and CN has the same top rank Br had, so *R* becomes *S*.
+    - text: A racemic mixture of 2-methylbutanenitrile
+      why: Racemization happens through a flat carbocation (S_{N}1). Here a strong, charged nucleophile in a polar aprotic solvent on a 2° carbon gives S_{N}2.
+  steps:
+    - "2° bromide + strong charged nucleophile (CN^{−}) + polar aprotic solvent (DMSO) → **S_{N}2**."
+    - "S_{N}2 = backside attack → inversion of configuration."
+    - "CN (N, N, N) ranks first, just as Br did, so the label flips: (*R*) → **(*S*)-2-methylbutanenitrile**."
+```

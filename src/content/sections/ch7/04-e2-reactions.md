@@ -149,3 +149,32 @@ lp m 270
 text 0 -1.5 "Et_{3}N" cap
 origin 0 0
 ```
+
+```quiz
+- q: For E2, how must the β-H and the leaving group be arranged?
+  choices:
+    - text: Gauche (60° apart)
+      why: Gauche H and LG aren’t in the same plane, so the C–H electrons can’t push out the leaving group.
+    - text: Anti-periplanar (180° apart, same plane)
+      ok: true
+      why: Right. Same plane, opposite sides. On a cyclohexane chair, that means both axial (trans-diaxial).
+    - text: Syn-periplanar (0° apart, eclipsed)
+      why: Same plane, but on the same side. E2 needs them on opposite sides.
+  steps:
+    - "In E2 the C–H electrons form the π bond as the leaving group leaves, all in one step."
+    - "That only works if the C–H and C–LG bonds line up in one plane, on opposite sides."
+    - "So H and LG must be **anti-periplanar** (180° in a Newman projection)."
+- q: Which reagent gives E2 instead of S_{N}2 with 1-bromobutane?
+  choices:
+    - text: NaI in acetone
+      why: Iodide is a great nucleophile but a very weak base. It gives S_{N}2.
+    - text: NaCN in DMSO
+      why: Cyanide is a good nucleophile and a weak base. On a 1° carbon it gives S_{N}2.
+    - text: KOC(CH_{3})_{3} (potassium *tert*-butoxide)
+      ok: true
+      why: Right. It’s a strong but bulky base. It’s too crowded to attack carbon, but it can still grab a β-H.
+  steps:
+    - "1° carbons favor S_{N}2 with almost any good nucleophile."
+    - "To get elimination instead, use a **bulky, non-nucleophilic base**."
+    - "*t*-BuO^{−} can’t reach the carbon, so it takes a β-H → E2 (but-1-ene)."
+```

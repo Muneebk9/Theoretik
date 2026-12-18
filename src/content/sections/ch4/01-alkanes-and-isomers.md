@@ -108,3 +108,42 @@ text 3.6 -0.45 "1°" num
 ```
 
 **Tip:** the label is about carbons, not H's. A 3° carbon has one H; a 4° carbon has none.
+
+```quiz
+- q: What is the molecular formula of cycloheptane (a 7-carbon ring)?
+  choices:
+    - text: C_{7}H_{16}
+      why: That’s heptane, the open chain (C_{n}H_{2n+2}). Closing the ring removes 2 H’s.
+    - text: C_{7}H_{14}
+      ok: true
+      why: Right. A cycloalkane is C_{n}H_{2n}, so 7 carbons carry 14 H’s.
+    - text: C_{7}H_{12}
+      why: That has 2 degrees of unsaturation, like two rings or a ring plus a C=C. One ring only costs 2 H’s.
+  steps:
+    - "Open-chain alkane: C_{n}H_{2n+2} → C_{7}H_{16}."
+    - "Joining the two ends makes one new C–C bond, so each end carbon gives up one H: 2 H’s lost."
+    - "Cycloalkane: C_{n}H_{2n} → **C_{7}H_{14}**."
+- q: How many **tertiary (3°)** carbons does this molecule have?
+  mol: |
+    alt: 2,3-Dimethylbutane in bond-line form, a four-carbon chain with a methyl branch on each of the two middle carbons.
+    at a 0 0
+    from b a 30
+    from c b 330
+    from d c 30
+    from m1 b 90
+    from m2 c 270
+  choices:
+    - text: "0"
+      why: Look at the two branch points. Each is bonded to 3 other carbons, and that’s what makes a carbon 3°.
+    - text: "1"
+      why: The molecule is symmetric, and both middle carbons are branch points.
+    - text: "2"
+      ok: true
+      why: Right. Both middle carbons are bonded to 3 carbons each.
+    - text: "4"
+      why: The four end carbons (the CH_{3}’s) are each bonded to only 1 carbon, so they’re primary.
+  steps:
+    - "The label counts **carbons attached**, not H’s."
+    - "Each CH_{3} end is bonded to 1 carbon → 1° (four of them)."
+    - "Each middle carbon is bonded to 3 carbons (two in the chain, one branch) → 3° (two of them)."
+```

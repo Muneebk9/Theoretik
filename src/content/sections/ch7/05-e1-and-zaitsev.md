@@ -84,3 +84,30 @@ origin 0 0
 |---|---|
 | small: EtO<sup>−</sup>, HO<sup>−</sup>, MeO<sup>−</sup> | Zaitsev |
 | bulky: <i>t</i>-BuO<sup>−</sup>, LDA | Hofmann |
+
+```quiz
+- q: 2-Bromo-2-methylbutane is heated with NaOEt in ethanol. What is the major alkene?
+  choices:
+    - text: 2-methylbut-2-ene
+      ok: true
+      why: Right. Ethoxide is a small base, so it gives the Zaitsev product, the more substituted (trisubstituted) alkene.
+    - text: 2-methylbut-1-ene
+      why: That’s the less substituted, Hofmann product. It becomes the major product with a bulky base, not ethoxide.
+    - text: 3-methylbut-1-ene
+      why: That would need the H and the double bond on carbons that aren’t next to the C–Br carbon. Eliminations only use a β-H.
+  steps:
+    - "The C–Br carbon is C2. Its β-carbons: C1 (a CH_{3}), the branch CH_{3}, and C3 (a CH_{2})."
+    - "Removing an H from C3 gives a C=C with three carbons on it (2-methylbut-2-ene). Removing one from a CH_{3} gives only two (2-methylbut-1-ene)."
+    - "A small base like EtO^{−} gives the **Zaitsev** (more substituted) product: **2-methylbut-2-ene**."
+- q: The same bromide is heated with potassium *tert*-butoxide instead. What is the major alkene now?
+  choices:
+    - text: 2-methylbut-2-ene
+      why: That’s the Zaitsev product, but its H is on the crowded inner CH_{2}. A bulky base reaches it poorly.
+    - text: 2-methylbut-1-ene
+      ok: true
+      why: Right. Bulky *t*-BuO^{−} takes an easy outer CH_{3} hydrogen, giving the Hofmann product.
+  steps:
+    - "*t*-BuO^{−} is bulky."
+    - "Bulky bases can’t reach the crowded inner H, so they take an outer one."
+    - "That gives the less substituted **Hofmann** product: **2-methylbut-1-ene**."
+```

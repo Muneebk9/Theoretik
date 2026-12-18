@@ -70,3 +70,34 @@ text 3.0 -3.7 "heterolytic: both electrons to one atom" cap
 - Breaking a bond always costs energy (BDE is positive).
 - Forming a bond releases that same amount.
 - A **weaker** bond has a lower BDE. A bond that makes a more stable radical (for example, a C–H on a 3° carbon) is easier to break.
+
+```quiz
+- q: The C–Br bond of 2-bromo-2-methylpropane breaks **heterolytically**. What forms?
+  choices:
+    - text: A carbocation and Br^{−}
+      ok: true
+      why: Right. Both bonding electrons go to bromine, the more electronegative atom, so carbon is left with a + charge.
+    - text: A carbanion and Br^{+}
+      why: The electrons go to the atom that holds a − charge best. That’s bromine, not carbon.
+    - text: A carbon radical and a bromine radical
+      why: That’s homolytic cleavage (one electron each, fishhook arrows). Heterolytic gives both electrons to one atom.
+  steps:
+    - "Heterolytic = **both** electrons go to one atom (one full arrow)."
+    - "They go to the more electronegative atom: Br."
+    - "So Br leaves as Br^{−}, and the carbon becomes a 3° carbocation, (CH_{3})_{3}C^{+}."
+- q: Which radical is the most stable?
+  choices:
+    - text: ·CH_{3}
+      why: A methyl radical has no carbons attached, so it gets no hyperconjugation. It’s the least stable.
+    - text: CH_{3}CH_{2}·
+      why: A 1° radical has only one carbon attached.
+    - text: (CH_{3})_{3}C·
+      ok: true
+      why: Right. It’s 3°, so it has the most neighboring σ bonds donating into its half-filled p orbital.
+    - text: (CH_{3})_{2}CH·
+      why: 2° is good, but 3° is better.
+  steps:
+    - "Radicals are sp^{2} with a p orbital, like carbocations."
+    - "Neighboring C–H and C–C bonds stabilize them by hyperconjugation."
+    - "So the same order holds: 3° > 2° > 1° > methyl → **(CH_{3})_{3}C·**."
+```
