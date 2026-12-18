@@ -59,6 +59,7 @@ var ELEMENTS={
   P:{name:'Phosphorus',r:.25,grad:'mP',col:'#b8510b',halo:'gP',sw:'radial-gradient(circle at 38% 34%,#ffc48f,#d9690f 55%,#7a3500)'},
   S:{name:'Sulfur',r:.232,grad:'mS',col:'#8a6d00',halo:'gS',sw:'radial-gradient(circle at 38% 34%,#f7e38a,#b38f00 55%,#5c4900)'},
   Hg:{name:'Mercury',r:.30,grad:'mHg',col:'#4f6d7a',halo:'gHg',sw:'radial-gradient(circle at 38% 34%,#e3ecf1,#7f97a3 55%,#34444c)'},
+  Li:{name:'Lithium',r:.32,grad:'mLi',col:'#8e3b8a',halo:'gLi',sw:'radial-gradient(circle at 38% 34%,#f1c6ee,#a8509f 55%,#4f1a4b)'},
   Na:{name:'Sodium',r:.40,grad:'mNa',col:'#13817f',halo:'gNa',sw:'radial-gradient(circle at 38% 34%,#c9f2ef,#3fa7a2 55%,#0b4f4d)'},
   Cr:{name:'Chromium',r:.30,grad:'mCr',col:'#55703a',halo:'gCr',sw:'radial-gradient(circle at 38% 34%,#d6e8c2,#6f8f4c 55%,#2c3d1b)'},
   Os:{name:'Osmium',r:.30,grad:'mOs',col:'#266696',halo:'gOs',sw:'radial-gradient(circle at 38% 34%,#bcd9ee,#3f7fae 55%,#173f5e)'},
@@ -78,6 +79,7 @@ var DEFS='<defs>'+
  '<radialGradient id="gFe"><stop offset="0" stop-color="#a35f00" stop-opacity=".26"/><stop offset="1" stop-color="#a35f00" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gMg"><stop offset="0" stop-color="#3f7a12" stop-opacity=".26"/><stop offset="1" stop-color="#3f7a12" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gHg"><stop offset="0" stop-color="#4f6d7a" stop-opacity=".26"/><stop offset="1" stop-color="#4f6d7a" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="gLi"><stop offset="0" stop-color="#8e3b8a" stop-opacity=".26"/><stop offset="1" stop-color="#8e3b8a" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gNa"><stop offset="0" stop-color="#13817f" stop-opacity=".26"/><stop offset="1" stop-color="#13817f" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gCr"><stop offset="0" stop-color="#55703a" stop-opacity=".26"/><stop offset="1" stop-color="#55703a" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gOs"><stop offset="0" stop-color="#266696" stop-opacity=".26"/><stop offset="1" stop-color="#266696" stop-opacity="0"/></radialGradient>'+
@@ -94,6 +96,7 @@ var DEFS='<defs>'+
  '<radialGradient id="mAl" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#eadde4"/><stop offset=".55" stop-color="#7b5f6e"/><stop offset="1" stop-color="#3d2d36"/></radialGradient>'+
  '<radialGradient id="mP" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#ffc48f"/><stop offset=".55" stop-color="#d9690f"/><stop offset="1" stop-color="#7a3500"/></radialGradient>'+
  '<radialGradient id="mHg" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#e3ecf1"/><stop offset=".55" stop-color="#7f97a3"/><stop offset="1" stop-color="#34444c"/></radialGradient>'+
+ '<radialGradient id="mLi" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#f1c6ee"/><stop offset=".55" stop-color="#a8509f"/><stop offset="1" stop-color="#4f1a4b"/></radialGradient>'+
  '<radialGradient id="mNa" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#c9f2ef"/><stop offset=".55" stop-color="#3fa7a2"/><stop offset="1" stop-color="#0b4f4d"/></radialGradient>'+
  '<radialGradient id="mCr" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#d6e8c2"/><stop offset=".55" stop-color="#6f8f4c"/><stop offset="1" stop-color="#2c3d1b"/></radialGradient>'+
  '<radialGradient id="mOs" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#bcd9ee"/><stop offset=".55" stop-color="#3f7fae"/><stop offset="1" stop-color="#173f5e"/></radialGradient>'+
@@ -162,7 +165,7 @@ function mount(M){
   [M.style,window.THEORETIK_STYLE].forEach(function(o){if(o)for(var key in o)ST[key]=o[key];});
   var FS=ST.font*S, LW=ST.line*S, QS=S/100;   /* base px; multiplied by k (small-screen boost) when drawn */
   /* per-state label override: state.labels = {id:'C'} (e.g. show the C of a linear N=C=N only while it is linear) */
-  var CURLAB={};
+  var CURLAB={}, CURRV={};   /* state.rvLabels = {id:'H3C'}: the right-to-left form of an overridden label */
   function lab(id){var A=M.atoms[id];return Object.prototype.hasOwnProperty.call(CURLAB,id)?CURLAB[id]:(A.label===undefined?A.el:A.label);}
   function labelW(id){var A=M.atoms[id],l=lab(id);if(!l)return 0;return (A.rv||l.length===1)?0.37*FS:0.62*FS;}
   function labelR(id){var w=labelW(id);return w?w+ST.margin*S:0;}
@@ -334,7 +337,7 @@ function mount(M){
     var nb=A.attach&&F.P[A.attach];
     if(!nb)BLIST.forEach(function(b){if(!nb&&(b.a===id||b.b===id)&&order(b,F)>0.5)nb=F.P[b.a===id?b.b:b.a];});
     var dx=nb?p.x-nb.x:1,dy=nb?p.y-nb.y:0,d=Math.hypot(dx,dy)||1,LD=((F.e<0.5?F.A:F.B).labelDir||{})[id];
-    if(LD==='left'||(LD!=='right'&&dx/d<-0.3))return chem(A.rv,'end',p.x+0.33*FS*k,p.y,col,o);
+    if(LD==='left'||(LD!=='right'&&dx/d<-0.3))return chem(Object.prototype.hasOwnProperty.call(CURRV,id)?CURRV[id]:A.rv,'end',p.x+0.33*FS*k,p.y,col,o);
     return chem(l,'start',p.x-0.33*FS*k,p.y,col,o);
   }
 
@@ -378,7 +381,7 @@ function mount(M){
   /* ---------- render ---------- */
   function render(){
     var w=stage.clientWidth||W; k=clamp(620/w,1,1.55);
-    var F=frame(t);CURLAB=(F.e<0.5?F.A:F.B).labels||{};if(opt.model)adjustH(F);curP=F.P;var P=F.P, out='', LP=lonePairs(F);
+    var F=frame(t);CURLAB=(F.e<0.5?F.A:F.B).labels||{};CURRV=(F.e<0.5?F.A:F.B).rvLabels||{};if(opt.model)adjustH(F);curP=F.P;var P=F.P, out='', LP=lonePairs(F);
     var atState=Math.abs(t-Math.round(t))<0.002, si=stateIdx();
     var arrowsHidden=opt.prac&&!arrowStateSolved(F.i);
     var hlOK=!(opt.prac&&!arrowStateSolved(F.i)&&(F.A.arrows||[]).length);

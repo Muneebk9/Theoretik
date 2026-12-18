@@ -271,7 +271,13 @@ color ke1 ke2 ke3
 text 12.8 -1.6 "2-allylcyclohexanone" cap
 ```
 
-**Watch it step by step.** The enamine does S<sub>N</sub>2 on allyl bromide, then water undoes the enamine and gives back the ketone:
+**Step 1, step by step.** Making the enamine is the Ch 19 mechanism: pyrrolidine adds to the C=O, water leaves, and an α-H is lost:
+
+```widget
+mechanism enamine-formation
+```
+
+**Steps 2 and 3, step by step.** The enamine does S<sub>N</sub>2 on allyl bromide, then water undoes the enamine and gives back the ketone:
 
 ```widget
 mechanism stork-enamine

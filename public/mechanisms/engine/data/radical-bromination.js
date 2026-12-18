@@ -5,7 +5,8 @@
    - Propagation 1 (rate-determining, endothermic for Br): Br• abstracts the 3° H, giving the most stable radical,
      tert-butyl (3°). Late, radical-like transition state (Hammond) -> bromination is very selective for 3° C–H.
    - Propagation 2: the tert-butyl radical takes Br from a new Br2, giving the product and a new Br• (the chain).
-   - Termination (two radicals combining) is described in the text, not animated.
+   - Termination (Dec 18, added after a LibreTexts check): the new Br• meets the other Br• from initiation and they pair
+     up into Br2 (two fishhooks to the new bond). R• + Br• and R• + R• are named in the text.
    - Same carbon skeleton and view as the E2/HBr pages: the three methyls tilt toward the viewer, the C–H (later C–Br)
      points away (dash). The radical is flat (sp2, unpaired electron in the p orbital). */
 (function(){
@@ -33,13 +34,16 @@ var S3=withH(TET,Object.assign({Ht:HtA,Ba:Ba3,Bb:Bb2},park));
 var S4=withH(FLAT,{Ht:Ht4,Ba:Ba4,Bb:Bb2,Bc:Bc4,Bd:Bd4});
 var S5=withH(FLAT,{Ht:Ht4,Ba:Ba4,Bb:Bb2,Bc:Bc5,Bd:Bd5});
 var S6=withH(TET,{Ht:Ht4,Ba:Ba4,Bb:Bb2,Bc:[0,0,-1.55],Bd:Bd6});
+/* termination: the other Br• from initiation drifts back in and pairs with the new one */
+var S7=withH(TET,{Ht:Ht4,Ba:Ba4,Bb:[3.75,0,-2.6],Bc:[0,0,-1.55],Bd:[2.25,0,-2.6]});
+var S8=withH(TET,{Ht:Ht4,Ba:Ba4,Bb:[3.5,0,-2.6],Bc:[0,0,-1.55],Bd:[2.2,0,-2.6]});
 
 var atoms={Cq:{el:'C',label:''},M1:{el:'C',label:''},M2:{el:'C',label:''},M3:{el:'C',label:''},Ht:{el:'H'},
   Ba:{el:'Br'},Bb:{el:'Br'},Bc:{el:'Br'},Bd:{el:'Br'}};
 for(var i=1;i<=3;i++)for(var j=0;j<3;j++)atoms['h'+i+j]={el:'H',skel:false};
-function bonds(o){ /* o: {BaBb, CH, HBr, BcBd, CBr} */
+function bonds(o){ /* o: {BaBb, CH, HBr, BcBd, CBr, BbBd} */
   var b=[['Cq','M1',1,{stereo:1}],['Cq','M2',1,{stereo:1}],['Cq','M3',1,{stereo:1}],['Cq','Ht',o.CH,{stereo:1}],
-         ['Ba','Bb',o.BaBb],['Ht','Ba',o.HBr],['Bc','Bd',o.BcBd],['Cq','Bc',o.CBr,{stereo:1}]];
+         ['Ba','Bb',o.BaBb],['Ht','Ba',o.HBr],['Bc','Bd',o.BcBd],['Cq','Bc',o.CBr,{stereo:1}],['Bb','Bd',o.BbBd||0]];
   for(var i2=1;i2<=3;i2++)for(var j2=0;j2<3;j2++)b.push(['M'+i2,'h'+i2+j2,1]);
   return b;}
 var BR2B=['Bc','Bd'];
@@ -70,7 +74,13 @@ window.MECHANISM={
              {from:'bond:Bc-Bd',to:'atom:Bc',fish:FH,bend:-1,h:.65,title:'Fishhook 2: one Br–Br electron completes the C–Br bond',ok:'Right: one Br–Br electron goes into the new C–Br bond.'},
              {from:'bond:Bc-Bd',to:'atom:Bd',fish:FH,bend:1,h:.65,title:'Fishhook 3: the other Br–Br electron stays on the far Br',ok:'Right: the far Br keeps one electron and becomes a new Br•.'}]},
     {pos:S6,bonds:bonds({BaBb:0,CH:0,HBr:1,BcBd:0,CBr:1}),hide:['Bb'],lp:{Ba:3,Bc:3,Bd:3},rad:{Bd:1},glow:['Bd'],
-     names:[{text:'2-bromo-2-methylpropane',x:270},{text:'new Br•',x:500},{text:'HBr',x:640}]}
+     names:[{text:'2-bromo-2-methylpropane',x:270},{text:'new Br•',x:500},{text:'HBr',x:640}]},
+    {pos:S7,bonds:bonds({BaBb:0,CH:0,HBr:1,BcBd:0,CBr:1}),lp:{Ba:3,Bb:3,Bc:3,Bd:3},rad:{Bb:1,Bd:1},glow:['Bb','Bd'],
+     names:[{text:'termination: two radicals meet',x:420}],
+     arrows:[{from:'rad:Bd',to:'bond:Bb-Bd',fish:FH,bend:1,h:.6,title:'Fishhook 1: one unpaired electron moves into the new bond',ok:'Right: each radical gives one electron to the new bond.'},
+             {from:'rad:Bb',to:'bond:Bb-Bd',fish:FH,bend:-1,h:.6,title:'Fishhook 2: the other unpaired electron completes it',ok:'Right: two radicals pair up and the chain stops.'}]},
+    {pos:S8,bonds:bonds({BaBb:0,CH:0,HBr:1,BcBd:0,CBr:1,BbBd:1}),lp:{Ba:3,Bb:3,Bc:3,Bd:3},glow:['Bb','Bd'],
+     names:[{text:'2-bromo-2-methylpropane',x:270},{text:'Br<tspan font-size="70%" dy="3">2</tspan> (chain ends)',x:470},{text:'HBr',x:640}]}
   ],
   steps:[
     {t:'Reactants',b:'<p><b>2-Methylpropane</b> has nine 1° C–H’s and one 3° C–H. <b>Br<sub>2</sub></b> has a weak Br–Br bond (about 46 kcal/mol).</p><p>Radical arrows are <b>fishhooks</b> (one barb): each one moves <b>one electron</b>.</p>'},
@@ -79,9 +89,11 @@ window.MECHANISM={
     {t:'Propagation 1: take an H',b:'<p>Br• pulls off the <b>3° H</b>. Three fishhooks: one from Br•, two from the C–H bond. H–Br forms and the carbon keeps one electron.</p><p>This step is <b>uphill</b> for bromine and slowest, so its transition state looks like the radical (Hammond). The more stable radical wins: <b>3° &gt; 2° &gt; 1°</b>.</p>'},
     {t:'tert-Butyl radical',b:'<p>The 3° radical is flat (sp<sup>2</sup>), with the unpaired electron in a p orbital. Three alkyl groups stabilize it by hyperconjugation.</p><p>A new Br<sub>2</sub> molecule comes in.</p>'},
     {t:'Propagation 2: take a Br',b:'<p>The carbon radical pulls a Br off Br<sub>2</sub>: one fishhook from carbon, two from the Br–Br bond. C–Br forms and the far Br leaves as a <b>new Br•</b>.</p><p>Bromine adds from one face of the flat radical, so a new stereocenter would come out <b>racemic</b>.</p>'},
-    {t:'Product and the chain',b:'<p><b>2-Bromo-2-methylpropane</b>, almost the only product. The new <b>Br•</b> goes back to propagation 1: thousands of cycles per initiation.</p><p class="note"><b>Termination:</b> the chain stops when two radicals meet and pair up (Br• + Br•, R• + Br•, R• + R•).</p>'}
+    {t:'Product and the chain',b:'<p><b>2-Bromo-2-methylpropane</b>, almost the only product. The new <b>Br•</b> goes back to propagation 1: thousands of cycles per initiation.</p>'},
+    {t:'Termination',b:'<p>Radicals are rare, but sometimes two meet. Each gives <b>one electron</b> (two fishhooks) and they pair up into a bond, so the chain stops.</p><p>Here Br• + Br• gives Br<sub>2</sub>. The other terminations: R• + Br• → R–Br, and R• + R• → R–R (a small side product).</p>'},
+    {t:'Chain over',b:'<p>No radicals left, so this chain is done. Light keeps making a few new Br• to start new chains.</p><p class="note">Overall: initiation once, propagation thousands of times, termination once.</p>'}
   ],
-  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:2,E:.85,label:'Br•',small:true},{t:3,E:.85},{t:3.5,E:1.25,ts:true,label:'TS ‡'},{t:4,E:1.05,label:'R•',small:true},{t:5,E:1.05},{t:5.5,E:1.15,ts:true},{t:6,E:.55,label:'product',below:true}],
+  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:2,E:.85,label:'Br•',small:true},{t:3,E:.85},{t:3.5,E:1.25,ts:true,label:'TS ‡'},{t:4,E:1.05,label:'R•',small:true},{t:5,E:1.05},{t:5.5,E:1.15,ts:true},{t:6,E:.55,label:'product',small:true},{t:7,E:.55},{t:8,E:-.1,label:'chain ends',below:true}],
     note:'',foot:'Taking the H (propagation 1) is uphill and slowest.'},
   practice:{mistakes:{
     1:{'lp:Ba>*':'Light breaks the Br–Br bond. Start at the bond; the lone pairs don’t move.',
@@ -92,6 +104,8 @@ window.MECHANISM={
        'bond:Cq-Ht>atom:Ba':'Aim the fishhook at the H: the H–Br bond forms at the hydrogen.'},
     5:{'rad:Cq>atom:Bd':'The radical bonds to the near bromine of Br₂.',
        'lp:Bc>*':'Start at the Br–Br bond or the carbon radical; lone pairs don’t move here.',
-       'lp:Bd>*':'Start at the Br–Br bond or the carbon radical; lone pairs don’t move here.'}}}
+       'lp:Bd>*':'Start at the Br–Br bond or the carbon radical; lone pairs don’t move here.'},
+    7:{'lp:Bb>*':'Use the unpaired electrons: each radical gives one electron to the new bond.',
+       'lp:Bd>*':'Use the unpaired electrons: each radical gives one electron to the new bond.'}}}
 };
 })();
