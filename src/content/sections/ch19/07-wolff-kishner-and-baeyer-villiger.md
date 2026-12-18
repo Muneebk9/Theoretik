@@ -223,3 +223,31 @@ text 8.2 -10.0 "benzoic acid" cap
 ```widget
 mechanism baeyer-villiger
 ```
+
+```quiz
+- q: Acetophenone, C_{6}H_{5}COCH_{3}, reacts with mCPBA (Baeyer–Villiger). What is the product?
+  choices:
+    - text: methyl benzoate, C_{6}H_{5}CO_{2}CH_{3}
+      why: That would need the methyl to move. Phenyl stabilizes + charge better, so the phenyl moves.
+    - text: phenyl acetate, CH_{3}CO_{2}C_{6}H_{5}
+      ok: true
+      why: Right. Phenyl outranks methyl in migratory aptitude, so the O is inserted between the C=O and the phenyl.
+    - text: benzoic acid
+      why: An acid forms from an aldehyde, where H moves. Here neither group is H.
+  steps:
+    - "Migratory aptitude: H > 3° > 2° > phenyl > 1° > methyl."
+    - "Phenyl moves onto the new O; methyl stays on the C=O."
+    - "Product: **phenyl acetate**."
+- q: Which conditions reduce acetophenone to ethylbenzene under basic conditions?
+  choices:
+    - text: 1. H_{2}NNH_{2} 2. KOH, H_{2}O, heat
+      ok: true
+      why: Right. Wolff–Kishner makes the hydrazone, then base and heat drive off N_{2}, leaving CH_{2}.
+    - text: Zn(Hg), HCl, heat
+      why: The Clemmensen reduction also gives CH_{2}, but under acidic conditions.
+    - text: NaBH_{4}, CH_{3}OH
+      why: NaBH_{4} stops at the alcohol, 1-phenylethanol.
+  steps:
+    - "C=O → CH_{2}: Wolff–Kishner (base), Clemmensen (acid), or thioacetal + Raney Ni."
+    - "Basic: **1. H_{2}NNH_{2} 2. KOH, H_{2}O, heat**."
+```

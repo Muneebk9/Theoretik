@@ -114,3 +114,29 @@ color cs0 cn
 text 12.0 -1.8 "an azo compound (Ar–N=N–Ar)" cap
 text 5.0 -2.4 "phenol (strong activator)" cap
 ```
+
+```quiz
+- q: Which reagent turns benzenediazonium chloride into fluorobenzene?
+  choices:
+    - text: CuBr
+      why: That is a Sandmeyer reaction, giving bromobenzene.
+    - text: H_{3}PO_{2}
+      why: H_{3}PO_{2} replaces the N_{2}^{+} with H, giving benzene.
+    - text: HBF_{4}
+      ok: true
+      why: Right. The Schiemann reaction uses HBF_{4} to put an F on the ring.
+  steps:
+    - "Ar–N_{2}^{+} swaps: CuX → Ar–X, CuCN → Ar–CN, **HBF_{4} → Ar–F**, H_{2}O/heat → Ar–OH, H_{3}PO_{2} → Ar–H."
+- q: Aniline is treated with 1. NaNO_{2}, HCl, then 2. H_{2}O, heat. What is the product?
+  choices:
+    - text: phenol
+      ok: true
+      why: Right. Step 1 makes the diazonium salt, and warm water swaps N_{2} for OH.
+    - text: chlorobenzene
+      why: Putting Cl on the ring needs CuCl (Sandmeyer), not water.
+    - text: an N-nitrosamine
+      why: N-Nitrosamines form from 2° amines. Aniline is a 1° amine, so it gives a diazonium salt.
+  steps:
+    - "1° aryl amine + NaNO_{2}, HCl → Ar–N≡N^{+} Cl^{−}."
+    - "H_{2}O, heat: N_{2} leaves and OH takes its place → **phenol**."
+```

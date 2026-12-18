@@ -181,3 +181,31 @@ text 13.4 -3.6 "α-hydroxy acid" start
 ```widget
 mechanism cyanohydrin
 ```
+
+```quiz
+- q: Cyclohexanone reacts with 1. CH_{3}MgBr, 2. H_{3}O^{+}. What is the product?
+  choices:
+    - text: cyclohexanol
+      why: That would come from a hydride reagent. A Grignard adds a carbon group.
+    - text: 1-methylcyclohexan-1-ol
+      ok: true
+      why: Right. The CH_{3} adds to the C=O carbon and water protonates the alkoxide, giving a 3° alcohol.
+    - text: 2-methylcyclohexan-1-ol
+      why: The new C–C bond forms at the C=O carbon itself, not the carbon next to it.
+  steps:
+    - "Ketone + R–MgBr → 3° alcohol."
+    - "CH_{3} and OH end up on the same (former C=O) carbon: **1-methylcyclohexan-1-ol**."
+- q: Acetone is treated with NaCN and HCl, then heated with H_{3}O^{+}. What is the final product?
+  choices:
+    - text: 1-amino-2-methylpropan-2-ol
+      why: That amino alcohol comes from reducing the CN with LiAlH_{4}. Acid and heat hydrolyze it instead.
+    - text: 2-methylpropanenitrile
+      why: The cyanohydrin keeps its OH. And hot aqueous acid doesn’t stop at the nitrile.
+    - text: 2-hydroxy-2-methylpropanoic acid
+      ok: true
+      why: Right. The cyanohydrin’s CN is hydrolyzed to CO_{2}H, giving an α-hydroxy acid.
+  steps:
+    - "NaCN, HCl → cyanohydrin, (CH_{3})_{2}C(OH)CN."
+    - "H_{3}O^{+}, heat: CN → CO_{2}H."
+    - "Product: **2-hydroxy-2-methylpropanoic acid**."
+```

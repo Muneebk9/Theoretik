@@ -207,3 +207,30 @@ from kz k3 330
 origin 0 0
 text 12.4 -3.7 "ketone (one CH_{3} added)" start
 ```
+
+```quiz
+- q: Which reagent turns butanoyl chloride into butanal?
+  choices:
+    - text: 1. LiAlH_{4} 2. H_{2}O, H^{+}
+      why: LiAlH_{4} adds two H’s and goes on to the 1° alcohol, butan-1-ol.
+    - text: 1. LiAl(Ot-Bu)_{3}H 2. H_{2}O, H^{+}
+      ok: true
+      why: Right. This mild, bulky hydride adds only one H, so it stops at the aldehyde.
+    - text: (CH_{3})_{2}CuLi
+      why: A cuprate adds one CH_{3}, giving a ketone (pentan-2-one).
+  steps:
+    - "Acyl chloride + one H → aldehyde."
+    - "Use the mild hydride **LiAl(Ot-Bu)_{3}H**."
+- q: Acetyl chloride reacts with (CH_{3}CH_{2})_{2}CuLi. What is the product?
+  choices:
+    - text: 3-methylpentan-3-ol
+      why: Two ethyls adding would come from a Grignard reagent (two R’s, 3° alcohol). A cuprate adds only once.
+    - text: butan-2-one
+      ok: true
+      why: Right. The cuprate swaps the Cl for one ethyl group, giving CH_{3}COCH_{2}CH_{3}.
+    - text: butanal
+      why: The C=O carbon still carries its CH_{3}, so the product has to be a ketone, not an aldehyde.
+  steps:
+    - "R′_{2}CuLi adds **one** R′ to an acyl chloride → **ketone**."
+    - "CH_{3}CO– + ethyl → **butan-2-one**."
+```

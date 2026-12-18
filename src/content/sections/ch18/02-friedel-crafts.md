@@ -134,3 +134,32 @@ from c9 c8 30
 origin 0 0
 text 14.4 -1.6 "propylbenzene" cap
 ```
+
+```quiz
+- q: Benzene reacts with 1-chloropropane and AlCl_{3}. What is the major product?
+  choices:
+    - text: propylbenzene
+      why: The 1° cation rearranges before the ring attacks. A hydride shift makes the more stable 2° cation.
+    - text: isopropylbenzene
+      ok: true
+      why: Right. An H shifts as Cl leaves, so the ring attacks the 2° carbon and gets an isopropyl group.
+    - text: no reaction
+      why: An sp^{3} alkyl chloride on a plain benzene ring works fine for Friedel–Crafts alkylation.
+  steps:
+    - "Friedel–Crafts alkylation goes through a carbocation → **rearrangements possible**."
+    - "1° → 2° by a hydride shift."
+    - "Major product: **isopropylbenzene**."
+- q: What is the best way to make propylbenzene from benzene?
+  choices:
+    - text: CH_{3}CH_{2}CH_{2}Cl, AlCl_{3}
+      why: The propyl cation rearranges, so you mostly get isopropylbenzene.
+    - text: 1. CH_{3}CH_{2}COCl, AlCl_{3} 2. Zn(Hg), HCl, heat
+      ok: true
+      why: Right. The acylium ion doesn’t rearrange, and Clemmensen reduction turns the C=O into CH_{2}, leaving a straight propyl chain.
+    - text: 1. CH_{3}CH_{2}COCl, AlCl_{3} 2. NaBH_{4}
+      why: NaBH_{4} only reduces the C=O to an alcohol, CH–OH. Clemmensen takes it all the way to CH_{2}.
+  steps:
+    - "Alkylation would rearrange. Acylation doesn’t."
+    - "Acylate with propanoyl chloride → 1-phenylpropan-1-one."
+    - "Clemmensen (Zn(Hg), HCl, heat): C=O → CH_{2} → **propylbenzene**."
+```

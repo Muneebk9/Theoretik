@@ -202,3 +202,30 @@ text 14.2 -4.15 "basic hydrolysis" start
 ```widget
 mechanism amide-hydrolysis
 ```
+
+```quiz
+- q: Benzoyl chloride is turned into N-methylbenzamide with methylamine and no pyridine. How many equivalents of methylamine are needed?
+  choices:
+    - text: "1"
+      why: The HCl formed protonates a methylamine, and a protonated amine can’t react.
+    - text: "2"
+      ok: true
+      why: Right. One equivalent makes the amide; the second soaks up the HCl as CH_{3}NH_{3}^{+} Cl^{−}.
+    - text: "3"
+      why: Only one HCl forms per amide, so one extra equivalent is enough.
+  steps:
+    - "Acyl chloride + amine → amide + **HCl**."
+    - "HCl protonates one amine → need **2 equivalents** (or 1 + pyridine)."
+- q: N,N-Dimethylacetamide, CH_{3}CON(CH_{3})_{2}, is treated with 1. LiAlH_{4}, 2. H_{2}O, H^{+}. What is the product?
+  choices:
+    - text: ethanol and dimethylamine
+      why: LiAlH_{4} doesn’t cut the C–N bond. It removes the C=O oxygen instead.
+    - text: CH_{3}CH_{2}N(CH_{3})_{2}, an amine
+      ok: true
+      why: Right. LiAlH_{4} turns the amide C=O into CH_{2}, giving N,N-dimethylethanamine.
+    - text: acetaldehyde
+      why: Amides are reduced all the way, and the N stays attached.
+  steps:
+    - "Amide + LiAlH_{4} → **amine**: C=O becomes CH_{2}."
+    - "CH_{3}C(=O)N(CH_{3})_{2} → **CH_{3}CH_{2}N(CH_{3})_{2}**."
+```

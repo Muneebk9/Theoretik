@@ -200,3 +200,30 @@ color hz
 origin 0 0
 text 12.4 -1.0 "acetic acid (by-product)" cap
 ```
+
+```quiz
+- q: Acetic anhydride reacts with ethanol. What forms?
+  choices:
+    - text: ethyl acetate and acetic acid
+      ok: true
+      why: Right. One acetyl half goes to the ethanol O, and the other half leaves as acetic acid.
+    - text: ethyl acetate and HCl
+      why: HCl is the by-product of an acyl chloride. An anhydride releases a carboxylic acid.
+    - text: two molecules of ethyl acetate
+      why: Only one half of the anhydride is transferred. The other half leaves as the acid.
+  steps:
+    - "Anhydride + R′OH → ester + carboxylic acid."
+    - "Products: **ethyl acetate + acetic acid**."
+- q: Name the mixed anhydride CH_{3}CO–O–COCH_{2}CH_{3}.
+  choices:
+    - text: propanoic acetic anhydride
+      why: The two acid names go in alphabetical order, so acetic comes first.
+    - text: acetyl propanoate
+      why: That reads like an ester name. Anhydrides end in “anhydride”.
+    - text: acetic propanoic anhydride
+      ok: true
+      why: Right. Name both acids alphabetically, then add “anhydride”.
+  steps:
+    - "Halves: acetic acid (2 C) and propanoic acid (3 C)."
+    - "Alphabetical, then anhydride: **acetic propanoic anhydride**."
+```

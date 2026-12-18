@@ -118,3 +118,32 @@ text 4.2 -0.3 "¹H: aldehyde H 9–10 ppm" start
 text 4.2 -0.9 "¹H: α-H 2–2.5 ppm" start
 text 4.2 -1.5 "¹³C: C=O carbon 190–215 ppm" start
 ```
+
+```quiz
+- q: Why are aldehydes more reactive than ketones toward nucleophiles?
+  choices:
+    - text: Their C=O carbon is less crowded, with one R group and an H instead of two R groups.
+      ok: true
+      why: Right. It comes down to sterics. The nucleophile reaches the aldehyde’s C=O carbon more easily.
+    - text: Their C=O carbon is sp^{3}.
+      why: In both aldehydes and ketones the C=O carbon is sp^{2}.
+    - text: Their α-H’s are more acidic.
+      why: α-H acidity matters when the carbonyl acts as a nucleophile (Ch 21), not when a nucleophile adds to the C=O.
+  steps:
+    - "Nucleophiles attack the δ+, sp^{2} C=O carbon."
+    - "Ketone: two R groups crowd it. Aldehyde: one R + one small H."
+    - "So aldehydes react faster: **sterics**."
+- q: Name CH_{3}COCH_{2}CH(OH)CH_{3}.
+  choices:
+    - text: 2-hydroxypentan-4-one
+      why: The C=O must get the lowest number, so number from the CH_{3}CO end.
+    - text: 4-oxopentan-2-ol
+      why: The C=O outranks the OH, so it takes the suffix (-one) and OH becomes the prefix hydroxy-.
+    - text: 4-hydroxypentan-2-one
+      ok: true
+      why: Right. Ketone suffix -one on C2 (lowest number), and the OH is a hydroxy prefix on C4.
+  steps:
+    - "Five carbons with a ketone → pentan-…-one. C=O outranks OH."
+    - "Number so the C=O is lowest: C=O at C2, OH at C4."
+    - "Name: **4-hydroxypentan-2-one**."
+```

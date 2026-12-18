@@ -169,3 +169,31 @@ bond c4-c5
 bond c5-c1
 text 12.4 -2.6 "cyclopentane (C=O → CH_{2})" start
 ```
+
+```quiz
+- q: An aldehyde, methanol and TsOH are refluxed in toluene with a Dean–Stark trap. Why the trap?
+  choices:
+    - text: To remove water, pushing the reversible reaction toward the acetal.
+      ok: true
+      why: Right. Acetal formation is reversible. Taking water out as it forms drives it forward.
+    - text: To add water, which the acetal needs to form.
+      why: Adding water does the opposite. It turns the acetal back into the carbonyl.
+    - text: To remove the acid catalyst after it reacts.
+      why: TsOH is a catalyst. It isn’t used up, and the trap collects water.
+  steps:
+    - "C=O + 2 ROH ⇌ acetal + H_{2}O (acid catalyst)."
+    - "Remove H_{2}O (azeotrope with toluene, Dean–Stark) → **acetal forms**."
+- q: Cyclohexanone is treated with 1. HSCH_{2}CH_{2}SH, TsOH, 2. Raney Ni. What is the product?
+  choices:
+    - text: cyclohexanol
+      why: Raney Ni doesn’t leave an OH. It replaces both C–S bonds with C–H bonds.
+    - text: cyclohexane
+      ok: true
+      why: Right. The thioacetal forms first, and Raney Ni turns both C–S bonds into C–H, so C=O becomes CH_{2}.
+    - text: cyclohexanone again
+      why: Getting the C=O back would use Hg(OAc)_{2}, H_{2}O. Raney Ni desulfurizes instead.
+  steps:
+    - "Dithiol + TsOH → cyclic thioacetal."
+    - "Raney Ni: both C–S → C–H, so the old C=O carbon becomes CH_{2}."
+    - "Product: **cyclohexane**."
+```

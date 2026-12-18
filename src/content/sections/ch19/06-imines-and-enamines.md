@@ -157,3 +157,32 @@ text 9.2 -2.0 "enamine" cap
 ```widget
 mechanism enamine-formation
 ```
+
+```quiz
+- q: Cyclohexanone and methylamine (CH_{3}NH_{2}) are heated with TsOH while water is removed. What forms?
+  choices:
+    - text: an enamine, with N on a C=C
+      why: Enamines come from 2° amines. Methylamine is 1°, so it keeps enough H’s to form C=N.
+    - text: an imine, C=N–CH_{3}
+      ok: true
+      why: Right. A 1° amine adds, then water is lost, giving a C=N bond.
+    - text: only the hemiaminal
+      why: The hemiaminal forms on the way, but with acid and water removal it loses H_{2}O.
+  steps:
+    - "1° amine + C=O, acid catalyst, remove H_{2}O → **imine**."
+    - "Product: N-methylcyclohexanimine (C=N–CH_{3})."
+- q: Which amine gives an enamine with cyclohexanone and TsOH?
+  choices:
+    - text: methylamine, CH_{3}NH_{2}
+      why: A 1° amine gives an imine.
+    - text: trimethylamine, (CH_{3})_{3}N
+      why: A 3° amine has no N–H at all, so it can’t form a hemiaminal and lose water.
+    - text: hydrazine, H_{2}NNH_{2}
+      why: Hydrazine gives a hydrazone (C=N–NH_{2}).
+    - text: pyrrolidine, a cyclic 2° amine
+      ok: true
+      why: Right. A 2° amine has no H left on N after adding, so an α-H is lost and a C=C forms.
+  steps:
+    - "Enamines need a **2° amine** (R_{2}NH)."
+    - "Pyrrolidine is a 2° amine → enamine."
+```

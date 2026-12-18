@@ -360,3 +360,29 @@ text 11.6 -2.5 "acyl chloride (+ SO_{2}, HCl)" start
 ```widget
 mechanism socl2-acid
 ```
+
+```quiz
+- q: Propylmagnesium bromide is treated with 1. CO_{2}, 2. H_{2}O, H^{+}. What is the product?
+  choices:
+    - text: propanoic acid
+      why: The CO_{2} carbon becomes the new COOH, so the acid has one more carbon than the propyl group.
+    - text: butanoic acid
+      ok: true
+      why: Right. The propyl group adds to CO_{2}, giving a four-carbon carboxylate that the acid workup protonates.
+    - text: butan-1-ol
+      why: CO_{2} gives a carboxylic acid, not an alcohol.
+  steps:
+    - "R–MgBr + CO_{2} → R–CO_{2}^{−}; acid workup → R–COOH."
+    - "Adds **one carbon**: propyl (3 C) → **butanoic acid** (4 C)."
+- q: A molecule has both a COOH and a ketone. Which reagent reduces only the COOH?
+  choices:
+    - text: NaBH_{4}, CH_{3}OH
+      why: It does the opposite. NaBH_{4} reduces the ketone and can’t reduce a carboxylic acid.
+    - text: 1. LiAlH_{4} 2. H_{2}O, H^{+}
+      why: LiAlH_{4} reduces both groups.
+    - text: BH_{3}·THF
+      ok: true
+      why: Right. Borane reduces carboxylic acids selectively and leaves ketones alone.
+  steps:
+    - "LAH: everything. NaBH_{4}: ketone only. **BH_{3}: acid only**."
+```

@@ -127,3 +127,31 @@ text 3.0 0.1 "meta groups: too crowded" num start
 
 - **Friedel–Crafts alkylation (and acylation) fails** with a **strong deactivator** on the ring, or with an **amine** (the Lewis acid binds the N).
 - With an **amine** on the ring, **don't use acidic conditions** for S<sub>E</sub>Ar: the amine gets protonated to –NH<sub>3</sub><sup>+</sup>, which is a **strong deactivator** (meta).
+
+```quiz
+- q: Nitrobenzene reacts with Br_{2} and FeBr_{3}. Where does the Br go?
+  choices:
+    - text: meta to the NO_{2}
+      ok: true
+      why: Right. NO_{2} is a strong deactivator and a meta director.
+    - text: ortho and para to the NO_{2}
+      why: Ortho/para directing comes from activators and halogens. NO_{2} is a deactivator.
+    - text: Nowhere; nitrobenzene can’t be brominated.
+      why: NO_{2} slows bromination down a lot, but it still happens, at the meta position. (It is Friedel–Crafts that fails.)
+  steps:
+    - "NO_{2} = strong deactivator (EWG) → **meta** director."
+    - "Product: 1-bromo-3-nitrobenzene."
+- q: 4-Methylanisole (OCH_{3} and CH_{3} para to each other) is nitrated. Where does the NO_{2} mainly go?
+  choices:
+    - text: next to the CH_{3}
+      why: Both groups are activators, so the stronger one decides. OCH_{3} activates more than CH_{3}.
+    - text: next to the OCH_{3}
+      ok: true
+      why: Right. The groups point to different carbons, and the stronger activator, OCH_{3}, wins.
+    - text: in place of the CH_{3}
+      why: Electrophilic aromatic substitution replaces an H, not an alkyl group.
+  steps:
+    - "Para is taken, so each group points to its own ortho carbons: the two directors oppose each other."
+    - "Two activators: the **most activating** wins. –OR > –R."
+    - "NO_{2} goes **ortho to the OCH_{3}**."
+```
