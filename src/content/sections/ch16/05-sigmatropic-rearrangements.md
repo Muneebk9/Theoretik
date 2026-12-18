@@ -103,3 +103,31 @@ text 6.6 -5.2 "pent-4-enal" cap
 
 - An H on the carbon at one end of a (Z) conjugated diene system shifts across to the other end, five atoms away, and the two C=C bonds move along.
 - Example: (3Z)-hexa-1,3-diene → hexa-2,4-diene.
+
+```quiz
+- q: Allyl vinyl ether, CH_{2}=CH–O–CH_{2}–CH=CH_{2}, is heated and becomes pent-4-enal. What is this reaction called?
+  choices:
+    - text: Cope rearrangement
+      why: The Cope moves a C–C σ bond in a 1,5-diene. Here a C–O bond moves.
+    - text: Diels–Alder reaction
+      why: Diels–Alder joins two molecules into a ring. This is one molecule rearranging.
+    - text: Claisen rearrangement
+      ok: true
+      why: Right. A C–O σ bond moves across the allyl vinyl ether, and the new C=O makes it strongly downhill.
+  steps:
+    - "Sigmatropic: a σ bond moves across a π system."
+    - "C–O bond in an allyl vinyl ether → **Claisen**. C–C bond in a 1,5-diene → Cope."
+- q: 3-Methylhexa-1,5-diene is heated (a Cope rearrangement). Which product is favored?
+  choices:
+    - text: hepta-1,6-diene
+      why: The C=C bonds move, so they can’t both stay at the ends. Trace it again with the C3–C4 bond breaking.
+    - text: hepta-1,5-diene
+      ok: true
+      why: Right. C3–C4 breaks, C1–C6 forms, and the C=C’s move to C2=C3 and C4=C5. That puts the CH_{3} on a C=C, making it more substituted.
+    - text: 3-methylcyclohexene
+      why: A Cope keeps one open chain. It doesn’t close a ring.
+  steps:
+    - "Number the 1,5-diene: C1=C2–C3(CH_{3})–C4–C5=C6."
+    - "Break C3–C4, form C1–C6, shift the π bonds to C2=C3 and C4=C5."
+    - "CH_{3}–CH=CH–CH_{2}–CH_{2}–CH=CH_{2} = **hepta-1,5-diene**, with a more substituted C=C, so it is favored."
+```

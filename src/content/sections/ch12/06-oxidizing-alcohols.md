@@ -139,3 +139,31 @@ text 8.9 -4.6 "pentan-3-one" cap
 | 1° alcohol | carboxylic acid | Na<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (or K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, CrO<sub>3</sub>), H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O |
 | 2° alcohol | ketone | either one |
 | 3° alcohol | — | no reaction |
+
+```quiz
+- q: Which alcohol does NOT react with Na_{2}Cr_{2}O_{7}, H_{2}SO_{4}, H_{2}O?
+  choices:
+    - text: butan-1-ol
+      why: A 1° alcohol is oxidized all the way to butanoic acid.
+    - text: 2-methylpropan-2-ol
+      ok: true
+      why: Right. It is a 3° alcohol, so there’s no H on the carbinol carbon to remove.
+    - text: propan-2-ol
+      why: A 2° alcohol is oxidized to a ketone, acetone.
+  steps:
+    - "Oxidation removes the H on the carbinol carbon."
+    - "1° and 2° alcohols have one; a **3° alcohol has none**."
+    - "No reaction: **2-methylpropan-2-ol**."
+- q: Butan-1-ol reacts with PCC in CH_{2}Cl_{2}. What is the product?
+  choices:
+    - text: butanoic acid
+      why: Chromic acid in water would go on to the acid. PCC in dry CH_{2}Cl_{2} stops at the aldehyde.
+    - text: butan-2-one
+      why: Oxidation doesn’t move the oxygen. The C=O forms on C1, where the OH was.
+    - text: butanal
+      ok: true
+      why: Right. PCC turns a 1° alcohol into the aldehyde, and with no water present it stops there.
+  steps:
+    - "1° alcohol + PCC (no water) → aldehyde, and it stops."
+    - "Product: **butanal**, CH_{3}CH_{2}CH_{2}CHO."
+```

@@ -170,3 +170,31 @@ color xs
 origin 0 0
 text 11.4 -1.6 "exo (minor)" cap
 ```
+
+```quiz
+- q: Which compound can’t act as the diene in a Diels–Alder reaction?
+  choices:
+    - text: cyclopentadiene
+      why: Its two C=C are locked s-cis in the ring, which makes it an excellent diene.
+    - text: buta-1,3-diene
+      why: It can rotate around its middle single bond into the s-cis shape, so it reacts.
+    - text: penta-1,4-diene
+      ok: true
+      why: Right. Its C=C bonds aren’t conjugated (two single bonds between them), so it can’t be a Diels–Alder diene.
+  steps:
+    - "The diene must be **conjugated** and able to reach **s-cis**."
+    - "Cyclopentadiene: locked s-cis. Butadiene: rotates to s-cis."
+    - "**Penta-1,4-diene** is isolated, not conjugated."
+- q: Buta-1,3-diene reacts with dimethyl maleate (a cis alkene with two CO_{2}CH_{3} groups). What is true of the product?
+  choices:
+    - text: The two CO_{2}CH_{3} groups are trans on the ring.
+      why: Trans comes from a trans dienophile (dimethyl fumarate). The dienophile’s geometry is kept.
+    - text: The two CO_{2}CH_{3} groups are cis on the ring.
+      ok: true
+      why: Right. The reaction is concerted, so the cis dienophile gives a cis-substituted cyclohexene.
+    - text: It is a 50:50 mix of cis and trans.
+      why: A concerted reaction doesn’t let the groups rotate, so only one diastereomer forms.
+  steps:
+    - "Diels–Alder is concerted: the dienophile’s stereochemistry is **kept**."
+    - "cis dienophile → **cis**-substituted cyclohexene."
+```

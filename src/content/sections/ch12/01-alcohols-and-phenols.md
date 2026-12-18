@@ -165,3 +165,34 @@ text 12.0 -5.0 "2,4-dimethylphenol" start
 ```
 
 **Practice:** seven alcohols to name, with answers, in [Naming practice](/learn/oc1/ch12/naming-practice/).
+
+```quiz
+- q: Which compound is the strongest acid?
+  choices:
+    - text: ethanol
+      why: A simple alcohol has pKa ≈ 16. Its conjugate base keeps the charge on one O.
+    - text: cyclohexanol
+      why: Also an ordinary alcohol, pKa ≈ 16–18. Nothing spreads out the charge on its alkoxide.
+    - text: phenol
+      ok: true
+      why: Right. pKa ≈ 10. Resonance spreads the phenoxide’s negative charge into the ring.
+    - text: 2-methylpropan-2-ol
+      why: A crowded 3° alcohol is, if anything, a bit weaker than ethanol in solution.
+  steps:
+    - "Acidity depends on how stable the conjugate base is."
+    - "Alcohols: pKa ≈ 16–18. Phenol: ≈ 10, because phenoxide is resonance-stabilized."
+    - "Strongest acid: **phenol**."
+- q: Name HOCH_{2}CH_{2}CH=CH_{2}.
+  choices:
+    - text: but-1-en-4-ol
+      why: The OH outranks the C=C for the lowest number, so number from the OH end.
+    - text: but-3-en-1-ol
+      ok: true
+      why: Right. The OH carbon is C1, which puts the C=C at C3.
+    - text: 4-hydroxybut-1-ene
+      why: The OH is the main group, so it goes in the suffix (-ol), not as a “hydroxy” prefix.
+  steps:
+    - "Parent: 4 carbons with the OH carbon → butanol, with a C=C → butenol."
+    - "Number so the **OH** gets the lowest number (it outranks the C=C): OH on C1, C=C at C3."
+    - "Name: **but-3-en-1-ol**."
+```

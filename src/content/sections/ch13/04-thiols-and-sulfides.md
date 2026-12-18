@@ -150,3 +150,31 @@ color co cq
 origin 0 0
 text 12.0 -1.8 "sulfone" start
 ```
+
+```quiz
+- q: Which compound is the strongest acid?
+  choices:
+    - text: ethanol
+      why: Alcohols have pKa ≈ 16. A thiol is more acidic.
+    - text: ethanethiol
+      ok: true
+      why: Right. pKa ≈ 11. The bigger S spreads out the negative charge of RS^{−}.
+    - text: dimethyl sulfide
+      why: It has no S–H or O–H at all, so there is no acidic proton.
+  steps:
+    - "R–SH pKa ≈ 11 vs R–OH ≈ 16."
+    - "S is larger than O, so RS^{−} spreads its charge over more space."
+    - "Strongest acid: **ethanethiol**."
+- q: Dimethyl sulfide is treated with NaIO_{4}. What is the product?
+  choices:
+    - text: dimethyl sulfone, (CH_{3})_{2}SO_{2}
+      why: Two O’s come from 2 equivalents of H_{2}O_{2}. NaIO_{4} stops after one.
+    - text: dimethyl disulfide
+      why: Disulfides come from oxidizing two thiols (Br_{2}, NaOH). A sulfide has no S–H to lose.
+    - text: dimethyl sulfoxide (DMSO), (CH_{3})_{2}S=O
+      ok: true
+      why: Right. NaIO_{4} adds one O to the sulfur and stops at the sulfoxide.
+  steps:
+    - "NaIO_{4} → **sulfoxide** (one O); 2 H_{2}O_{2} → sulfone (two O’s)."
+    - "Product: **dimethyl sulfoxide (DMSO)**."
+```

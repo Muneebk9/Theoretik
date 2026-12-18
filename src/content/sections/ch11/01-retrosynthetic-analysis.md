@@ -104,3 +104,36 @@ text 9.3 -4.4 "but-1-yne + bromoethane" cap
 3. H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O, HgSO<sub>4</sub> → hexan-3-one.
 
 **Remember:** there is usually **more than one correct route**. Any retrosynthesis breaks down into a sequence of one-step reactions you already know.
+
+```quiz
+- q: In a synthesis plan, what does the open retrosynthesis arrow (⟹) mean?
+  choices:
+    - text: “reacts to give”
+      why: That is the ordinary forward arrow. The open arrow points from the target back to what it came from.
+    - text: “is in equilibrium with”
+      why: Equilibrium is drawn with two half-arrows, ⇌.
+    - text: “can be made from”
+      ok: true
+      why: Right. The open arrow reads backwards, from the target to a compound it can be made from.
+    - text: “is a resonance form of”
+      why: Resonance uses the double-headed arrow, ↔, and is one molecule drawn two ways.
+  steps:
+    - "⟹ = retrosynthesis, ⇌ = equilibrium, ↔ = resonance."
+    - "Retrosynthesis works backwards from the target."
+    - "So ⟹ means **“can be made from”**."
+- q: Which route makes pentan-2-one from acetylene?
+  choices:
+    - text: 1. NaNH_{2} 2. CH_{3}CH_{2}CH_{2}Br 3. 9-BBN 4. H_{2}O_{2}, NaOH
+      why: Hydroboration of the terminal alkyne puts the O on the end carbon, so you get pentanal, an aldehyde.
+    - text: 1. H_{2}SO_{4}, H_{2}O, HgSO_{4} 2. NaNH_{2} 3. CH_{3}CH_{2}CH_{2}Br
+      why: The order is wrong. Hydrating acetylene first gives acetaldehyde, and then there is no alkyne left to alkylate.
+    - text: 1. NaNH_{2} 2. CH_{3}CH_{2}CH_{2}Br 3. H_{2}SO_{4}, H_{2}O, HgSO_{4}
+      ok: true
+      why: Right. Alkylation builds pent-1-yne, and Markovnikov hydration puts the C=O on C2.
+    - text: 1. NaNH_{2} 2. CH_{3}CH_{2}CH_{2}Br 3. H_{2}, Lindlar’s catalyst
+      why: Lindlar stops at the alkene, pent-1-ene. It doesn’t add an oxygen.
+  steps:
+    - "5 carbons from 2 → add 3 carbons by acetylide alkylation first: HC≡CH → pent-1-yne."
+    - "Pentan-2-one has its C=O on C2, the more substituted alkyne carbon → Markovnikov hydration."
+    - "**1. NaNH_{2} 2. CH_{3}CH_{2}CH_{2}Br 3. H_{2}SO_{4}, H_{2}O, HgSO_{4}**. Build the skeleton first, then set the functional group."
+```

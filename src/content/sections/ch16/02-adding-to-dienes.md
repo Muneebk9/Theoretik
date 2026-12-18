@@ -91,3 +91,32 @@ mechanism diene-hbr
 | Called the | [[kinetic product]] | [[thermodynamic product]] |
 | Wins at | **low temperature** | **higher temperature** (at equilibrium) |
 | Why | **forms faster**: Br⁻ is still right next to the carbon it just left | **more stable**: it has the **more substituted** C=C |
+
+```quiz
+- q: Buta-1,3-diene reacts with HBr at −80 °C. What is the major product?
+  choices:
+    - text: 3-bromobut-1-ene
+      ok: true
+      why: Right. At low temperature the faster-forming 1,2-product (kinetic) wins. Br^{−} adds to C2, right next to where the H went.
+    - text: 1-bromobut-2-ene
+      why: That is the 1,4-product (thermodynamic). It wins at higher temperature.
+    - text: 2-bromobut-1-ene
+      why: That would need Br on a C=C carbon. H^{+} adds to C1 to give an allylic cation, and Br^{−} adds to C2 or C4.
+  steps:
+    - "H^{+} adds to C1 → allylic cation with + shared by C2 and C4."
+    - "Low temperature → **kinetic** (1,2) product, which forms faster."
+    - "Major: **3-bromobut-1-ene**."
+- q: At 40 °C the same reaction gives mostly 1-bromobut-2-ene, the 1,4-product. Why?
+  choices:
+    - text: It forms faster.
+      why: The 1,2-product forms faster. At higher temperature the products can interconvert, so the more stable one builds up.
+    - text: It has the more substituted, more stable C=C.
+      ok: true
+      why: Right. Its C=C is in the middle of the chain (disubstituted), while the 1,2-product has a monosubstituted C=C at the end.
+    - text: Br^{−} is still sitting next to C2.
+      why: That is why the 1,2-product forms fast at low temperature. It doesn’t explain the 1,4-product.
+  steps:
+    - "Higher temperature → equilibrium → the **thermodynamic** product wins."
+    - "1,4-product: disubstituted C=C. 1,2-product: monosubstituted C=C."
+    - "So the 1,4-product is **more stable** (more substituted C=C)."
+```

@@ -236,3 +236,32 @@ origin 0 0
 text 9.0 -4.6 "p-toluenesulfonyl chloride" start
 text 9.0 -5.2 "(tosyl chloride)" start
 ```
+
+```quiz
+- q: (*R*)-Butan-2-ol reacts with PBr_{3}. What is the product?
+  choices:
+    - text: (*R*)-2-bromobutane
+      why: PBr_{3} works by S_{N}2 at the carbinol carbon, so the carbon is inverted. Br ranks first, just as OH did, so the label flips.
+    - text: racemic 2-bromobutane
+      why: Racemization needs a carbocation. PBr_{3} goes by S_{N}2, so no carbocation forms.
+    - text: (*S*)-2-bromobutane
+      ok: true
+      why: Right. Bromide comes in from the back (S_{N}2), inverting the carbon. Br takes OH’s top rank, so *R* becomes *S*.
+  steps:
+    - "PBr_{3}: O attacks P, making a good leaving group; Br^{−} then does S_{N}2."
+    - "S_{N}2 = inversion of configuration."
+    - "Br has OH’s top priority, so the label flips: **(S)-2-bromobutane**."
+- q: (*R*)-Butan-2-ol reacts with TsCl and pyridine. What is the product?
+  choices:
+    - text: (*R*)-butan-2-yl tosylate
+      ok: true
+      why: Right. Only the O–H bond breaks. The C–O bond is untouched, so the configuration stays the same.
+    - text: (*S*)-butan-2-yl tosylate
+      why: Nothing attacks the carbon, so it isn’t inverted. Inversion comes later, if a nucleophile does S_{N}2 on the tosylate.
+    - text: (*S*)-2-chlorobutane
+      why: TsCl puts a tosyl group on the O. The Cl leaves with the H as pyridinium chloride.
+  steps:
+    - "TsCl, pyridine: R–OH → R–OTs. Only the O–H bond breaks."
+    - "The stereocenter’s bonds don’t change → configuration **kept**."
+    - "Product: **(R)-butan-2-yl tosylate**."
+```

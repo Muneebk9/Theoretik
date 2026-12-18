@@ -331,3 +331,31 @@ origin 0 0
 text 9.8 -5.5 "ketone and ester" cap
 text 9.8 -6.0 "(+ CH_{3}OH)" num
 ```
+
+```quiz
+- q: Methyl 4-oxopentanoate has a ketone and an ester. Which reagent reduces only the ketone?
+  choices:
+    - text: 1. LiAlH_{4} 2. H_{2}O
+      why: LiAlH_{4} is strong enough to reduce esters too, so both groups end up as OH’s.
+    - text: NaBH_{4}, MeOH
+      ok: true
+      why: Right. NaBH_{4} reduces aldehydes and ketones but leaves esters alone.
+    - text: H_{2} (low pressure), Pd/C
+      why: Low-pressure H_{2} reduces only C=C bonds, and this molecule has none. Neither C=O changes.
+  steps:
+    - "NaBH_{4}: aldehydes and ketones only. LiAlH_{4}: also esters, acids, amides."
+    - "To touch only the ketone, use the mild reagent: **NaBH_{4}, MeOH**."
+- q: Which compound gives a 2° alcohol when treated with NaBH_{4} in methanol?
+  choices:
+    - text: butanal
+      why: An aldehyde’s C=O carbon has only one carbon group, so reduction gives a 1° alcohol (butan-1-ol).
+    - text: ethyl butanoate
+      why: NaBH_{4} doesn’t reduce esters. Nothing happens.
+    - text: butan-2-one
+      ok: true
+      why: Right. A ketone’s C=O carbon has two carbon groups, so adding H_{2} gives a 2° alcohol, butan-2-ol.
+  steps:
+    - "Aldehyde → 1° alcohol. Ketone → 2° alcohol."
+    - "NaBH_{4} reduces aldehydes and ketones, not esters."
+    - "The ketone, **butan-2-one**, gives butan-2-ol."
+```
