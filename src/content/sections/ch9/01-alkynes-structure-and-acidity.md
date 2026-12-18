@@ -141,3 +141,32 @@ from d7 d6 30
 origin 0 0
 text 7.8 -1.4 "(E)-hept-5-en-1-yne" cap
 ```
+
+```quiz
+- q: Name HC≡CCH_{2}CH_{2}CH=CH_{2}.
+  choices:
+    - text: hex-5-en-1-yne
+      why: Both ends give the multiple bonds the numbers 1 and 5. On a tie like that, the alkene gets the lower number, not the alkyne.
+    - text: hex-1-yn-5-ene
+      why: The suffix order is always -en-…-yne, with the ending -yne last. And on the tie, the alkene takes the 1.
+    - text: hex-1-en-5-yne
+      ok: true
+      why: Right. Either end gives 1 and 5, so the tie goes to the alkene. Number from the CH_{2}= end.
+  steps:
+    - "Six carbons hold both multiple bonds: hex-…-en-…-yne."
+    - "From the CH_{2}= end: C=C at 1, C≡C at 5. From the HC≡ end: C≡C at 1, C=C at 5. Same set, {1, 5}."
+    - "Tie → the alkene gets the lower number: **hex-1-en-5-yne**."
+- q: You want pent-1-yne from sodium acetylide, HC≡C^{−} Na^{+}. Which alkyl halide do you add?
+  choices:
+    - text: 2-bromopropane
+      why: It has the right three carbons, but it is 2°. The acetylide is a strong base, so with a 2° halide it does E2 and makes propene.
+    - text: 1-bromopropane
+      ok: true
+      why: Right. A 1° halide does S_{N}2, adding a straight three-carbon chain to the two alkyne carbons. That makes HC≡CCH_{2}CH_{2}CH_{3}.
+    - text: bromoethane
+      why: That adds only two carbons, giving but-1-yne. Pent-1-yne needs three more carbons.
+  steps:
+    - "Pent-1-yne = HC≡C–CH_{2}CH_{2}CH_{3}. The acetylide brings 2 carbons, so the halide must bring 3."
+    - "It has to be **methyl or 1°**: 2° and 3° halides give E2 with an acetylide."
+    - "So: **1-bromopropane**."
+```

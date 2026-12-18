@@ -73,3 +73,32 @@ mechanism hbr-addition
 ```widget
 mechanism peroxide-hbr
 ```
+
+```quiz
+- q: 2-Methylpropene reacts with HBr and a peroxide (ROOR) with heat. What is the main product?
+  choices:
+    - text: 2-bromo-2-methylpropane
+      why: That is the Markovnikov product from plain HBr. The peroxide switches the reaction to a radical path, which puts Br on the other carbon.
+    - text: 1-bromo-2-methylpropane
+      ok: true
+      why: Right. The Br atom adds to the CH_{2} end so the radical forms on the more stable 3° carbon. Then that carbon takes an H.
+    - text: 1,2-dibromo-2-methylpropane
+      why: Two Br’s add only with Br_{2}. Here H–Br adds, so the product gets one H and one Br.
+  steps:
+    - "HBr + ROOR (with heat or light) → radical addition → **anti-Markovnikov**."
+    - Br adds first, at the CH_{2} end, leaving the 3° radical. That radical then takes H from HBr.
+    - "Product: **1-bromo-2-methylpropane**, BrCH_{2}CH(CH_{3})_{2}."
+- q: 3-Methylbut-1-ene reacts with HCl. What is the major product?
+  choices:
+    - text: 2-chloro-3-methylbutane
+      why: That would come from the first 2° carbocation. But a hydride shift next door turns it into a more stable 3° carbocation before Cl^{−} adds.
+    - text: 1-chloro-3-methylbutane
+      why: Cl on the end carbon is anti-Markovnikov. Plain HCl adds Markovnikov, and HCl never goes the radical way.
+    - text: 2-chloro-2-methylbutane
+      ok: true
+      why: Right. H^{+} adds to C1 to give a 2° cation at C2. An H on C3 shifts over, making a 3° cation at C3, and Cl^{−} bonds there.
+  steps:
+    - H^{+} adds to the CH_{2} end → 2° carbocation on C2.
+    - "C3 is a 3° carbon with an H: a 1,2-hydride shift gives the more stable **3° carbocation** on C3."
+    - "Cl^{−} adds to that carbon: **2-chloro-2-methylbutane**."
+```

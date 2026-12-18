@@ -113,3 +113,34 @@ from td t3 270 0.9 "Br"
 origin 0 0
 text 12.2 -1.6 "tetrabromide" cap
 ```
+
+```quiz
+- q: Propyne reacts with 2 equivalents of HBr. What is the product?
+  choices:
+    - text: 1,2-dibromopropane
+      why: H–Br adds H and Br, not two Br’s across the triple bond. Both Br’s end up on the same carbon.
+    - text: 2-bromopropene
+      why: That is the product after 1 equivalent. With 2 equivalents a second HBr adds to the C=C.
+    - text: 1,1-dibromopropane
+      why: Both Br’s do go on one carbon, but plain HBr is Markovnikov, so it’s the more substituted (middle) carbon.
+    - text: 2,2-dibromopropane
+      ok: true
+      why: Right. Each HBr adds Markovnikov, so both Br’s end up on C2, giving a geminal dibromide.
+  steps:
+    - "First HBr: Markovnikov → 2-bromopropene (vinyl bromide)."
+    - "Second HBr: Markovnikov again, on the same carbon."
+    - "Product: **2,2-dibromopropane**, a geminal dibromide."
+- q: But-1-yne reacts with 1 equivalent of HBr and a peroxide (ROOR) with light. What is the product?
+  choices:
+    - text: 2-bromobut-1-ene
+      why: That is the Markovnikov product from HBr without a peroxide.
+    - text: 1-bromobut-1-ene, as a mix of *E* and *Z*
+      ok: true
+      why: Right. The peroxide makes it radical and anti-Markovnikov, so Br goes on the end carbon. The vinyl radical gives both E and Z.
+    - text: 1,1-dibromobutane
+      why: Two Br’s on one carbon would take 2 equivalents. With 1 equivalent it stops at the alkene.
+  steps:
+    - "HBr + ROOR → radical, **anti-Markovnikov**: Br on the less substituted (end) carbon."
+    - "1 equivalent → one addition → a vinyl bromide."
+    - "Product: **1-bromobut-1-ene** (E and Z)."
+```

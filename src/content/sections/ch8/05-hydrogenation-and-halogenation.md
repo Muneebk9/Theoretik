@@ -149,3 +149,34 @@ The product is a **[[halohydrin]]**: a halogen and an OH on neighboring carbons.
 ```widget
 mechanism halohydrin
 ```
+
+```quiz
+- q: (*Z*)-But-2-ene reacts with Br_{2} in CH_{2}Cl_{2}. What is the product?
+  choices:
+    - text: meso-2,3-dibromobutane
+      why: Meso comes from the (*E*) alkene. Anti addition to the (*Z*) alkene gives the chiral pair instead.
+    - text: only (2*R*,3*R*)-2,3-dibromobutane
+      why: Br^{−} can open either carbon of the bromonium ion, and the bromonium ion forms on either face equally, so both enantiomers form.
+    - text: a racemic mixture of (2*R*,3*R*)- and (2*S*,3*S*)-2,3-dibromobutane
+      ok: true
+      why: Right. The two Br’s add anti to the cis alkene, which gives the chiral pair, 50:50.
+    - text: 1,2-dibromobutane
+      why: The Br’s add to the two carbons of the C=C, which are C2 and C3 here.
+  steps:
+    - "Br_{2} adds **anti** through a bromonium ion, and the reaction is **stereospecific**."
+    - "Anti addition: (*E*) alkene → meso product, (*Z*) alkene → chiral product."
+    - "Nothing chiral is present, so both enantiomers form: **racemic (2R,3R) + (2S,3S)**."
+- q: 2-Methylpropene reacts with Br_{2} in water. What is the main product?
+  choices:
+    - text: 1-bromo-2-methylpropan-2-ol
+      ok: true
+      why: Right. Water opens the bromonium ion at the 3° carbon, which holds more of the + charge, so OH goes there and Br stays on the CH_{2}.
+    - text: 2-bromo-2-methylpropan-1-ol
+      why: That has the OH on the less substituted carbon. Water attacks the carbon that carries more + charge, the 3° one.
+    - text: 1,2-dibromo-2-methylpropane
+      why: There is far more water than Br^{−}, so water opens the bromonium ion, not bromide.
+  steps:
+    - "Br_{2} + H_{2}O → **halohydrin**: Br and OH on neighboring carbons."
+    - "Water attacks the bromonium ion at the **more substituted** carbon (more + charge)."
+    - "Product: **1-bromo-2-methylpropan-2-ol**, (CH_{3})_{2}C(OH)CH_{2}Br."
+```

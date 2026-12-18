@@ -48,3 +48,36 @@ bond b2=b3
 origin 0 0
 text 4.0 -1.0 "the unpaired electron is shared by both end carbons" cap
 ```
+
+```quiz
+- q: Which radical is the most stable?
+  choices:
+    - text: the ethyl radical, CH_{3}CH_{2}•
+      why: A 1° radical has only one alkyl group to help it. It is one of the least stable here.
+    - text: the *tert*-butyl radical, (CH_{3})_{3}C•
+      why: A 3° radical is the best of the simple alkyl radicals, but a radical next to a ring is better still.
+    - text: the isopropyl radical, (CH_{3})_{2}CH•
+      why: A 2° radical beats 1° but loses to 3°, and to radicals that have resonance.
+    - text: the benzyl radical, C_{6}H_{5}CH_{2}•
+      ok: true
+      why: Right. It is benzylic, so resonance spreads the unpaired electron into the ring. That beats any simple 3° radical.
+  steps:
+    - "Order: methyl ⋘ 1° &lt; 2° &lt; 3° &lt; allylic &lt; benzylic."
+    - "Resonance (allylic, benzylic) beats hyperconjugation alone."
+    - "Most stable: **the benzyl radical**."
+- q: Which statement about carbon radicals is true?
+  choices:
+    - text: Like carbocations, they rearrange by hydride and methyl shifts.
+      why: Rearrangements are a carbocation habit. Radicals don’t shift, which is why radical HBr addition never rearranges.
+    - text: They don’t rearrange.
+      ok: true
+      why: Right. Radicals keep their carbon skeleton. That is one big difference from carbocations.
+    - text: Most are tetrahedral, sp^{3}, with the electron in an sp^{3} orbital.
+      why: Most carbon radicals are trigonal planar (sp^{2}), with the unpaired electron in a p orbital. Bulky 3° ones are only slightly pyramidal.
+    - text: A methyl radical is more stable than a 3° radical.
+      why: It is the other way round. More alkyl groups stabilize a radical, so methyl is the least stable.
+  steps:
+    - "Radicals: mostly sp^{2}, planar, electron in a p orbital."
+    - "Stability goes up with substitution, like carbocations."
+    - "But unlike carbocations, **radicals don’t rearrange**."
+```

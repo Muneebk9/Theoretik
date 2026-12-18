@@ -25,7 +25,7 @@ const LETTERS = 'ABCDE';
 export const fmt = (s) => String(s ?? '').trim()
   .replace(/(\w)'/g, '$1’')
   .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-  .replace(/(^|[^\w*])\*([^*\s][^*]*?)\*(?!\w)/g, '$1<i>$2</i>')
+  .replace(/(^|[^A-Za-z*])\*([^*\s][^*]*?)\*(?![A-Za-z])/g, '$1<i>$2</i>')
   .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
   .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>');
 /* "Right. It has…" reads oddly once the answer is just shown: drop the "Right." */

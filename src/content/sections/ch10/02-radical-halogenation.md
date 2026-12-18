@@ -169,3 +169,32 @@ mechanism peroxide-hbr
 | alkene (Ch 8) | Br on the **less** substituted carbon, racemic |
 | alkyne, 1 equiv (Ch 9) | vinyl bromide, Br on the less substituted carbon |
 | alkyne, 2 equiv (Ch 9) | geminal dibromide on the less substituted carbon |
+
+```quiz
+- q: 2-Methylbutane reacts with Br_{2} and light. What is the major product?
+  choices:
+    - text: 1-bromo-2-methylbutane
+      why: That comes from a 1° radical. Bromination is selective and goes almost entirely to the most stable radical.
+    - text: a mixture of all four monobromides, in proportion to the number of H’s
+      why: That describes chlorination, which isn’t selective. Bromine’s H-abstraction step has a late transition state, so it is selective.
+    - text: 2-bromo-2-methylbutane
+      ok: true
+      why: Right. C2 holds the only 3° C–H, and bromine picks the H whose loss gives the most stable radical.
+  steps:
+    - "Bromination: endothermic H-abstraction → late transition state → **very selective**."
+    - "The most stable radical comes from the 3° C–H on C2."
+    - "Major product: **2-bromo-2-methylbutane**."
+- q: Why is NBS used instead of plain Br_{2} to brominate the allylic position of cyclohexene?
+  choices:
+    - text: NBS keeps the Br_{2} concentration tiny, so Br_{2} doesn’t add across the C=C.
+      ok: true
+      why: Right. With lots of Br_{2}, addition to the alkene competes. NBS releases Br_{2} slowly, so radical substitution wins.
+    - text: NBS puts the Br on the C=C carbon itself.
+      why: NBS still brominates the allylic carbon, next to the C=C, not the alkene carbon.
+    - text: Br_{2} can’t form radicals, but NBS can.
+      why: Br_{2} splits into Br• with light easily. That is how alkane bromination starts.
+  steps:
+    - "Br_{2} can do two things with an alkene: radical substitution or addition across the C=C (Ch 8)."
+    - "NBS supplies Br_{2} a little at a time, so its concentration stays very low."
+    - "Low Br_{2} → **allylic substitution** wins over addition."
+```

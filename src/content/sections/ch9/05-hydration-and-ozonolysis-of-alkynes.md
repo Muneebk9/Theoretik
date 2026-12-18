@@ -133,3 +133,32 @@ from bh b3 30 "OH"
 origin 0 0
 text 9.0 -1.8 "two carboxylic acids" cap
 ```
+
+```quiz
+- q: Which reagents turn hex-1-yne into hexanal?
+  choices:
+    - text: H_{2}SO_{4}, H_{2}O, HgSO_{4}
+      why: Mercury-catalyzed hydration is Markovnikov, so the C=O ends up on C2. That gives the ketone, hexan-2-one.
+    - text: 1. 9-BBN 2. NaOH, H_{2}O_{2}
+      ok: true
+      why: Right. Hydroboration puts the OH on the end carbon (anti-Markovnikov), and that enol tautomerizes to the aldehyde.
+    - text: 1. O_{3} 2. H_{2}O
+      why: Ozone cuts the triple bond. You would get pentanoic acid and CO_{2}, not a six-carbon aldehyde.
+  steps:
+    - "Hexanal has the C=O on C1, the **less** substituted alkyne carbon → anti-Markovnikov."
+    - "Hydroboration–oxidation gives the enol HO–CH=CH–R, which tautomerizes to O=CH–CH_{2}–R."
+    - "So: **1. 9-BBN 2. NaOH, H_{2}O_{2}**."
+- q: Hex-1-yne is treated with 1. O_{3}, 2. H_{2}O. What are the products?
+  choices:
+    - text: pentanoic acid and CO_{2}
+      ok: true
+      why: Right. The internal alkyne carbon becomes a COOH on the four-carbon tail, and the terminal carbon leaves as CO_{2}.
+    - text: hexanoic acid
+      why: Ozone cuts the C≡C in two, so the six carbons can’t stay in one piece.
+    - text: pentanal and formaldehyde
+      why: Aldehydes are what alkene ozonolysis gives with a reductive workup. Alkyne ozonolysis gives carboxylic acids.
+  steps:
+    - "Ozonolysis of an alkyne cuts the C≡C. Each alkyne carbon becomes COOH."
+    - "C2 plus the CH_{2}CH_{2}CH_{2}CH_{3} tail → pentanoic acid."
+    - "The terminal C1 leaves as **CO_{2}**. Products: **pentanoic acid + CO_{2}**."
+```
