@@ -371,5 +371,28 @@ body = rep(body, '''<button id="nav-account" type="button">Account</button>''',
            '''<button id="nav-account" type="button">Account</button>
       <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Dark mode">''' + THEME_ICON + '''</button>''')
 
+# Fuller nav (fix list #12): Home / Courses / Mechanisms / Account tabs with a pill on the current one, Search with an
+# icon and a "/" hint, and a Menu button that folds the tabs into a dropdown below 900px (styles/nav.css, lib/nav.js).
+# Same markup as src/components/MainNav.astro, except Home, Account and Search stay buttons wired by home.js.
+NAV_ICONS = open(os.path.join(here, 'src/lib/nav-icons.js'), encoding='utf-8').read()
+SEARCH_ICON = re.search(r"SEARCH_ICON = '(.*?)';", NAV_ICONS).group(1)
+MENU_ICON = re.search(r"MENU_ICON = '(.*?)';", NAV_ICONS).group(1)
+body = rep(body, '''<nav class="main-nav" aria-label="Main navigation">
+      <button id="nav-home" class="current" type="button" aria-current="page">Home</button>
+      <button id="nav-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false">Search</button>''',
+           '''<nav class="main-nav" aria-label="Main navigation">
+      <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-tabs" aria-label="Menu">''' + MENU_ICON + '''</button>
+      <div class="nav-tabs" id="nav-tabs">
+        <button id="nav-home" class="current" type="button" aria-current="page">Home</button>
+        <a href="/learn/">Courses</a>
+        <a href="/mechanisms/">Mechanisms</a>
+        <button id="nav-account" type="button">Account</button>
+      </div>
+      <button id="nav-search" class="nav-search" type="button" aria-haspopup="dialog" aria-controls="search-dialog" aria-expanded="false" aria-keyshortcuts="/">''' + SEARCH_ICON + '''<span class="nav-search-t">Search</span><kbd aria-hidden="true">/</kbd></button>''')
+body = rep(body, '''</svg></button>
+      <button id="nav-account" type="button">Account</button>
+      <button type="button" class="theme-btn"''', '''</svg></button>
+      <button type="button" class="theme-btn"''')
+
 open(os.path.join(here, 'src/components/HomeBody.html'), 'w', encoding='utf-8').write(body.strip() + '\n')
 print('ported: home.js', len(js), 'home.css', len(css), 'body', len(body))

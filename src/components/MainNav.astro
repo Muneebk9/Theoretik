@@ -1,0 +1,26 @@
+---
+/* The main nav, shared by every page's header (fix list #12; no Tutoring tab for now).
+   Tabs: Home / Courses / Mechanisms / Account, the current one in a pill. Tools: Search (with a "/" hint),
+   Feedback, light-dark switch. Under 900px the tabs fold into a Menu button (src/lib/nav.js, styles/nav.css).
+   The homepage has its own copy with buttons instead of links, made by scripts/port-homepage.py: keep them in step. */
+import ThemeToggle from './ThemeToggle.astro';
+import { SEARCH_ICON, MENU_ICON } from '../lib/nav-icons.js';
+const { current } = Astro.props as { current?: 'home' | 'courses' | 'mechanisms' | 'account' };
+const tabs = [
+  ['home', '/', 'Home'],
+  ['courses', '/learn/', 'Courses'],
+  ['mechanisms', '/mechanisms/', 'Mechanisms'],
+  ['account', '/#account', 'Account'],
+];
+---
+<nav class="main-nav" aria-label="Main navigation">
+  <button type="button" class="nav-menu" aria-expanded="false" aria-controls="nav-tabs" aria-label="Menu"><Fragment set:html={MENU_ICON} /></button>
+  <div class="nav-tabs" id="nav-tabs">
+    {tabs.map(([id, href, label]) => (
+      <a href={href} class:list={[{ current: current === id }]} aria-current={current === id ? 'page' : undefined}>{label}</a>
+    ))}
+  </div>
+  <a href="/#search" class="nav-search" data-search aria-haspopup="dialog" aria-keyshortcuts="/"><Fragment set:html={SEARCH_ICON} /><span class="nav-search-t">Search</span><kbd aria-hidden="true">/</kbd></a>
+  <a href="/contact/" class="nav-fb" data-feedback aria-haspopup="dialog"><span class="nav-fb-t">Feedback</span><svg class="nav-fb-i" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
+  <ThemeToggle />
+</nav>

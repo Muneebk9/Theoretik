@@ -3,6 +3,7 @@
    Same output as the approved standalone pages (SN2_v5, SN1_ring_v4, E2_v3, E1_v3), plus a link home,
    linked breadcrumbs, a site footer and progress saving. */
 import Base from '../../layouts/Base.astro';
+import MainNav from '../../components/MainNav.astro';
 import { MECHANISMS } from '../../data/mechanisms.js';
 import { UNITS, COURSE_ORDER, COURSE_META } from '../../data/courses.js';
 
@@ -31,10 +32,7 @@ const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
       .brand-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:3px;margin:-3px;border-radius:50%;color:inherit}
       .header-brand .brand-btn:hover .brand-mark,.header-brand .brand-btn:focus-visible .brand-mark{transform:rotate(360deg)}
       .brand-btn:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-      .site-header .crumbs a{color:var(--muted);text-decoration:none}
-      .site-header .crumbs a:hover{color:var(--violet)}
-      .site-header .crumbs{margin-left:auto}
-      @media (max-width:560px){.site-header .tks-head{margin-left:auto}}   /* crumbs are hidden: keep Search next to Feedback */
+      @media (max-width:600px){#app .header-brand{gap:4px;font-size:10px;letter-spacing:.12em}#app .brand-mark{width:19px;height:19px}}   /* same brand size as other pages */
       .mech-foot .left{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
       .mech-foot .tk-report{padding:6px 11px;font-size:12px}
       .skip{position:fixed;z-index:20;top:8px;left:8px;padding:10px 16px;border-radius:2px;background:var(--navy);color:var(--on-navy,#fff);font:500 14px var(--font);text-decoration:none;transform:translateY(-200%);transition:transform 150ms ease}
@@ -54,6 +52,7 @@ const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
     </style>
   </Fragment>
   <a class="skip" href="#mech-main">Skip to main content</a>
+  <template id="tk-nav"><MainNav current="mechanisms" /></template>
   <div id="app" style="display:contents"></div>
   <footer class="mech-foot" aria-label="Page footer">
     <div class="left">
@@ -70,14 +69,13 @@ const reportAbout = `${m.name} mechanism (Ch ${unit.ch})`;
     M.meta.crumbs = cfg.crumbs;
     TheoretikMechanism.mount(M);
     var main = document.querySelector('#app main'); if (main) { main.id = 'mech-main'; main.tabIndex = -1; }
-    /* Search + Feedback buttons at the right of the engine's header (site-wide panels, src/lib/search.js + feedback.js) */
-    var head = document.querySelector('#app .site-header');
-    if (head) { var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'tks-head'; sb.textContent = 'Search';
-      sb.setAttribute('data-search', ''); sb.setAttribute('aria-haspopup', 'dialog'); head.appendChild(sb); }
-    if (head) { var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'tkfb-head'; fb.textContent = 'Feedback';
-      fb.setAttribute('data-feedback', ''); fb.setAttribute('data-feedback-about', cfg.about); fb.setAttribute('aria-haspopup', 'dialog'); head.appendChild(fb); }
-    if (head) { var tb = document.createElement('button'); tb.type = 'button'; tb.className = 'theme-btn'; tb.setAttribute('data-theme-toggle', '');
-      tb.setAttribute('aria-label', 'Dark mode'); tb.title = 'Dark mode'; head.appendChild(tb); }   /* icon + state: src/lib/theme.js */
+    /* The site's main nav (MainNav.astro) replaces the engine's breadcrumbs; "Back to Ch N" sits in the footer */
+    var head = document.querySelector('#app .site-header'), tpl = document.getElementById('tk-nav');
+    if (head && tpl) {
+      var oldCrumbs = head.querySelector('.crumbs'); if (oldCrumbs) oldCrumbs.remove();
+      head.appendChild(tpl.content.cloneNode(true));
+      var fbBtn = head.querySelector('.nav-fb'); if (fbBtn) fbBtn.setAttribute('data-feedback-about', cfg.about);
+    }
     /* embedded in a lesson: links open in the full window, and the lesson is told our height */
     if (document.documentElement.classList.contains('mech-embed')) {
       document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href]'); if (a && !a.target) a.target = '_top'; });
