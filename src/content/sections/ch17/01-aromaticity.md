@@ -186,3 +186,30 @@ text 7.6 -1.8 "cyclooctatetraene" cap
 text 7.6 -2.3 "8 π e⁻, but tub-shaped (not planar)" num
 text 4.6 1.8 "nonaromatic" bold
 ```
+
+```quiz
+- q: Which species is aromatic?
+  choices:
+    - text: the cyclopentadienyl cation, C_{5}H_{5}^{+}
+      why: "Its empty p orbital adds 0, so it has 4 π electrons: 4n, which makes it antiaromatic."
+    - text: cyclohexa-1,3-diene
+      why: Two ring carbons are sp^{3}, so the ring isn’t fully conjugated. It is nonaromatic.
+    - text: the cyclopentadienyl anion, C_{5}H_{5}^{−}
+      ok: true
+      why: Right. Two C=C give 4 π electrons and the carbanion lone pair gives 2 more. 6 = 4n + 2 (n = 1), in a planar, fully conjugated ring.
+  steps:
+    - "Check cyclic, planar, fully conjugated, then count π electrons."
+    - "Anion: 2 + 2 + 2 = 6 → 4n + 2 → **aromatic**. Cation: 4 → antiaromatic."
+- q: Cyclobutadiene is cyclic, planar and fully conjugated, with 4 π electrons. How is it classified?
+  choices:
+    - text: aromatic
+      why: Aromatic needs 4n + 2 π electrons (2, 6, 10…). 4 isn’t one of them.
+    - text: antiaromatic
+      ok: true
+      why: Right. It meets the first three criteria but has 4n π electrons (n = 1), so it is unusually unstable.
+    - text: nonaromatic
+      why: Nonaromatic means it fails one of the first three criteria. Here it passes all three.
+  steps:
+    - "Passes cyclic, planar, fully conjugated."
+    - "4 π electrons = 4n → **antiaromatic**."
+```

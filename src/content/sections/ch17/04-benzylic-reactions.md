@@ -106,3 +106,30 @@ text 7.8 -1.6 "(1-bromoethyl)benzene" cap
   - S<sub>N</sub>2: the ring stabilizes the **transition state**.
 - Pick between them as usual: **S<sub>N</sub>1** with **weak** (usually neutral) nucleophiles in **polar protic** solvents; **S<sub>N</sub>2** with **strong** (usually charged) nucleophiles in **polar aprotic** solvents.
 - **Elimination** at a benzylic position needs a **β-hydrogen**.
+
+```quiz
+- q: Which compound is NOT oxidized by Na_{2}Cr_{2}O_{7}, H_{2}SO_{4}, H_{2}O?
+  choices:
+    - text: toluene
+      why: Its CH_{3} has three benzylic H, so it is oxidized to benzoic acid.
+    - text: isopropylbenzene
+      why: Its benzylic carbon still has one H, which is enough. It becomes benzoic acid.
+    - text: "*tert*-butylbenzene"
+      ok: true
+      why: Right. Its benzylic carbon has no H at all, so the side chain isn’t touched.
+  steps:
+    - "Side-chain oxidation needs **at least one benzylic H**."
+    - "*tert*-Butyl: the benzylic carbon carries three CH_{3}’s and no H → **no reaction**."
+- q: Propylbenzene is heated with KMnO_{4}. What is the product?
+  choices:
+    - text: benzoic acid
+      ok: true
+      why: Right. The benzylic carbon has H’s, so the whole chain is cut back to a single COOH on the ring.
+    - text: 3-phenylpropanoic acid
+      why: The oxidation doesn’t happen at the end of the chain. It cuts back to the benzylic carbon.
+    - text: 1-phenylpropan-1-one
+      why: It doesn’t stop at a ketone. The rest of the chain is cleaved off.
+  steps:
+    - "Benzylic carbon has H’s → oxidation works."
+    - "However long the chain, it is cut down to **–COOH**: **benzoic acid**."
+```

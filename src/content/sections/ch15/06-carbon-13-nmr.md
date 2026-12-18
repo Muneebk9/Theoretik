@@ -181,3 +181,31 @@ text 9.955 3.1 "C_{e}" bold violet
 line 10.23 1.3 10.23 2.125 red
 text 10.23 2.425 "C_{d}" bold red
 ```
+
+```quiz
+- q: A ^{13}C spectrum has a peak at 208 ppm. What kind of carbon is it?
+  choices:
+    - text: the C=O of an ester
+      why: Ester (and acid, amide) C=O carbons sit at 160–185.
+    - text: an aromatic carbon
+      why: Aromatic and alkene carbons sit at 100–150.
+    - text: the C=O of a ketone or aldehyde
+      ok: true
+      why: Right. Above 190 ppm is the ketone and aldehyde range.
+  steps:
+    - "C=O of acids, esters, amides: 160–185. **C=O of aldehydes, ketones: 190–220**."
+    - "208 → ketone or aldehyde."
+- q: A carbon peak points down in the DEPT-135 spectrum. What is it?
+  choices:
+    - text: CH_{3}
+      why: CH_{3} points up in DEPT-135 (and is missing from DEPT-90).
+    - text: CH_{2}
+      ok: true
+      why: Right. In DEPT-135 only CH_{2} carbons point down.
+    - text: CH
+      why: CH points up in DEPT-135 and is the only kind that shows in DEPT-90.
+    - text: a carbon with no H
+      why: Carbons with no H don’t show up in either DEPT spectrum.
+  steps:
+    - "DEPT-135: CH_{3} up, **CH_{2} down**, CH up, C missing."
+```

@@ -128,3 +128,31 @@ mark d2
 origin 0 0
 text 8.4 -5.4 "EDG carbon stays in a C=C" cap
 ```
+
+```quiz
+- q: Styrene (vinylbenzene) reacts with H_{2} (1 atm) and Pd/C at 25 °C. What is the product?
+  choices:
+    - text: ethylcyclohexane
+      why: Reducing the ring too would need high pressure and heat (for example 100 atm, Ni, 150 °C).
+    - text: ethylbenzene
+      ok: true
+      why: Right. Mild conditions reduce the C=C outside the ring and leave the aromatic ring alone.
+    - text: vinylcyclohexane
+      why: The aromatic ring is the hardest part to reduce. The side-chain C=C goes first.
+  steps:
+    - "Mild H_{2}, Pd/C: reduces ordinary C=C, not the aromatic ring."
+    - "Product: **ethylbenzene**."
+- q: Anisole (methoxybenzene) undergoes Birch reduction (Na, NH_{3}(l), MeOH). Which product forms?
+  choices:
+    - text: methoxycyclohexane
+      why: The Birch reduction reduces only one of the three C=C, giving a 1,4-cyclohexadiene.
+    - text: 3-methoxycyclohexa-1,4-diene, OCH_{3} on an sp^{3} carbon
+      why: That is the pattern for an electron-withdrawing group. OCH_{3} donates electrons, so its carbon stays in a C=C.
+    - text: 1-methoxycyclohexa-1,4-diene, OCH_{3} on a C=C
+      ok: true
+      why: Right. OCH_{3} is an EDG and would destabilize the anion, so its carbon stays sp^{2}, in a C=C.
+  steps:
+    - "Birch → one C=C reduced → a **1,4-cyclohexadiene**."
+    - "EDG (OCH_{3}) carbon **stays in a C=C**; EWG carbon becomes sp^{3}."
+    - "Product: **1-methoxycyclohexa-1,4-diene**."
+```

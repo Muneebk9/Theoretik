@@ -233,3 +233,29 @@ bond cs0=cd
 origin 0 0
 text 13.2 -2.3 "3,5-dinitrobenzoic acid" cap
 ```
+
+```quiz
+- q: Name a benzene ring with an OH and, opposite it, a Br (1,4).
+  choices:
+    - text: 1-bromo-4-hydroxybenzene
+      why: OH on a ring makes the common-name compound phenol, so name it as a phenol derivative.
+    - text: 4-bromophenol
+      ok: true
+      why: Right. The OH carbon is C1 of phenol, and the Br is on C4 (para).
+    - text: 2-bromophenol
+      why: C2 would be ortho, next to the OH. Opposite the OH is C4.
+  steps:
+    - "OH on a benzene ring = **phenol**; its carbon is C1."
+    - "Opposite = 1,4 (para): **4-bromophenol** (p-bromophenol)."
+- q: Two groups on a benzene ring are 1,3 to each other. What prefix describes that?
+  choices:
+    - text: ortho (o-)
+      why: Ortho is 1,2, side by side.
+    - text: para (p-)
+      why: Para is 1,4, across the ring.
+    - text: meta (m-)
+      ok: true
+      why: Right. Meta means 1,3, with one ring carbon between them.
+  steps:
+    - "ortho = 1,2; **meta = 1,3**; para = 1,4."
+```
