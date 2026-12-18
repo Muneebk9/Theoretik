@@ -108,8 +108,8 @@ window.MECHANISM={
      names:[{text:'1-bromo-2-methylpropane',x:290},{text:'new Br•',x:560}]},
     {pos:S8,bonds:bonds({OO:0,HaBa:0,OHa:1,CC:1,CBr:1,HbBb:0,CHb:1}),hide:RO1.concat(RO2,['Ha']),lp:{Ba:3,Bb:3,Bc:3},rad:{Bb:1,Bc:1},glow:['Bb','Bc'],
      names:[{text:'termination: two radicals meet',x:420}],
-     arrows:[{from:'rad:Bb',to:'bond:Bb-Bc',fish:FH,bend:1,h:.6,title:'Fishhook 1: one unpaired electron moves into the new bond',ok:'Right: each radical gives one electron to the new bond.'},
-             {from:'rad:Bc',to:'bond:Bb-Bc',fish:FH,bend:-1,h:.6,title:'Fishhook 2: the other unpaired electron completes it',ok:'Right: two radicals pair up and the chain stops.'}]},
+     arrows:[{from:'rad:Bb',to:'atom:Bc',fish:FH,bend:1,h:.6,title:'Fishhook 1: one unpaired electron heads toward the other bromine',ok:'Right: each radical gives one electron to the new bond.'},
+             {from:'rad:Bc',to:'atom:Bb',fish:FH,bend:-1,h:.6,title:'Fishhook 2: the other unpaired electron heads back to meet it',ok:'Right: two radicals pair up and the chain stops.'}]},
     {pos:S9,bonds:bonds({OO:0,HaBa:0,OHa:1,CC:1,CBr:1,HbBb:0,CHb:1,BbBc:1}),hide:RO1.concat(RO2,['Ha']),lp:{Ba:3,Bb:3,Bc:3},glow:['Bb','Bc'],
      names:[{text:'1-bromo-2-methylpropane',x:290},{text:'Br'+sub2+' (chain ends)',x:580}]}
   ],

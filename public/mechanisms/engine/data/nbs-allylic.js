@@ -1,7 +1,9 @@
 /* Allylic bromination with NBS: cyclohexene + NBS, hν -> 3-bromocyclohexene
    Chemistry notes
    - NBS keeps the Br2 concentration tiny (it turns each HBr formed into one Br2), so radical substitution at the
-     allylic C–H wins over adding Br2 across the C=C. The NBS chemistry is explained in the text, not animated.
+     allylic C–H wins over adding Br2 across the C=C. NBS + HBr -> succinimide + Br2 is a polar side reaction, given as an
+     equation in the text (as LibreTexts and most textbooks do).
+   - Initiation (Dec 18, added after a source check): light splits a trace Br–Br into two Br• (two fishhooks).
    - Propagation 1: Br• takes an ALLYLIC H (the C–H next to the C=C is weak: it gives a resonance-stabilized radical).
    - Resonance (not a step): the unpaired electron is shared by C1 and C3; three fishhooks turn one drawing into the other.
    - Propagation 2: the radical takes Br from Br2 at either end, giving the product and a new Br•. In cyclohexene the two
@@ -34,10 +36,13 @@ var Hf2=G.add(C3,[1.45,-0.55,0]), Ba2=G.add(Hf2,[1.25,0,0]);
 var Bc5=G.add(C1,G.sc(F1,2.0)), Bd5=G.add(Bc5,G.sc(n([1,0.25,0.2]),1.2));
 var Bc6=G.add(C1,G.sc(F1,1.55)), Bd6=G.add(Bc6,G.sc(n([1,0.25,0.2]),1.2));
 var BcP=G.add(C1,G.sc(F1,1.25)), BdP=G.add(C1,[2.4,0.75,0]);
-var park={Bc:G.add(Bc5,[0.6,0.3,0]),Bd:G.add(Bd5,[0.6,0.3,0])};
-function st(o){var s=Object.assign({},base);for(var k in o)s[k]=o[k];return s;}
+var Be0=G.add(Ba0,[1.2,0.35,0]), BeP=G.add(Ba0,[2.6,1.4,0]);
+var park={Be:BeP,Bc:G.add(Bc5,[0.6,0.3,0]),Bd:G.add(Bd5,[0.6,0.3,0])};
+function st(o){var s=Object.assign({},base,{Be:BeP});for(var k in o)s[k]=o[k];return s;}
 var allyl={Hk:inH(C3)};
-var S0=st(Object.assign({Hf:HfA,Hk:HkA,h1:inH(C1),Ba:Ba0},park));
+var I0=st(Object.assign({Hf:HfA,Hk:HkA,h1:inH(C1),Ba:G.add(Ba0,[0.2,0.35,0])},park,{Be:G.add(Be0,[0.2,0.35,0])}));
+var I1=I0;
+var S0=st(Object.assign({Hf:HfA,Hk:HkA,h1:inH(C1),Ba:Ba0},park,{Be:G.add(Be0,[0.6,0.25,0])}));
 var S1=st(Object.assign({Hf:HfA,Hk:HkA,h1:inH(C1),Ba:Ba1},park));
 var S2=st(Object.assign({Hf:Hf2,Ba:Ba2,h1:inH(C1)},allyl,park));
 var S3=S2, S4=S2;
@@ -46,15 +51,15 @@ var S6=st(Object.assign({Hf:Hf2,Ba:Ba2,h1:inH(C1),Bc:Bc6,Bd:Bd6},allyl));
 var S7=st(Object.assign({Hf:Hf2,Ba:Ba2,h1:G.add(C1,G.sc(B1,.62)),Bc:BcP,Bd:BdP},allyl));
 
 var atoms={C1:{el:'C',label:''},C2:{el:'C',label:''},C3:{el:'C',label:''},C4:{el:'C',label:''},C5:{el:'C',label:''},C6:{el:'C',label:''},
-  Hf:{el:'H'},Hk:{el:'H',skel:false},h1:{el:'H',skel:false},h2:{el:'H',skel:false},Ba:{el:'Br'},Bc:{el:'Br'},Bd:{el:'Br'}};
+  Hf:{el:'H'},Hk:{el:'H',skel:false},h1:{el:'H',skel:false},h2:{el:'H',skel:false},Ba:{el:'Br'},Bc:{el:'Br'},Bd:{el:'Br'},Be:{el:'Br'}};
 Object.keys(ringH).forEach(function(h){atoms[h]={el:'H',skel:false};});
-function bonds(o){ /* o: {C12, C23, CH, HBr, BrBr, CBr} */
+function bonds(o){ /* o: {C12, C23, CH, HBr, BrBr, CBr, BaBe} */
   var IN={inner:[0,0,0]};
   var b=[['C1','C2',o.C12,IN],['C2','C3',o.C23,IN],['C3','C4',1],['C4','C5',1],['C5','C6',1],['C6','C1',1],
-         ['C3','Hf',o.CH,{stereo:1}],['C3','Hk',1],['C1','h1',1],['C2','h2',1],['Ba','Hf',o.HBr],['Bc','Bd',o.BrBr],['C1','Bc',o.CBr,{stereo:1}]];
+         ['C3','Hf',o.CH,{stereo:1}],['C3','Hk',1],['C1','h1',1],['C2','h2',1],['Ba','Hf',o.HBr],['Bc','Bd',o.BrBr],['C1','Bc',o.CBr,{stereo:1}],['Ba','Be',o.BaBe||0]];
   Object.keys(ringH).forEach(function(h){b.push(['C'+h.charAt(1),h,1]);});
   return b;}
-var BR2=['Bc','Bd'], FH=true;
+var BR2=['Bc','Bd','Be'], FH=true;
 var nCy={text:'cyclohexene',x:300};
 
 window.MECHANISM={
@@ -64,7 +69,11 @@ window.MECHANISM={
   view:{width:800,height:430,S:95,cx:300,cy:215,nameY:414,yaw:0,pitch:0},
   atoms:atoms,
   states:[
-    {pos:S0,bonds:bonds({C12:2,C23:1,CH:1,HBr:0,BrBr:1,CBr:0}),hide:BR2,lp:{Ba:3},rad:{Ba:1},names:[nCy,{text:'Br• (from NBS)',x:600}]},
+    {pos:I0,bonds:bonds({C12:2,C23:1,CH:1,HBr:0,BrBr:1,CBr:0,BaBe:1}),hide:['Bc','Bd'],lp:{Ba:3,Be:3},names:[nCy,{text:'a trace of Br<tspan font-size="70%" dy="3">2</tspan> (from NBS)',x:610}]},
+    {pos:I1,bonds:bonds({C12:2,C23:1,CH:1,HBr:0,BrBr:1,CBr:0,BaBe:1}),hide:['Bc','Bd'],lp:{Ba:3,Be:3},glow:['Ba','Be'],names:[{text:'initiation: light splits Br–Br',x:430}],
+     arrows:[{from:'bond:Ba-Be',to:'atom:Ba',fish:FH,bend:1,h:.7,title:'Fishhook 1: one Br–Br electron goes to one bromine',ok:'Right: one bonding electron goes to each bromine.'},
+             {from:'bond:Ba-Be',to:'atom:Be',fish:FH,bend:-1,h:.7,title:'Fishhook 2: the other electron goes to the other bromine',ok:'Right: the bond splits evenly (homolysis): two Br•.'}]},
+    {pos:S0,bonds:bonds({C12:2,C23:1,CH:1,HBr:0,BrBr:1,CBr:0}),hide:['Bc','Bd'],lp:{Ba:3,Be:3},rad:{Ba:1,Be:1},glow:['Ba','Be'],names:[nCy,{text:'2 Br•',x:600}]},
     {pos:S1,bonds:bonds({C12:2,C23:1,CH:1,HBr:0,BrBr:1,CBr:0}),hide:BR2,lp:{Ba:3},rad:{Ba:1},glow:['Hf'],names:[{text:'cyclohexene + Br•',x:330}],
      arrows:[{from:'rad:Ba',to:'atom:Hf',fish:FH,bend:-1,h:.55,title:'Fishhook 1: Br• brings one electron to the allylic H',ok:'Right: Br• supplies one electron to the new H–Br bond.'},
              {from:'bond:C3-Hf',to:'atom:Hf',fish:FH,bend:1,h:.6,title:'Fishhook 2: one C–H electron goes with the H',ok:'Right: one C–H electron completes the H–Br bond.'},
@@ -84,29 +93,34 @@ window.MECHANISM={
   ],
   steps:[
     {t:'Reactants',b:'<p><b>Cyclohexene</b> has two <b>allylic</b> carbons (next to the C=C). Their C–H bonds are weak, because breaking one gives a resonance-stabilized radical.</p><p><b>NBS</b> with light supplies a trace of <b>Br•</b> and keeps Br<sub>2</sub> very dilute: each HBr made reacts with NBS to give one Br<sub>2</sub>. So Br<sub>2</sub> never builds up enough to <b>add</b> across the C=C.</p>'},
+    {t:'Initiation: light splits Br₂',b:'<p>Light (hν) breaks the weak Br–Br bond of the trace of Br<sub>2</sub> <b>homolytically</b>: one fishhook to each bromine. (The N–Br bond of NBS can split the same way.)</p>'},
+    {t:'Two bromine radicals',b:'<p>Each <b>Br•</b> has one unpaired electron. One of them starts the chain.</p>'},
     {t:'Propagation 1: take the allylic H',b:'<p>Br• pulls off an <b>allylic H</b>. Three fishhooks: one from Br•, two from the C–H bond.</p><p>A vinylic H (on the C=C) or an ordinary CH<sub>2</sub> H would give a much less stable radical.</p>'},
     {t:'Allylic radical',b:'<p>C3 is now flat (sp<sup>2</sup>), and its p orbital lines up with the π bond next to it.</p>'},
     {t:'Resonance, drawn with fishhooks',b:'<p>The unpaired electron is <b>shared by C1 and C3</b>. Three fishhooks turn one drawing into the other: the radical and one π electron make a new π bond (C2=C3), and the other π electron lands on C1.</p><p class="note">This is <b>not a step</b>: nothing moves. The real radical is a blend of both drawings.</p>'},
     {t:'The other resonance form',b:'<p>Now the C=C is C2=C3 and the unpaired electron is drawn on <b>C1</b>. Br can bond at <b>either</b> end of the allyl unit.</p>'},
-    {t:'Br₂ comes in',b:'<p>A Br<sub>2</sub> molecule (made from NBS + HBr) reaches C1. Its concentration is tiny, but radicals react fast.</p>'},
+    {t:'Br₂ comes in',b:'<p>Behind the scenes, NBS turns the HBr just made into Br<sub>2</sub> (a polar reaction, written as an equation in most textbooks):</p><p>NBS + HBr → succinimide + <b>Br<sub>2</sub></b></p><p>A Br<sub>2</sub> molecule reaches C1. Its concentration is tiny, but radicals react fast.</p>'},
     {t:'Propagation 2: take a Br',b:'<p>The radical pulls a Br off Br<sub>2</sub>: one fishhook from carbon, two from the Br–Br bond. C–Br forms and the far Br leaves as a <b>new Br•</b>.</p>'},
-    {t:'Product and the chain',b:'<p><b>3-Bromocyclohexene</b>: Br on the carbon next to the C=C. The C=C has shifted over by one, but in cyclohexene both ends of the allyl unit give the <b>same</b> compound.</p><p>The new Br• goes back to propagation 1.</p><p class="note">With an unsymmetrical alkene (but-1-ene), the two ends give <b>two</b> products: 3-bromobut-1-ene and 1-bromobut-2-ene.</p>'}
+    {t:'Product and the chain',b:'<p><b>3-Bromocyclohexene</b>: Br on the carbon next to the C=C. The C=C has shifted over by one, but in cyclohexene both ends of the allyl unit give the <b>same</b> compound.</p><p>The new Br• goes back to propagation 1. The chain stops (termination) when two radicals meet and pair up.</p><p class="note">With an unsymmetrical alkene (but-1-ene), the two ends give <b>two</b> products: 3-bromobut-1-ene and 1-bromobut-2-ene.</p>'}
   ],
-  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:1.5,E:.6,ts:true,label:'TS ‡'},{t:2,E:.3,label:'allylic R•',small:true},{t:5,E:.3},{t:6,E:.3},{t:6.5,E:.42,ts:true},{t:7,E:-.15,label:'product',below:true}],
+  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:2,E:.75,label:'Br•',small:true},{t:3,E:.75},{t:3.5,E:1.05,ts:true,label:'TS ‡'},{t:4,E:.75,label:'allylic R•',small:true},{t:7,E:.75},{t:8,E:.75},{t:8.5,E:.87,ts:true},{t:9,E:.3,label:'product',below:true}],
     note:'',foot:'Resonance spreads the radical over two carbons, so the allylic H comes off easily.'},
   practice:{mistakes:{
-    1:{'rad:Ba>atom:C3':'Br• takes the allylic hydrogen, not the carbon.',
+    1:{'lp:Ba>*':'Light breaks the Br–Br bond. Start at the bond; the lone pairs don’t move.',
+       'lp:Be>*':'Light breaks the Br–Br bond. Start at the bond; the lone pairs don’t move.'},
+    3:{'rad:Ba>atom:C3':'Br• takes the allylic hydrogen, not the carbon.',
        'lp:Ba>atom:Hf':'Use the unpaired electron on Br•, not a lone pair: radicals react one electron at a time.',
        'rad:Ba>atom:C2':'Not the C=C: Br• takes the weak allylic C–H next to it.','rad:Ba>atom:C1':'Not the C=C: Br• takes the weak allylic C–H next to it.',
        'bond:C1-C2>*':'The π bond stays for now. Start at Br• or the allylic C–H bond.',
        'bond:C3-Hf>atom:Ba':'Aim the fishhook at the H: the H–Br bond forms at the hydrogen.'},
-    3:{'rad:C3>atom:C2':'Aim at the C2–C3 bond, where the new π bond forms.',
+    5:{'rad:C3>atom:C2':'Aim at the C2–C3 bond, where the new π bond forms.',
        'rad:C3>atom:C1':'The electron pairs up next door, in the C2–C3 bond, not on C1.',
        'bond:C2-C3>*':'Start at the unpaired electron or the π bond.',
        'bond:C1-C2>atom:C3':'One π electron goes to the C2–C3 bond; the other stays on C1.'},
-    6:{'rad:C1>atom:Bd':'The radical bonds to the near bromine of Br₂.',
+    8:{'rad:C1>atom:Bd':'The radical bonds to the near bromine of Br₂.',
        'lp:Bc>*':'Start at the Br–Br bond or the carbon radical; lone pairs don’t move here.',
        'lp:Bd>*':'Start at the Br–Br bond or the carbon radical; lone pairs don’t move here.',
        'lp:Ba>*':'HBr is done; the new bond forms with Br₂.'}}}
 };
+window.MECHANISM.states.forEach(function(st,i){if(i>=3&&(st.hide||[]).indexOf('Be')<0)st.hide=(st.hide||[]).concat(['Be']);});
 })();

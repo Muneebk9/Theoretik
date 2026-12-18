@@ -59,6 +59,7 @@ var ELEMENTS={
   P:{name:'Phosphorus',r:.25,grad:'mP',col:'#b8510b',halo:'gP',sw:'radial-gradient(circle at 38% 34%,#ffc48f,#d9690f 55%,#7a3500)'},
   S:{name:'Sulfur',r:.232,grad:'mS',col:'#8a6d00',halo:'gS',sw:'radial-gradient(circle at 38% 34%,#f7e38a,#b38f00 55%,#5c4900)'},
   Hg:{name:'Mercury',r:.30,grad:'mHg',col:'#4f6d7a',halo:'gHg',sw:'radial-gradient(circle at 38% 34%,#e3ecf1,#7f97a3 55%,#34444c)'},
+  I:{name:'Iodine',r:.257,grad:'mI',col:'#7b2d5b',halo:'gI',sw:'radial-gradient(circle at 38% 34%,#eab3d2,#8c3d6b 55%,#43122d)'},
   Li:{name:'Lithium',r:.32,grad:'mLi',col:'#8e3b8a',halo:'gLi',sw:'radial-gradient(circle at 38% 34%,#f1c6ee,#a8509f 55%,#4f1a4b)'},
   Na:{name:'Sodium',r:.40,grad:'mNa',col:'#13817f',halo:'gNa',sw:'radial-gradient(circle at 38% 34%,#c9f2ef,#3fa7a2 55%,#0b4f4d)'},
   Cr:{name:'Chromium',r:.30,grad:'mCr',col:'#55703a',halo:'gCr',sw:'radial-gradient(circle at 38% 34%,#d6e8c2,#6f8f4c 55%,#2c3d1b)'},
@@ -79,6 +80,7 @@ var DEFS='<defs>'+
  '<radialGradient id="gFe"><stop offset="0" stop-color="#a35f00" stop-opacity=".26"/><stop offset="1" stop-color="#a35f00" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gMg"><stop offset="0" stop-color="#3f7a12" stop-opacity=".26"/><stop offset="1" stop-color="#3f7a12" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gHg"><stop offset="0" stop-color="#4f6d7a" stop-opacity=".26"/><stop offset="1" stop-color="#4f6d7a" stop-opacity="0"/></radialGradient>'+
+ '<radialGradient id="gI"><stop offset="0" stop-color="#7b2d5b" stop-opacity=".26"/><stop offset="1" stop-color="#7b2d5b" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gLi"><stop offset="0" stop-color="#8e3b8a" stop-opacity=".26"/><stop offset="1" stop-color="#8e3b8a" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gNa"><stop offset="0" stop-color="#13817f" stop-opacity=".26"/><stop offset="1" stop-color="#13817f" stop-opacity="0"/></radialGradient>'+
  '<radialGradient id="gCr"><stop offset="0" stop-color="#55703a" stop-opacity=".26"/><stop offset="1" stop-color="#55703a" stop-opacity="0"/></radialGradient>'+
@@ -96,6 +98,7 @@ var DEFS='<defs>'+
  '<radialGradient id="mAl" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#eadde4"/><stop offset=".55" stop-color="#7b5f6e"/><stop offset="1" stop-color="#3d2d36"/></radialGradient>'+
  '<radialGradient id="mP" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#ffc48f"/><stop offset=".55" stop-color="#d9690f"/><stop offset="1" stop-color="#7a3500"/></radialGradient>'+
  '<radialGradient id="mHg" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#e3ecf1"/><stop offset=".55" stop-color="#7f97a3"/><stop offset="1" stop-color="#34444c"/></radialGradient>'+
+ '<radialGradient id="mI" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#eab3d2"/><stop offset=".55" stop-color="#8c3d6b"/><stop offset="1" stop-color="#43122d"/></radialGradient>'+
  '<radialGradient id="mLi" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#f1c6ee"/><stop offset=".55" stop-color="#a8509f"/><stop offset="1" stop-color="#4f1a4b"/></radialGradient>'+
  '<radialGradient id="mNa" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#c9f2ef"/><stop offset=".55" stop-color="#3fa7a2"/><stop offset="1" stop-color="#0b4f4d"/></radialGradient>'+
  '<radialGradient id="mCr" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#d6e8c2"/><stop offset=".55" stop-color="#6f8f4c"/><stop offset="1" stop-color="#2c3d1b"/></radialGradient>'+

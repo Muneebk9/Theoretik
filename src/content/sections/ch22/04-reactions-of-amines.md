@@ -81,7 +81,13 @@ origin 0 0
 text 15.9 -5.7 "pent-2-ene: Zaitsev (minor)" cap
 ```
 
-**Watch it step by step.** The E2 step, with hydroxide reaching the H on the less crowded CH<sub>3</sub> end:
+**Watch it step by step.** First the exhaustive methylation: three S<sub>N</sub>2s on CH<sub>3</sub>I, then Ag<sub>2</sub>O swaps iodide for hydroxide:
+
+```widget
+mechanism exhaustive-methylation
+```
+
+Then the E2 step, with hydroxide reaching the H on the less crowded CH<sub>3</sub> end:
 
 ```widget
 mechanism hofmann-elimination
