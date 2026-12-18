@@ -150,3 +150,32 @@ text 1.3 -1.25 "2-methylpropan-1-ol" num
 - **OH/NH** signals move around and are broad. Use IR and the D<sub>2</sub>O test to confirm them.
 - **C=O in IR but no H at 9–10** → not an aldehyde. Check the <sup>13</sup>C (ketone > 190, ester/acid/amide 160–185).
 - Always **use up every atom** in the formula, and check that the **degree of unsaturation** matches your answer.
+
+```quiz
+- q: "An unknown C_{4}H_{8}O shows: IR strong band near 1715 cm^{−1}, nothing at 2700–2800 or 3100–3500; ^{13}C peak at 209 ppm. What is it?"
+  choices:
+    - text: butanal
+      why: An aldehyde would show its C–H at 2700–2800 in IR and an H near 9–10 ppm in ^{1}H NMR.
+    - text: butan-2-one
+      ok: true
+      why: Right. A C=O with no aldehyde C–H and a ^{13}C peak above 190 means a ketone.
+    - text: but-3-en-2-ol
+      why: An alcohol would show a broad O–H band at 3100–3500, and it has no C=O.
+  steps:
+    - "IR 1715 → C=O. No 2700–2800 → not an aldehyde. No broad 3100–3500 → no O–H."
+    - "^{13}C 209 (above 190) → ketone."
+    - "C_{4}H_{8}O ketone: **butan-2-one**."
+- q: "An unknown shows M^{•+} at m/z 136 and 138 (1 : 1), and its ^{1}H spectrum is a single 9H singlet. What is it?"
+  choices:
+    - text: 1-bromobutane
+      why: It has four different kinds of H, so it would give four signals, not one.
+    - text: 2-bromobutane
+      why: It has several kinds of H, including a CH split by its neighbors.
+    - text: 2-bromo-2-methylpropane, (CH_{3})_{3}CBr
+      ok: true
+      why: "Right. 1 : 1 at M and M+2 means one Br (C_{4}H_{9}Br = 136), and three CH_{3}’s on a carbon with no H give one 9H singlet."
+  steps:
+    - "M / M+2 at 1 : 1 → one Br. 136 − 79 = 57 = C_{4}H_{9}."
+    - "9H singlet → a *tert*-butyl group, –C(CH_{3})_{3}."
+    - "Answer: **2-bromo-2-methylpropane**."
+```

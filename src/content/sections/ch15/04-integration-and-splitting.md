@@ -143,3 +143,33 @@ text 6.6 -5.25 "6 neighbors" num
 | **3H singlet** | CH<sub>3</sub> on an atom with no H (O, C=O, a ring C...) |
 | **2H + 2H doublets near 7** | **para**-disubstituted benzene ring |
 | **5H near 7.2–7.4** | monosubstituted benzene ring, C<sub>6</sub>H<sub>5</sub>– |
+
+```quiz
+- q: In 1-chloropropane, ClCH_{2}CH_{2}CH_{3}, what is the splitting of the middle CH_{2}?
+  choices:
+    - text: triplet
+      why: A triplet means 2 neighbors. The middle CH_{2} has neighbors on both sides.
+    - text: quartet
+      why: That counts only the CH_{3}. Add the 2 H of the CH_{2}Cl on the other side.
+    - text: sextet
+      ok: true
+      why: Right. It has 2 + 3 = 5 neighboring H, so n + 1 = 6 lines.
+    - text: septet
+      why: A septet needs 6 neighbors. There are 5 here.
+  steps:
+    - "Neighbors of the middle CH_{2}: the CH_{2}Cl (2 H) and the CH_{3} (3 H)."
+    - "In a chain the J values are close, so add them: n = 5."
+    - "n + 1 = 6 → **sextet** (often reported as a multiplet)."
+- q: Two alkene H split each other into doublets with J = 16 Hz. How are they arranged?
+  choices:
+    - text: cis to each other
+      why: Cis alkene H couple more weakly, about 6–12 Hz.
+    - text: trans to each other
+      ok: true
+      why: Right. Trans alkene H couple strongly, about 12–18 Hz.
+    - text: on the same carbon
+      why: Two H on the same alkene carbon couple only 0–3 Hz.
+  steps:
+    - "Alkene J values: trans 12–18 Hz, cis 6–12 Hz, geminal 0–3 Hz."
+    - "16 Hz → **trans**."
+```

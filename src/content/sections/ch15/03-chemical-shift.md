@@ -175,3 +175,31 @@ text 11.1 -2.05 "δ ≈ 1.9" bold
 - The shift of an **O–H or N–H** depends on **concentration, solvent and temperature**, because it hydrogen-bonds. Expect it anywhere from ≈ 1 to 5 (carboxylic acids 10–12).
 - These signals are often **broad**, and usually **not split** (the H hops between molecules quickly).
 - **D<sub>2</sub>O test**: shake the sample with D<sub>2</sub>O. The OH or NH swaps to OD or ND and its **signal disappears**.
+
+```quiz
+- q: Which kind of H appears farthest downfield (highest δ)?
+  choices:
+    - text: an aromatic H, Ar–H
+      why: Aromatic H are at about 6.5–8.5, well left but not the farthest here.
+    - text: an alkene H, C=C–H
+      why: Alkene H sit at about 4.5–6.5.
+    - text: an H on a carbon next to O, H–C–O
+      why: Those appear at about 3.3–4.0.
+    - text: an aldehyde H, O=C–H
+      ok: true
+      why: Right. It is deshielded by the C=O’s π electrons and by the electronegative O, landing at about 9–10.
+  steps:
+    - "H–C–O ≈ 3.3–4.0; alkene ≈ 4.5–6.5; aromatic ≈ 6.5–8.5; **aldehyde ≈ 9–10**."
+- q: An NMR sample is shaken with D_{2}O and one signal disappears. Which H gave it?
+  choices:
+    - text: a CH_{3} next to a C=O
+      why: C–H bonds don’t swap with D_{2}O. That signal stays.
+    - text: an O–H
+      ok: true
+      why: Right. The OH swaps its H for D (OD), and D doesn’t show up in a ^{1}H spectrum.
+    - text: an aromatic H
+      why: Ring C–H bonds don’t exchange with D_{2}O.
+  steps:
+    - "O–H and N–H hydrogens exchange quickly with D_{2}O."
+    - "OH → OD, and the signal **disappears**: it was an **O–H** (or N–H)."
+```

@@ -109,3 +109,30 @@ text 0 -1.8 "tetramethylsilane (TMS): 12 equivalent H, δ = 0" num
 | **Chemical shift (δ)** | the **environment** of each kind of H (section 3) |
 | **Integration** | **how many** H give each signal (section 4) |
 | **Splitting (multiplicity)** | how many H are on the **neighboring** carbons (section 4) |
+
+```quiz
+- q: A proton signal appears far to the left of the spectrum (high δ). What does that say about the H?
+  choices:
+    - text: It is heavily shielded.
+      why: Shielded H appear to the right (upfield), near TMS at 0.
+    - text: It is deshielded.
+      ok: true
+      why: Right. Less electron density around the H (pulled away by O, N, halogens, C=O…) moves its signal left (downfield).
+    - text: It has many neighboring H.
+      why: Neighbors change the splitting (number of lines), not where the signal sits.
+  steps:
+    - "More electron density → shielded → right (low δ)."
+    - "Less electron density → **deshielded** → left (high δ)."
+- q: Why is chemical shift reported in ppm (δ) instead of in Hz?
+  choices:
+    - text: So the same H has the same δ on a 300 MHz or a 400 MHz instrument.
+      ok: true
+      why: Right. δ divides the frequency difference by the spectrometer frequency, so it doesn’t depend on the magnet.
+    - text: Because ppm makes TMS appear at the left end.
+      why: TMS is set at δ = 0, at the right end of the spectrum.
+    - text: Because ppm shows how many H give each signal.
+      why: That is integration, the area under each signal.
+  steps:
+    - "δ = (signal − TMS, in Hz) ÷ (spectrometer frequency, in MHz)."
+    - "Dividing by the instrument frequency makes δ **the same on every instrument**."
+```

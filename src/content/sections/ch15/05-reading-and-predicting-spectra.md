@@ -180,3 +180,31 @@ line 8.798 0 8.798 0.675 green
 text 8.668 1.65 "H_{c}" bold green
 text 8.668 2.07 "3H, t" num green
 ```
+
+```quiz
+- q: What is the degree of unsaturation of C_{8}H_{10}?
+  choices:
+    - text: "3"
+      why: Check the formula again. (2C + 2 − H) ÷ 2 = (16 + 2 − 10) ÷ 2.
+    - text: "4"
+      ok: true
+      why: Right. (16 + 2 − 10) ÷ 2 = 4. That often means a benzene ring, as in ethylbenzene or the xylenes.
+    - text: "5"
+      why: Check the formula again. (2C + 2 − H) ÷ 2 = (16 + 2 − 10) ÷ 2.
+  steps:
+    - "Degree of unsaturation = (2C + 2 + N − H − X) ÷ 2."
+    - "(2·8 + 2 − 10) ÷ 2 = **4** → likely a benzene ring."
+- q: "C_{4}H_{10}O shows only two ^{1}H signals: 3.4 (4H, q) and 1.2 (6H, t). What is it?"
+  choices:
+    - text: butan-1-ol
+      why: It would show 5 signals, including an OH and a CH_{2} at about 3.6 that is a triplet, not a quartet.
+    - text: diethyl ether, CH_{3}CH_{2}OCH_{2}CH_{3}
+      ok: true
+      why: Right. Two identical ethyl groups on an O. The CH_{2}’s (4H, q) are next to O, at about 3.4.
+    - text: 2-methylpropan-2-ol
+      why: It would give a 9H singlet (three CH_{3}’s on a C with no H) plus an OH.
+  steps:
+    - "Degree of unsaturation 0. 4H q + 6H t = **two equivalent ethyl groups**."
+    - "The CH_{2} at 3.4 is on an O (H–C–O range)."
+    - "Two ethyls on one O: **diethyl ether**."
+```

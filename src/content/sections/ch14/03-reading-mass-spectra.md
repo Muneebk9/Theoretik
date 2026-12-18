@@ -73,3 +73,30 @@ text 7.5 -1.2 "one Br: 1 : 1" cap
 **4-Bromoaniline, C<sub>6</sub>H<sub>6</sub>BrN (MW 171)**
 - Peaks at m/z **171 and 173** in a **1 : 1** ratio → one Br.
 - 171 is **odd** → an odd number of N (here 1), as the nitrogen rule predicts.
+
+```quiz
+- q: A molecular ion shows two peaks, m/z 122 and 124, of about the same height. What does the compound contain?
+  choices:
+    - text: one chlorine atom
+      why: "Chlorine gives M and M+2 in a 3 : 1 ratio, not 1 : 1."
+    - text: one nitrogen atom
+      why: One N would make M odd (nitrogen rule). It doesn’t make an M+2 pair.
+    - text: one bromine atom
+      ok: true
+      why: "Right. ^{79}Br and ^{81}Br are about 1 : 1, so one Br gives M and M+2 of equal height."
+  steps:
+    - "An M / M+2 pair means Cl or Br."
+    - "3 : 1 → Cl. **1 : 1 → Br**."
+- q: The molecular ion of an unknown is at m/z 73. What does that tell you?
+  choices:
+    - text: It contains an odd number of N atoms.
+      ok: true
+      why: Right. By the nitrogen rule, an odd M means an odd number of N. C_{4}H_{11}N (73) is one example.
+    - text: It contains no nitrogen.
+      why: No N (or an even number) gives an even M. 73 is odd.
+    - text: It contains a chlorine atom.
+      why: "Cl shows up as an M / M+2 pair in a 3 : 1 ratio. An odd M alone doesn’t point to Cl."
+  steps:
+    - "Nitrogen rule: odd M ↔ odd number of N; even M ↔ even number (including 0)."
+    - "73 is odd → **an odd number of N** (usually 1)."
+```

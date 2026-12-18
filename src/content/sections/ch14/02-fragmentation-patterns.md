@@ -203,3 +203,30 @@ bond t5=t6
 text 8.6 0.1 "+" bold
 text 8.6 -1.6 "tropylium ion, m/z 91" cap
 ```
+
+```quiz
+- q: A compound’s EI spectrum has a large peak at m/z 91. What does it suggest?
+  choices:
+    - text: one bromine atom
+      why: "Bromine shows up as a 1 : 1 pair of peaks two units apart, not one peak at 91."
+    - text: a benzyl group
+      ok: true
+      why: Right. A ring with CH_{2}R loses R• and forms the aromatic tropylium ion, C_{7}H_{7}^{+}, m/z 91.
+    - text: an alcohol losing water
+      why: Losing water shows up as M − 18, which depends on M. It isn’t a fixed m/z like 91.
+  steps:
+    - "C_{7}H_{7}^{+} = 7(12) + 7(1) = 91."
+    - "m/z 91 is the signature of a **benzyl group** (tropylium ion)."
+- q: An alcohol with M = 88 shows a peak at m/z 70. What was lost?
+  choices:
+    - text: CO (28), from an acylium ion
+      why: 88 − 28 = 60, not 70. And losing CO is an ester (acylium) pattern.
+    - text: an ethyl radical (29), by α-cleavage
+      why: 88 − 29 = 59, not 70.
+    - text: H_{2}O (18), by dehydration
+      ok: true
+      why: Right. 88 − 18 = 70. Alcohols often lose water, giving an alkene radical cation at M − 18.
+  steps:
+    - "Mass lost = 88 − 70 = 18."
+    - "18 = **H_{2}O**: alcohol dehydration gives [M − 18]."
+```

@@ -101,3 +101,31 @@ Replace one H with a test atom (X), then the other H, and compare the two produc
 
 - In chloroethene, replacing either CH<sub>2</sub> hydrogen gives a cis or a trans product. Those are **diastereomers**, so the two H are diastereotopic: **2 signals** from one CH<sub>2</sub>.
 - A CH<sub>2</sub> next to a **stereocenter** is also diastereotopic. In intro problems these two H often overlap, so count them as one unless the question says otherwise.
+
+```quiz
+- q: How many ^{1}H NMR signals does pentan-3-one, CH_{3}CH_{2}C(=O)CH_{2}CH_{3}, give?
+  choices:
+    - text: "2"
+      ok: true
+      why: Right. The molecule is symmetric, so both CH_{3}’s are one kind and both CH_{2}’s are another.
+    - text: "4"
+      why: The two ethyl groups swap places through the molecule’s symmetry, so each pair is equivalent.
+    - text: "5"
+      why: Count kinds of H, not carbons. The C=O carbon has no H, and the two halves match.
+  steps:
+    - "Symmetry: the two CH_{3}CH_{2}– groups are mirror images."
+    - "Kinds of H: CH_{3} and CH_{2} → **2 signals**."
+- q: How many ^{1}H NMR signals does chloroethene, CH_{2}=CHCl, give?
+  choices:
+    - text: "2"
+      why: The two CH_{2} H’s aren’t equivalent. One is cis to the Cl, the other trans.
+    - text: "3"
+      ok: true
+      why: Right. Replacing either CH_{2} H gives cis or trans diastereomers, so they are diastereotopic. Add the CHCl H for 3.
+    - text: "1"
+      why: The CH and the CH_{2} are on different carbons in different environments.
+  steps:
+    - "Replacement test on the CH_{2}: one choice gives the cis product, the other the trans product."
+    - "Those are diastereomers → the two H are **diastereotopic** → separate signals."
+    - "CH_{2} (2 signals) + CHCl (1) = **3 signals**."
+```
