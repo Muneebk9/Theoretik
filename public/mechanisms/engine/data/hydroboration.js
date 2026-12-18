@@ -8,7 +8,10 @@
      anti-Markovnikov.
    - H and B add to the SAME face (syn). Here both come from the front: H wedge on C1 pushes CH3 to a dash; B wedge on C2.
    - Oxidation (H2O2, NaOH) swaps C–B for C–OH with RETENTION, so OH takes boron's wedge: OH wedge, CH3 dash = trans.
-     BH3 can add to either face, so the product is racemic. The oxidation's own steps are summarized, not animated.
+     BH3 can add to either face, so the product is racemic.
+   - Oxidation, all arrows (Dec 17, MONEY asked for skipped steps to be filled in): HOO− adds to boron's empty p
+     orbital (borate, B−) -> the C–B bond migrates to O as HO− leaves (1,2-shift, retention) -> that HO− adds to B ->
+     the alkoxide leaves -> water protonates it. Shown on R–BH2 (the B–H bonds are oxidized the same way; not drawn).
    - Geometry: the H on C1 and the CH3 are splayed (H up-right on a wedge, CH3 down-right on a dash) so both stay
      readable in the flat drawing, like the SN1 ring page. Everything else uses real tetrahedral/trigonal directions. */
 (function(){
@@ -52,21 +55,49 @@ var S2=state({Me:G.lerp(MeA,MeP,.35),H2:G.lerp(H2A,H2P,.35),B:Bts,Hx:Hts,Hy:tTS[
 var S3=state({Me:MeP,H2:H2P,B:BP,Hx:HxP,Hy:tP[0],Hz:tP[1]});
 var S4=state({Me:MeP,H2:H2P,B:BP,Hx:HxP,Hy:tP[0],Hz:tP[1]});
 
+/* --- oxidation (H2O2, NaOH) --- */
+function at(o,d,len){return G.add(o,G.sc(G.norm(d),len));}
+function v(deg,z){var r=deg*Math.PI/180;return [Math.cos(r),Math.sin(r),z||0];}
+var O_=0.95, OH_=0.7;
+/* S4: HOO− comes in toward boron's empty p orbital */
+var O4=at(BP,v(5,-.2),1.6), Oq4=at(O4,v(-45),1.0), Hq4=at(Oq4,v(10),OH_);
+/* S5: borate (B− tetrahedral): O on B, O–O pointing down-right */
+var Hy5=at(BP,v(130,.3),BH), Hz5=at(BP,v(55,.7),BH), O5=at(BP,v(-5,-.3),1.0), Oq5=at(O5,v(-55),1.0), Hq5=at(Oq5,v(10),OH_);
+/* S6: O now sits between C2 and B (where B was: retention); HO− has left */
+var B6=at(OP,v(25,.25),1.0), Hy6=at(B6,v(110,.3),BH), Hz6=at(B6,v(45,.6),BH), Oq6=at(B6,v(-40),1.7), Hq6=at(Oq6,v(10),OH_);
+/* S7: B− again (HO− on boron) */
+var Oq7=at(B6,v(-35,-.3),1.0), Hq7=at(Oq7,v(15),OH_);
+/* S8: the borate drifts off; alkoxide on C2; water comes in from the upper left */
+var B8=at(OP,v(5,.25),1.95), Hy8=at(B8,v(100,.3),BH), Hz8=at(B8,v(35,.6),BH), Oq8=at(B8,v(-40),1.0), Hq8=at(Oq8,v(10),OH_);
+var Ow8=at(OP,v(178),1.75), Ho8=at(Ow8,v(5),OH_*1.15), Hw8=at(Ow8,v(125),OH_);
+/* S9: alcohol (H from water) + HO− + H2B–OH */
+var Ow9=at(OP,v(185),2.2), Hw9=at(Ow9,v(125),OH_);
+function ox(o){return state(Object.assign({Me:MeP,H2:H2P,Hx:HxP},o));}
+var BOR={B:BP,Hy:tP[0],Hz:tP[1]}, WPARK={Ow:Ow8,Ho:Ho8,Hw:Hw8};
+var S4o=ox(Object.assign({},BOR,{O:O4,Oq:Oq4,Hq:Hq4},WPARK));
+var S5o=ox(Object.assign({},WPARK,{B:BP,Hy:Hy5,Hz:Hz5,O:O5,Oq:Oq5,Hq:Hq5}));
+var S6o=ox(Object.assign({},WPARK,{B:B6,Hy:Hy6,Hz:Hz6,O:OP,Oq:Oq6,Hq:Hq6}));
+var S7o=ox(Object.assign({},WPARK,{B:B6,Hy:Hy6,Hz:Hz6,O:OP,Oq:Oq7,Hq:Hq7}));
+var S8o=ox({B:B8,Hy:Hy8,Hz:Hz8,O:OP,Oq:Oq8,Hq:Hq8,Ow:Ow8,Ho:Ho8,Hw:Hw8});
+var S9o=ox({B:B8,Hy:Hy8,Hz:Hz8,O:OP,Ho:HoP,Oq:Oq8,Hq:Hq8,Ow:Ow9,Hw:Hw9});
+[S0,S1,S2,S3].forEach(function(p){p.O=O4;p.Oq=Oq4;p.Hq=Hq4;Object.assign(p,WPARK);});   /* hidden until step 2 */
+
 var atoms={C1:{el:'C',label:''},C2:{el:'C',label:''},Me:{el:'C',label:'CH3',rv:'H3C',attach:'C1'},
-  B:{el:'B'},Hx:{el:'H'},Hy:{el:'H'},Hz:{el:'H'},O:{el:'O',label:'OH',rv:'HO',attach:'C2'},Ho:{el:'H',skel:false},
+  B:{el:'B'},Hx:{el:'H'},Hy:{el:'H'},Hz:{el:'H'},O:{el:'O'},Ho:{el:'H'},Oq:{el:'O'},Hq:{el:'H'},Ow:{el:'O'},Hw:{el:'H'},
   H2:{el:'H',skel:false},m0:{el:'H',skel:false},m1:{el:'H',skel:false},m2:{el:'H',skel:false}};
 for(var r=3;r<=6;r++)atoms['C'+r]={el:'C',label:''};
 for(var kk in ringH)atoms[kk]={el:'H',skel:false};
-function bonds(o){ /* o: {CC, CB, BH, CH, CO} */
+function bonds(o){ /* o: {CC, CB, BH, CH, CO, OB, OOq, BOq, OHo, OwHo} */
   var bl=[['C1','C2',o.CC,{inner:[0,0,0]}],['C2','C3',1],['C3','C4',1],['C4','C5',1],['C5','C6',1],['C6','C1',1],
           ['C1','Me',1,{stereo:1}],['C1','Hx',o.CH,{stereo:1}],['C2','B',o.CB,{stereo:1}],['B','Hx',o.BH],['B','Hy',1],['B','Hz',1],
-          ['C2','O',o.CO,{stereo:1}],['O','Ho',1],['C2','H2',1],['Me','m0',1],['Me','m1',1],['Me','m2',1]];
+          ['C2','O',o.CO,{stereo:1}],['Ho','O',o.OHo||0],['B','O',o.OB||0],['O','Oq',o.OOq||0],['B','Oq',o.BOq||0],['Hq','Oq',1],['Ho','Ow',o.OwHo||0],['Hw','Ow',1],['C2','H2',1],['Me','m0',1],['Me','m1',1],['Me','m2',1]];
   for(var j3=2;j3<6;j3++){bl.push(['C'+(j3+1),'h'+j3+'a',1]);bl.push(['C'+(j3+1),'h'+j3+'b',1]);}
   return bl;}
 var pB=G.norm(G.cross(G.sub(Hx0,B0),G.sub(t0[0],B0)));
 var orbB={type:'p',at:'B',axis:pB,label:'empty p orbital',len:52,labelDeg:0,ldx:44,ldy:4}, orbB1={type:'p',at:'B',axis:pB,label:'',len:52};
 var nAlk={text:'1-methylcyclohexene',x:240}, nBH3={text:'BH<tspan font-size="70%" dy="3">3</tspan>',x:560};
-var HIDE_O=['O','Ho'];
+var HIDE_O=['O','Ho','Oq','Hq','Ow','Hw'], HIDE_W=['Ow','Ho','Hw'];
+var BA={CC:1,CB:1,BH:0,CH:1,CO:0};
 
 window.MECHANISM={
   meta:{kicker:'Mechanism · Ch 8',title:'Hydroboration–oxidation: H and B add together',
@@ -82,7 +113,19 @@ window.MECHANISM={
     {pos:S2,bonds:bonds({CC:1.5,CB:.5,BH:.5,CH:.5,CO:0}),hide:HIDE_O,deltas:[['C1','+'],['B','-']],bracket:true,glow:['C1','C2'],
      names:[{text:'four-center transition state',x:250}]},
     {pos:S3,bonds:bonds({CC:1,CB:1,BH:0,CH:1,CO:0}),hide:HIDE_O,glow:['B','Hx'],names:[{text:'alkylborane',x:250}]},
-    {pos:S4,bonds:bonds({CC:1,CB:1,BH:0,CH:1,CO:1}),hide:['B','Hy','Hz'],glow:['O','Hx'],
+    {pos:S4o,bonds:bonds(BA),hide:HIDE_W,lp:{O:3,Oq:2},charges:[['O','-']],orbitals:[orbB1],glow:['B','O'],names:[{text:'2. HOO<tspan font-size="70%" dy="-6">−</tspan><tspan dy="6"> adds to boron</tspan>',x:250}],
+     arrows:[{from:'lp:O',to:'atom:B',bend:1,h:.5,title:'Arrow 1: the HOO⁻ oxygen attacks boron’s empty orbital',ok:'Arrow 1 is right: boron has an empty p orbital, and HOO⁻ fills it.'}]},
+    {pos:S5o,bonds:bonds(Object.assign({},BA,{OB:1,OOq:1})),hide:HIDE_W,lp:{O:2,Oq:2},charges:[['B','-']],glow:['C2','O'],names:[{text:'3. the carbon moves from B to O',x:250}],
+     arrows:[{from:'bond:B-C2',to:'atom:O',bend:1,h:.5,title:'Arrow 1: the C–B bond moves over to O',ok:'Arrow 1 is right: the carbon shifts from boron to the oxygen, keeping its wedge (retention).'},
+             {from:'bond:O-Oq',to:'atom:Oq',bend:1,h:.5,title:'Arrow 2: the weak O–O bond breaks and HO⁻ leaves',ok:'Arrow 2 is right: hydroxide leaves, so the O on carbon stays neutral.'}]},
+    {pos:S6o,bonds:bonds(Object.assign({},BA,{CB:0,CO:1,OB:1})),hide:HIDE_W,lp:{O:2,Oq:3},charges:[['Oq','-']],glow:['O','Oq'],names:[{text:'4. hydroxide adds to boron',x:250}],
+     arrows:[{from:'lp:Oq',to:'atom:B',bend:-1,h:.5,title:'Arrow 1: hydroxide attacks boron',ok:'Arrow 1 is right: boron is still electron-poor (six electrons) and takes the hydroxide.'}]},
+    {pos:S7o,bonds:bonds(Object.assign({},BA,{CB:0,CO:1,OB:1,BOq:1})),hide:HIDE_W,lp:{O:2,Oq:2},charges:[['B','-']],glow:['O','B'],names:[{text:'5. the alkoxide leaves',x:250}],
+     arrows:[{from:'bond:B-O',to:'atom:O',bend:-1,h:.5,title:'Arrow 1: the B–O bond breaks; the electrons stay on the carbon’s O',ok:'Arrow 1 is right: the alkoxide leaves boron.'}]},
+    {pos:S8o,bonds:bonds(Object.assign({},BA,{CB:0,CO:1,BOq:1,OwHo:1})),lp:{O:3,Oq:2,Ow:2},charges:[['O','-']],glow:['O','Ho'],names:[{text:'6. water protonates the O',x:250}],
+     arrows:[{from:'lp:O',to:'atom:Ho',bend:-1,h:.5,title:'Arrow 1: the O⁻ takes an H from water',ok:'Arrow 1 is right: the alkoxide is a strong base.'},
+             {from:'bond:Ho-Ow',to:'atom:Ow',bend:-1,h:.5,title:'Arrow 2: the O–H electrons stay on water’s O',ok:'Arrow 2 is right: that gives back hydroxide.'}]},
+    {pos:S9o,bonds:bonds(Object.assign({},BA,{CB:0,CO:1,BOq:1,OHo:1})),lp:{O:2,Oq:2,Ow:3},charges:[['Ow','-']],glow:['O','Ho','Hx'],
      names:[{text:'<tspan font-style="italic">trans</tspan>-2-methylcyclohexanol',x:250}]}
   ],
   steps:[
@@ -90,10 +133,15 @@ window.MECHANISM={
     {t:'Push the arrows',b:'<p>Two arrows, <b>one step</b>:</p><p><b>Arrow 1:</b> the π bond attacks <b>boron</b>, at the <b>less substituted</b> carbon. <b>Arrow 2:</b> at the same time a B–H <b>hydrogen</b> moves to the <b>more substituted</b> carbon, the one with the CH<sub>3</sub>.</p>'},
     {t:'Four-center transition state',b:'<p>C, C, B and H form a four-membered ring in the transition state. Bonds break and form together, so there is <b>no carbocation</b> and <b>no rearrangement</b>.</p><p>The partial + charge sits on the <b>more substituted</b> carbon, which carries it best. Boron also prefers the less crowded carbon. Both point boron to the CH end.</p>'},
     {t:'Alkylborane',b:'<p>H and B added to the <b>same face</b> (both wedges): <b>syn addition</b>. The new H on a wedge pushes the CH<sub>3</sub> to a dash.</p><p class="note">The R–BH<sub>2</sub> still has two B–H bonds, so it can react with more alkenes: up to three per BH<sub>3</sub> for simple alkenes. A crowded alkene like this one usually stops at R<sub>2</sub>BH. Either way, every C–B becomes C–OH in step 2.</p>'},
-    {t:'Oxidation: B becomes OH',b:'<p><b>H<sub>2</sub>O<sub>2</sub>, NaOH</b> swaps each C–B bond for a C–OH bond with <b>retention</b>: OH lands exactly where boron was (shown here as one step).</p><p><b><i>trans</i>-2-Methylcyclohexanol</b>: OH on the <b>less substituted</b> carbon (<b>anti-Markovnikov</b>), H and OH <b>syn</b>, so OH (wedge) is <i>trans</i> to CH<sub>3</sub> (dash). Boron could add to the back face just as well, so the product is <b>racemic</b>.</p>'}
+    {t:'2. HOO⁻ adds to boron',b:'<p>Step 2 of the recipe: <b>H<sub>2</sub>O<sub>2</sub>, NaOH</b>. Hydroxide removes an H from H<sub>2</sub>O<sub>2</sub>, giving <b>HOO<sup>−</sup></b>.</p><p><b>Arrow 1:</b> its O<sup>−</sup> attacks boron, which still has an <b>empty p orbital</b>.</p>'},
+    {t:'3. Alkyl shift',b:'<p>Boron now has four bonds and a − charge. <b>Arrow 1:</b> the C–B bond moves over to the oxygen. <b>Arrow 2:</b> the weak O–O bond breaks and HO<sup>−</sup> leaves.</p><p>The carbon keeps its wedge as it moves: <b>retention</b>. That is why OH ends up exactly where boron was.</p>'},
+    {t:'4. Hydroxide adds to boron',b:'<p>Now O sits between C and B (a borate ester). <b>Arrow 1:</b> the HO<sup>−</sup> that just left attacks boron again.</p>'},
+    {t:'5. The alkoxide leaves',b:'<p><b>Arrow 1:</b> the B–O bond breaks, and the electrons stay on the oxygen attached to the ring. Out comes an alkoxide, RO<sup>−</sup>.</p>'},
+    {t:'6. Protonate',b:'<p><b>Arrow 1:</b> the alkoxide takes an H from water. <b>Arrow 2:</b> the O–H electrons stay on water’s O, giving back HO<sup>−</sup>.</p>'},
+    {t:'Products',b:'<p><b><i>trans</i>-2-Methylcyclohexanol</b>: OH on the <b>less substituted</b> carbon (<b>anti-Markovnikov</b>), H and OH <b>syn</b>, so OH (wedge) is <i>trans</i> to CH<sub>3</sub> (dash). Boron could add to the back face just as well, so the product is <b>racemic</b>.</p>'}
   ],
-  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:2,E:1,ts:true,label:'TS ‡'},{t:3,E:-.35,label:'alkylborane',below:true},{t:4,E:-1,label:'alcohol',below:true}],
-    note:'',foot:'Hydroboration is one step; oxidation is separate.'},
+  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:2,E:1,ts:true,label:'TS ‡'},{t:3,E:-.35,label:'alkylborane',below:true},{t:4,E:-.35},{t:4.5,E:-.15,ts:true},{t:5,E:-.5},{t:5.5,E:.05,ts:true},{t:6,E:-.95},{t:6.5,E:-.8,ts:true},{t:7,E:-.9},{t:7.5,E:-.7,ts:true},{t:8,E:-.85},{t:8.5,E:-.75,ts:true},{t:9,E:-1.1,label:'alcohol',below:true}],
+    note:'',foot:'Hydroboration is one step; the oxidation (step 2) is downhill all the way.'},
   practice:{mistakes:{
     1:{'bond:C1-C2>atom:Hx':'The π bond attacks boron, the atom with the empty orbital, not the hydrogen.',
        'bond:C1-C2>atom:Hy':'The π bond attacks boron, the atom with the empty orbital, not a hydrogen.',
@@ -101,6 +149,9 @@ window.MECHANISM={
        'bond:B-Hx>atom:C2':'The H goes to the more substituted carbon (the one with CH₃). Boron takes the less substituted one.',
        'bond:B-Hx>atom:B':'The B–H electrons move with the hydrogen to carbon; they don’t stay on boron.',
        'bond:B-Hy>*':'Use the B–H bond that points at the alkene carbon.',
-       'bond:B-Hz>*':'Use the B–H bond that points at the alkene carbon.'}}}
+       'bond:B-Hz>*':'Use the B–H bond that points at the alkene carbon.'},
+    4:{'lp:O>atom:C2':'Boron is the electrophile here: attack its empty orbital.','lp:Oq>atom:B':'Use the negative O at the end of HOO⁻.'},
+    5:{'bond:B-C2>atom:Oq':'The carbon moves to the O bonded to boron.','bond:O-Oq>atom:O':'HO⁻ leaves with the O–O electrons.'},
+    7:{'bond:B-Oq>atom:Oq':'The ring’s O leaves, not the OH just added.','bond:C2-O>atom:O':'The C–O bond stays. The B–O bond breaks.'}}}
 };
 })();
