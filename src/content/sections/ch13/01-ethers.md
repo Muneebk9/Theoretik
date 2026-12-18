@@ -193,3 +193,32 @@ text 14.9 -1.0 "bromoethane" cap
 ```widget
 mechanism ether-cleavage
 ```
+
+```quiz
+- q: What is the best Williamson route to *tert*-butyl methyl ether, (CH_{3})_{3}C–O–CH_{3}?
+  choices:
+    - text: (CH_{3})_{3}CO^{−} Na^{+} + CH_{3}I
+      ok: true
+      why: Right. The crowded group sits on the alkoxide and the halide is methyl, which is perfect for S_{N}2.
+    - text: CH_{3}O^{−} Na^{+} + (CH_{3})_{3}CBr
+      why: A 3° halide can’t do S_{N}2. With a strong base like methoxide it gives E2, making 2-methylpropene.
+    - text: Either one works equally well.
+      why: Only one combination puts the S_{N}2 on an open carbon. The other gives elimination.
+  steps:
+    - "Williamson = alkoxide + alkyl halide by **S_{N}2**: the halide must be methyl or 1°."
+    - "Put the crowded group on the alkoxide, the small one on the halide."
+    - "Use **(CH_{3})_{3}CO^{−} Na^{+} + CH_{3}I**."
+- q: "*tert*-Butyl ethyl ether, (CH_{3})_{3}C–O–CH_{2}CH_{3}, reacts with 1 equivalent of HBr. What are the products?"
+  choices:
+    - text: bromoethane and 2-methylpropan-2-ol
+      why: After protonation, the bond to the 3° carbon breaks (S_{N}1), not the bond to the ethyl carbon.
+    - text: 2-bromo-2-methylpropane and ethanol
+      ok: true
+      why: Right. The 3° C–O bond breaks to give a stable carbocation, which takes Br^{−}. The ethyl side leaves as ethanol.
+    - text: 2-bromo-2-methylpropane and bromoethane
+      why: That would need excess HBr, so the ethanol is converted too. With 1 equivalent it stays ethanol.
+  steps:
+    - "HBr protonates the ether O."
+    - "The 3° side leaves as a carbocation (S_{N}1); Br^{−} adds to it."
+    - "Products: **2-bromo-2-methylpropane + ethanol**."
+```

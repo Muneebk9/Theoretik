@@ -64,3 +64,32 @@ Synthesis means knowing the reactions so far **by product**. Use these tables to
 
 - **Longer:** acetylide + 1° alkyl halide (new C–C bond).
 - **Shorter:** oxidative cleavage (ozonolysis) of a C=C or C≡C.
+
+```quiz
+- q: Which reagents turn but-1-ene into 1-bromobutane?
+  choices:
+    - text: HBr, ROOR, hν
+      ok: true
+      why: Right. The peroxide makes the addition radical and anti-Markovnikov, so Br goes on the end carbon.
+    - text: HBr
+      why: Plain HBr is Markovnikov and puts Br on C2, giving 2-bromobutane.
+    - text: NBS, hν
+      why: NBS swaps an allylic H for Br and keeps the C=C, giving 3-bromobut-1-ene (and 1-bromobut-2-ene).
+    - text: Br_{2}, CH_{2}Cl_{2}
+      why: Br_{2} adds two Br’s across the C=C, giving 1,2-dibromobutane.
+  steps:
+    - "The target has Br on the **less** substituted carbon and no other change → anti-Markovnikov H–Br addition."
+    - "Toolbox: anti-Markovnikov bromide = **HBr, ROOR, hν or heat**."
+- q: Which reaction makes a carbon chain shorter?
+  choices:
+    - text: acetylide + a 1° alkyl halide
+      why: That forms a new C–C bond, so the chain gets longer.
+    - text: hydroboration–oxidation
+      why: It adds H and OH. The number of carbons doesn’t change.
+    - text: ozonolysis
+      ok: true
+      why: Right. Ozone cuts a C=C or C≡C in two, so each piece has fewer carbons than the start.
+  steps:
+    - "Ask question 2 of retrosynthesis: has the number of carbons changed?"
+    - "Longer: acetylide alkylation. Shorter: **oxidative cleavage (ozonolysis)**."
+```

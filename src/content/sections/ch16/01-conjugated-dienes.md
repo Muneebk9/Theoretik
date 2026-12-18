@@ -187,3 +187,33 @@ bond b3=b4
 origin 0 0
 text 7.9 -1.0 "buta-1,3-diene" cap
 ```
+
+```quiz
+- q: Which diene is conjugated?
+  choices:
+    - text: penta-1,4-diene
+      why: Its two C=C are separated by two single bonds (a CH_{2} in between), so it is isolated.
+    - text: penta-1,2-diene
+      why: Its two C=C share a carbon (C=C=C). That is a cumulated diene (an allene), and its π bonds aren’t conjugated.
+    - text: penta-1,3-diene
+      ok: true
+      why: Right. C=C–C=C, with one single bond between the double bonds, so the p orbitals overlap all along.
+  steps:
+    - "Conjugated = double bonds separated by exactly **one** single bond."
+    - "1,3 → conjugated. 1,4 → isolated. 1,2 → cumulated."
+    - "Answer: **penta-1,3-diene**."
+- q: Which compound absorbs UV light of the longest wavelength?
+  choices:
+    - text: buta-1,3-diene
+      why: It is conjugated, but over only two C=C. Another choice has a longer conjugated system.
+    - text: hexa-1,3,5-triene
+      ok: true
+      why: Right. Three conjugated C=C give the smallest HOMO–LUMO gap, so the lowest-energy (longest-wavelength) light is enough.
+    - text: hexa-1,5-diene
+      why: Its C=C bonds are isolated, so it absorbs like a simple alkene, at short wavelength.
+    - text: ethylene
+      why: One C=C has the biggest gap here, so it needs the shortest wavelength.
+  steps:
+    - "More conjugation → smaller HOMO–LUMO gap → longer wavelength absorbed."
+    - "Longest conjugated system: **hexa-1,3,5-triene**."
+```

@@ -138,3 +138,32 @@ text 7.8 -1.9 "trans (racemic)" start
 |---|---|---|
 | both outside (trans,trans) or both inside (cis,cis) | **trans** | **cis** |
 | one outside, one inside (trans,cis) | **cis** | **trans** |
+
+```quiz
+- q: (2*E*,4*E*)-Hexa-2,4-diene is heated and closes to 3,4-dimethylcyclobutene. Which isomer forms?
+  choices:
+    - text: "*cis*-3,4-dimethylcyclobutene"
+      why: Cis comes from disrotatory closure of these end groups, which needs light for a 4π system.
+    - text: "*trans*-3,4-dimethylcyclobutene"
+      ok: true
+      why: Right. 4π electrons with heat → conrotatory. Both CH_{3}’s start outside, and conrotatory turns them to opposite faces.
+    - text: a 50:50 mix of cis and trans
+      why: Electrocyclic reactions are stereospecific. The rules give one isomer.
+  steps:
+    - "Two C=C = 4 π electrons. Heat + 4π → **conrotatory**."
+    - "(E,E): both CH_{3}’s on the outside."
+    - "Both outside + conrotatory → **trans**."
+- q: (2*E*,4*Z*,6*E*)-Octa-2,4,6-triene is heated and closes to 5,6-dimethylcyclohexa-1,3-diene. Which isomer forms?
+  choices:
+    - text: "*cis*-5,6-dimethylcyclohexa-1,3-diene"
+      ok: true
+      why: Right. 6π electrons with heat → disrotatory. Both CH_{3}’s start outside, and disrotatory puts them on the same face.
+    - text: "*trans*-5,6-dimethylcyclohexa-1,3-diene"
+      why: Trans would come from conrotatory closure, which is what light does for a 6π system.
+    - text: No ring forms with heat.
+      why: Electrocyclic ring closures run with heat or light. Heat just picks the rotation.
+  steps:
+    - "Three C=C = 6 π electrons. Heat + 6π → **disrotatory**."
+    - "Outer C=C’s are E: both CH_{3}’s on the outside."
+    - "Both outside + disrotatory → **cis**."
+```

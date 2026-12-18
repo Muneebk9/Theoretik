@@ -185,3 +185,31 @@ origin 0 0
 text 8.3 -1.3 "1,2-epoxy-2-methylbutane" cap
 text 8.3 -1.8 "2-ethyl-2-methyloxirane" num
 ```
+
+```quiz
+- q: Which compound can be used in a Sharpless epoxidation?
+  choices:
+    - text: but-3-en-1-ol
+      why: Its OH is two carbons away from the C=C. Sharpless needs the OH on the carbon right next to it.
+    - text: (*E*)-but-2-en-1-ol
+      ok: true
+      why: Right. It is an allylic alcohol, with the CH_{2}OH directly on a C=C carbon.
+    - text: cyclohexene
+      why: It has no OH at all. Sharpless only works on allylic alcohols.
+  steps:
+    - "Sharpless epoxidation works **only on allylic alcohols**: OH on the carbon next to the C=C."
+    - "Only **(E)-but-2-en-1-ol** fits."
+- q: An oxirane ring has a methyl on one carbon and an ethyl on the other. What is its oxirane name?
+  choices:
+    - text: 2-methyl-3-ethyloxirane
+      why: Substituents are listed alphabetically, so ethyl comes before methyl.
+    - text: 1,2-epoxypentane
+      why: The epoxide bridges C2 and C3 of the pentane chain, not C1 and C2.
+    - text: 2-ethyl-3-methyloxirane
+      ok: true
+      why: Right. O is 1, the ring carbons are 2 and 3, and the groups go in alphabetical order.
+  steps:
+    - "Oxirane: O = 1, the two ring carbons are 2 and 3."
+    - "List the groups alphabetically: ethyl, then methyl."
+    - "Name: **2-ethyl-3-methyloxirane** (or 2,3-epoxypentane)."
+```

@@ -225,3 +225,34 @@ from de ds1 330
 text 10.8 -6.4 "1-ethylcyclohexane-1,4-diol" end
 text 1.0 -2.6 "4-hydroxycyclohexan-1-one" num
 ```
+
+```quiz
+- q: Ethyl acetate reacts with excess CH_{3}MgBr, then H_{2}O. What is the product?
+  choices:
+    - text: acetone
+      why: Acetone does form after the first addition, but it reacts with Grignard faster than the ester does. You can’t stop there.
+    - text: 2-methylpropan-2-ol
+      ok: true
+      why: Right. Two CH_{3} groups add, so the C=O carbon ends with three CH_{3}’s and an OH, a 3° alcohol.
+    - text: butan-2-ol
+      why: That is a 2° alcohol. An ester takes two identical R groups, giving a 3° alcohol.
+  steps:
+    - "First CH_{3}^{−} adds, and the OEt leaves → acetone."
+    - "Acetone takes a second CH_{3}^{−} right away → alkoxide; water protonates it."
+    - "Product: (CH_{3})_{3}COH, **2-methylpropan-2-ol** (plus ethanol from the OEt)."
+- q: Which compound can’t be turned into a Grignard reagent just by adding Mg?
+  choices:
+    - text: 1-bromobutane
+      why: A plain alkyl bromide works fine. It gives butylmagnesium bromide.
+    - text: bromobenzene
+      why: Aryl bromides form Grignards too (phenylmagnesium bromide).
+    - text: 2-bromopropane
+      why: 2° alkyl bromides form Grignards too.
+    - text: 4-bromobutan-1-ol
+      ok: true
+      why: Right. Its O–H proton would destroy the Grignard as soon as it forms. Protect the OH (for example as an OTMS ether) first.
+  steps:
+    - "A Grignard is a very strong base. Any O–H, N–H or COOH proton turns R–MgBr into R–H."
+    - "Only **4-bromobutan-1-ol** has an acidic O–H."
+    - "Fix: protect it (TMS–Cl, Et_{3}N), make the Grignard, react, then remove the TMS with TBAF."
+```

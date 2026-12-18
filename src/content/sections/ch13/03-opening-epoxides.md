@@ -170,3 +170,32 @@ mechanism epoxide-opening-acid
 |---|---|---|---|
 | basic / neutral | strong, charged (RO⁻, RS⁻, CN⁻, RMgBr, H⁻) | **less** hindered C | S<sub>N</sub>2: sterics decide |
 | acidic (H–X, H<sub>2</sub>SO<sub>4</sub> + ROH or H<sub>2</sub>O) | weak, neutral (H<sub>2</sub>O, ROH) or X⁻ | **more** substituted C | carbocation-like: charge decides |
+
+```quiz
+- q: 2,2-Dimethyloxirane reacts with NaOCH_{3} in CH_{3}OH, then H_{2}O. What is the product?
+  choices:
+    - text: 2-methoxy-2-methylpropan-1-ol
+      why: That has OCH_{3} on the more substituted carbon, which is what happens under acid.
+    - text: 1-methoxy-2-methylpropan-2-ol
+      ok: true
+      why: Right. Methoxide is a strong nucleophile, so it does S_{N}2 at the less hindered CH_{2}.
+    - text: 2-methylpropane-1,2-diol
+      why: Water only protonates the alkoxide at the end. Methoxide is what opens the ring.
+  steps:
+    - "Strong, charged nucleophile → **basic** conditions → S_{N}2."
+    - "S_{N}2 hits the **less hindered** carbon, the CH_{2}."
+    - "Product: CH_{3}OCH_{2}C(CH_{3})_{2}OH, **1-methoxy-2-methylpropan-2-ol**."
+- q: The same epoxide, 2,2-dimethyloxirane, reacts with CH_{3}OH and a little H_{2}SO_{4}. What is the product?
+  choices:
+    - text: 2-methoxy-2-methylpropan-1-ol
+      ok: true
+      why: Right. Under acid, the more substituted carbon carries more δ+, so methanol adds there.
+    - text: 1-methoxy-2-methylpropan-2-ol
+      why: That is the basic-conditions product. Acid changes where the nucleophile goes.
+    - text: 2-methylpropene and methanol
+      why: The epoxide ring opens. Nothing is eliminated.
+  steps:
+    - "Acid protonates the epoxide O first."
+    - "The **more substituted** carbon holds more + charge, so the weak nucleophile (CH_{3}OH) attacks there."
+    - "Product: HOCH_{2}C(CH_{3})_{2}OCH_{3}, **2-methoxy-2-methylpropan-1-ol**."
+```
