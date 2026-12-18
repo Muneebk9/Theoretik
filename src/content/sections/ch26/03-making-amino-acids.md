@@ -239,3 +239,30 @@ color cn
 origin 0 0
 text 16.5 -2.2 "L-phenylalanine" cap
 ```
+
+```quiz
+- q: Which aldehyde gives alanine (side chain CH_{3}) in a Strecker synthesis?
+  choices:
+    - text: formaldehyde, HCHO
+      why: Its R group is H, so it gives glycine.
+    - text: acetaldehyde, CH_{3}CHO
+      ok: true
+      why: Right. The aldehyde’s R group becomes the side chain, and here R = CH_{3}.
+    - text: propanal, CH_{3}CH_{2}CHO
+      why: Its R group is ethyl, so it gives 2-aminobutanoic acid.
+  steps:
+    - "Strecker: R–CHO → R–CH(NH_{2})–CO_{2}H. R becomes the side chain."
+    - "Side chain CH_{3} → **acetaldehyde**."
+- q: Which method gives only the L-amino acid instead of a racemic mixture?
+  choices:
+    - text: α-bromo acid + excess NH_{3}
+      why: A racemic α-bromo acid gives a racemic amino acid.
+    - text: Strecker synthesis
+      why: CN^{−} adds to either face of the imine, so it gives a racemic product.
+    - text: hydrogenating an enamide with H_{2} and a chiral Ru(BINAP) catalyst
+      ok: true
+      why: Right. The chiral catalyst adds H_{2} to one face of the C=C, so one enantiomer forms.
+  steps:
+    - "α-Bromo acid, acetamidomalonate and Strecker routes are **racemic**."
+    - "Only the **chiral catalyst** route is enantioselective."
+```

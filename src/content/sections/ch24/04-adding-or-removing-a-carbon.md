@@ -149,3 +149,30 @@ color ct c1r
 text 11.2 -4.4 "D-ribose (one C longer)" cap
 text 5.2 -5.1 "new stereocenter at C2: the other epimer (D-arabinose, C2–OH left) forms too" num
 ```
+
+```quiz
+- q: An aldohexose goes through a Wohl degradation. What is the product?
+  choices:
+    - text: an aldoheptose
+      why: Adding a carbon is the Kiliani–Fischer synthesis. Wohl removes one.
+    - text: an aldopentose
+      ok: true
+      why: Right. The old C1 leaves as HCN and C2 becomes the new CHO, so the chain is one carbon shorter.
+    - text: an aldohexose with C2 inverted
+      why: The chain length changes. The old C1 is removed completely.
+  steps:
+    - "Wohl: oxime → nitrile → lose HCN."
+    - "6 carbons → 5: an **aldopentose**."
+- q: D-Glyceraldehyde goes through a Kiliani–Fischer synthesis. What comes out?
+  choices:
+    - text: two aldotetroses that differ only at C2
+      ok: true
+      why: Right. The CN can add to either face of the old C=O, so the new C2 stereocenter forms both ways (D-erythrose and D-threose).
+    - text: a single aldotetrose
+      why: The new stereocenter at C2 forms both ways, so you get two products.
+    - text: glycolaldehyde, one carbon shorter
+      why: Kiliani–Fischer adds a carbon. Wohl removes one.
+  steps:
+    - "Kiliani–Fischer adds one carbon: 3 → 4 (aldotetrose)."
+    - "The old C1 becomes a **new stereocenter** (C2) → **two epimers**."
+```

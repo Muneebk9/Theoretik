@@ -253,3 +253,30 @@ circle 14.58 -0.7 0.3
 text 14.58 -0.68 "B" bold
 text 11.8 -2.4 "polymer (oligomers join)" cap
 ```
+
+```quiz
+- q: Which monomer is best suited to cationic polymerization (BF_{3} + H_{2}O)?
+  choices:
+    - text: ethylene, CH_{2}=CH_{2}
+      why: Adding H^{+} to ethylene gives a 1° carbocation, which is too unstable to polymerize.
+    - text: acrylonitrile, CH_{2}=CH–CN
+      why: CN is an EWG. It would destabilize a carbocation, but it suits anionic polymerization.
+    - text: 2-methylpropene, CH_{2}=C(CH_{3})_{2}
+      ok: true
+      why: Right. Its two methyls (EDGs) make the growing carbocation 3° and stable.
+  steps:
+    - "Cationic polymerization needs a stable carbocation → an **EDG** on the C=C."
+    - "**2-Methylpropene** gives a 3° cation."
+- q: A diacid and a diol join, losing water at each link. What kind of polymer forms?
+  choices:
+    - text: a chain-growth polyester
+      why: Losing a small molecule at each link is condensation, which is step-growth.
+    - text: a step-growth polyester
+      ok: true
+      why: Right. Each acid–alcohol link is an ester made by condensation, and short chains join into longer ones.
+    - text: a step-growth polyamide
+      why: A polyamide needs a diamine. A diol gives ester links.
+  steps:
+    - "Condensation (lose H_{2}O) → **step-growth** polymer."
+    - "Acid + alcohol → ester link → **polyester**."
+```
