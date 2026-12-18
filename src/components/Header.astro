@@ -1,10 +1,11 @@
 ---
 /* Header for every page except the homepage (which has its own interactive copy).
-   Same look: tiny hexagon (spins on hover, links home) + THEORETIK, then Home / Search / Feedback / Account / light-dark switch.
-   Search opens the site-wide search (src/lib/search.js; without JavaScript, the homepage's search panel).
-   Feedback opens the site-wide panel (src/lib/feedback.js); without JavaScript it is a link to /contact/. */
-const { current } = Astro.props as { current?: 'home' | 'account' };
-import ThemeToggle from './ThemeToggle.astro';
+   Same look: tiny hexagon (spins on hover, links home) + THEORETIK, then the main nav (MainNav.astro).
+   The current tab comes from the address: /learn/... = Courses, /mechanisms/... = Mechanisms, /account/... = Account. */
+import MainNav from './MainNav.astro';
+const path = Astro.url.pathname;
+const current = Astro.props.current
+  ?? (path.startsWith('/learn') ? 'courses' : path.startsWith('/mechanisms') ? 'mechanisms' : path.startsWith('/account') ? 'account' : undefined);
 ---
 <header class="site-header" aria-label="Site header">
   <div class="header-brand">
@@ -14,11 +15,5 @@ import ThemeToggle from './ThemeToggle.astro';
     </svg></a>
     <span aria-hidden="true">THEORETIK</span>
   </div>
-  <nav class="main-nav" aria-label="Main navigation">
-    <a href="/" class:list={[{ current: current === 'home' }]}>Home</a>
-    <a href="/#search" data-search aria-haspopup="dialog">Search</a>
-    <a href="/contact/" class="nav-fb" data-feedback aria-haspopup="dialog"><span class="nav-fb-t">Feedback</span><svg class="nav-fb-i" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13v9h-7l-4 3v-3h-2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>
-    <a href="/#account" class:list={[{ current: current === 'account' }]} data-account-link>Account</a>
-    <ThemeToggle />
-  </nav>
+  <MainNav current={current} />
 </header>
