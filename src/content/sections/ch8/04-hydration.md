@@ -114,3 +114,32 @@ mechanism hydroboration
 | Markovnikov alcohol, rearrangement not a risk | H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>O |
 | Markovnikov alcohol, **no rearrangement** | Hg(OAc)<sub>2</sub>, H<sub>2</sub>O; then NaBH<sub>4</sub> |
 | **Anti-Markovnikov** alcohol, syn | BH<sub>3</sub>; then H<sub>2</sub>O<sub>2</sub>, NaOH |
+
+```quiz
+- q: Which conditions turn 3,3-dimethylbut-1-ene into 3,3-dimethylbutan-2-ol?
+  choices:
+    - text: H_{2}SO_{4}, H_{2}O
+      why: The 2° carbocation next to the (CH_{3})_{3}C group rearranges by a methyl shift, so you get 2,3-dimethylbutan-2-ol instead.
+    - text: 1. Hg(OAc)_{2}, H_{2}O 2. NaBH_{4}
+      ok: true
+      why: Right. Oxymercuration puts OH on the more substituted carbon (C2), and no free carbocation forms, so nothing rearranges.
+    - text: 1. BH_{3}·THF 2. H_{2}O_{2}, NaOH
+      why: Hydroboration puts OH on the less substituted carbon, giving 3,3-dimethylbutan-1-ol.
+  steps:
+    - "The target has OH on C2, the more substituted alkene carbon → **Markovnikov**."
+    - The carbon next door is quaternary, so a carbocation at C2 would rearrange (methyl shift).
+    - "Markovnikov without a carbocation = **oxymercuration–demercuration**."
+- q: 1-Methylcyclohexene is treated with 1. BH_{3}·THF, 2. H_{2}O_{2}, NaOH. What is the product?
+  choices:
+    - text: 1-methylcyclohexan-1-ol
+      why: OH on the carbon with the methyl is the Markovnikov alcohol. Hydroboration puts the OH on the less substituted carbon.
+    - text: "*cis*-2-methylcyclohexan-1-ol"
+      why: H and OH add to the same face. Since the new H on C1 is on the face opposite the CH_{3}, the OH ends up opposite the CH_{3} too.
+    - text: "*trans*-2-methylcyclohexan-1-ol (with its enantiomer)"
+      ok: true
+      why: Right. Anti-Markovnikov puts OH on C2, and syn addition puts it on the same face as the new H, which is the face away from the CH_{3}.
+  steps:
+    - "Hydroboration–oxidation: **anti-Markovnikov** (OH on C2) and **syn** (H and OH on the same face)."
+    - The H adds to C1, on the face opposite the CH_{3}. The OH goes on that same face at C2.
+    - "So CH_{3} and OH are on opposite faces: **trans-2-methylcyclohexan-1-ol**, formed as a racemic pair."
+```

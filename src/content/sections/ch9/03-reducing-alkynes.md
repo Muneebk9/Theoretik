@@ -79,3 +79,32 @@ text 12.0 -2.4 "(E)-pent-2-ene: trans only" cap start
 ```widget
 mechanism dissolving-metal
 ```
+
+```quiz
+- q: Which reagents turn hex-3-yne into (*E*)-hex-3-ene?
+  choices:
+    - text: H_{2}, Lindlar’s catalyst
+      why: Lindlar adds both H’s to the same face, so it gives the cis (*Z*) alkene.
+    - text: H_{2}, Pd/C
+      why: Pd/C doesn’t stop at the alkene. It reduces all the way to hexane.
+    - text: Na, NH_{3}(l)
+      ok: true
+      why: Right. The dissolving metal adds electrons and protons one at a time, and the intermediate settles into the trans shape first.
+  steps:
+    - "(*E*) = trans alkene."
+    - "Lindlar → cis. Pd/C → alkane. Na or Li in NH_{3}(l) → **trans**."
+    - "So: **Na, NH_{3}(l)**."
+- q: Pent-2-yne reacts with H_{2} and Lindlar’s catalyst. What is the product?
+  choices:
+    - text: (*Z*)-pent-2-ene
+      ok: true
+      why: Right. Both H’s add to the same face from the catalyst, and the poisoned catalyst stops at the alkene.
+    - text: (*E*)-pent-2-ene
+      why: Trans comes from Na in NH_{3}(l). Lindlar is a metal-surface hydrogenation, so it is syn.
+    - text: pentane
+      why: Pd/C would go to the alkane. Lindlar’s catalyst is partly deactivated, so it stops at the C=C.
+  steps:
+    - "Lindlar’s catalyst = Pd poisoned with Pb(OAc)_{2} and quinoline: it stops at the alkene."
+    - "Both H’s come from the metal surface → syn → cis."
+    - "Product: **(Z)-pent-2-ene**."
+```

@@ -127,3 +127,44 @@ text 11.4 -2.1 "4-methylcyclohexene" cap
 ```
 
 **Practice:** six alkenes to name, with answers, in [Naming practice](/learn/oc1/ch8/naming-practice/).
+
+```quiz
+- q: All four alkenes are C_{6}H_{12}. Which one is the most stable?
+  choices:
+    - text: hex-1-ene
+      why: Only one alkyl group sits on the C=C (monosubstituted). That makes it the least stable of the four.
+    - text: (*Z*)-hex-3-ene
+      why: It is disubstituted, but the two cis ethyl groups crowd each other. Cis is less stable than trans.
+    - text: (*E*)-hex-3-ene
+      why: Trans is the better disubstituted alkene, but another choice has more alkyl groups on its C=C.
+    - text: 2,3-dimethylbut-2-ene
+      ok: true
+      why: Right. All four positions on the C=C carry a methyl (tetrasubstituted), and more alkyl groups means more stable.
+  steps:
+    - "Count the carbon groups on the two C=C carbons: hex-1-ene 1, both hex-3-enes 2, 2,3-dimethylbut-2-ene 4."
+    - More alkyl groups on the C=C → more stable (hyperconjugation). Trans vs cis only breaks a tie.
+    - "Most stable: **2,3-dimethylbut-2-ene**."
+- q: Name this alkene.
+  mol: |
+    alt: A bond-line alkene. A CH2 double-bonded to a carbon that also carries an ethyl group and a three-carbon propyl chain.
+    at a 0 0
+    from b a 30
+    bond a=b
+    from c b 330
+    from d c 30
+    from e d 330
+    from f b 90
+    from g f 30
+  choices:
+    - text: 2-propylbut-1-ene
+      why: The chain through the ethyl has 4 carbons, but the chain through the propyl has 5. Pick the longest chain that holds the C=C.
+    - text: 2-ethylpent-1-ene
+      ok: true
+      why: Right. The longest chain with both C=C carbons has 5 carbons, numbered from the CH_{2}= end so the C=C starts at C1. The ethyl sits on C2.
+    - text: 4-ethylpent-4-ene
+      why: The chain is right, but it is numbered from the wrong end. The C=C must get the lowest number.
+  steps:
+    - "Find the longest chain that contains **both** C=C carbons: CH_{2}=C–CH_{2}CH_{2}CH_{3}, 5 carbons → pent-ene."
+    - Number from the end nearer the C=C, so the double bond starts at C1 → pent-1-ene.
+    - "The leftover two-carbon branch is an ethyl on C2: **2-ethylpent-1-ene**."
+```

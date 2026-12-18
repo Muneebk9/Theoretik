@@ -88,3 +88,32 @@ mechanism double-elimination
 ## From a smaller alkyne
 
 Deprotonate a terminal alkyne and alkylate it with a 1° alkyl halide (previous section).
+
+```quiz
+- q: Which compound gives but-1-yne when treated with excess NaNH_{2}, then H_{2}O?
+  choices:
+    - text: 2,3-dibromobutane
+      why: Losing two H–Br from C2 and C3 puts the triple bond in the middle, so you get but-2-yne.
+    - text: 1,2-dibromobutane
+      ok: true
+      why: Right. It is a vicinal dibromide with the Br’s on C1 and C2, so two E2’s put the C≡C between C1 and C2.
+    - text: 1-bromobutane
+      why: One Br allows only one E2, which stops at but-1-ene. A triple bond needs two leaving groups.
+  steps:
+    - "An alkyne needs **two** H–X lost, so start from a dihalide."
+    - "The C≡C forms between the carbons that held the X’s (vicinal) or next to the carbon that held both (geminal)."
+    - "Br’s on C1 and C2 → C≡C at C1: **1,2-dibromobutane**."
+- q: 1,2-Dibromopentane is turned into pent-1-yne with NaNH_{2}, then H_{2}O. How many equivalents of NaNH_{2} are used up?
+  choices:
+    - text: "1"
+      why: Each E2 removes one H–Br, and you need two of them to get from the dibromide to the C≡C.
+    - text: "2"
+      why: Two equivalents do the two eliminations. But the product is a terminal alkyne, and its acidic C–H uses up another NH_{2}^{−}.
+    - text: "3"
+      ok: true
+      why: Right. Two go into the two E2’s, and the third removes the terminal alkyne H (pKa ≈ 25). Water then gives that H back.
+  steps:
+    - "Two E2’s: 2 equiv of NaNH_{2}."
+    - "The product HC≡C–R is acidic (pKa ≈ 25), and NH_{2}^{−} (NH_{3} pKa ≈ 38) pulls that H off: 1 more equiv."
+    - "Total **3 equivalents**, then H_{2}O protonates the acetylide to give pent-1-yne."
+```

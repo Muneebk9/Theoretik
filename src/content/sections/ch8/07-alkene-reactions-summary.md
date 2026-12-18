@@ -66,3 +66,34 @@ ring d 0 0 6 90
 bond d1=d2
 origin 0 0
 ```
+
+```quiz
+- q: Which of these additions goes through a free carbocation, so the carbon skeleton can rearrange?
+  choices:
+    - text: oxymercuration–demercuration
+      why: The bridged mercurinium ion stops a free carbocation from forming, so no rearrangement happens.
+    - text: hydroboration–oxidation
+      why: H and B add in one concerted step. No carbocation ever forms.
+    - text: acid-catalyzed hydration
+      ok: true
+      why: Right. H^{+} adds first to make a carbocation, and a hydride or methyl shift can move it before water adds.
+    - text: halogenation with Br_{2}
+      why: Br_{2} goes through a bridged bromonium ion, not an open carbocation.
+  steps:
+    - "Rearrangements need an open carbocation."
+    - "In the summary table only H–X and acid-catalyzed hydration say **yes (rearranges)**."
+    - "Of these choices: **acid-catalyzed hydration**."
+- q: 1,2-Dimethylcyclohexene reacts with H_{2} and Pd/C. What is the product?
+  choices:
+    - text: "*trans*-1,2-dimethylcyclohexane"
+      why: Both H’s come from the metal surface, so they add to the same face. That pushes both CH_{3}’s to the other face, cis.
+    - text: "*cis*-1,2-dimethylcyclohexane"
+      ok: true
+      why: Right. Hydrogenation is syn, so the two new H’s are on one face and the two CH_{3}’s end up cis to each other.
+    - text: a 50:50 mixture of cis- and trans-1,2-dimethylcyclohexane
+      why: Hydrogenation is stereospecific (syn), so only one diastereomer forms.
+  steps:
+    - "H_{2} with Pd/C adds both H’s from the metal surface → **syn** addition."
+    - Both H’s on one face means both CH_{3}’s point to the other face.
+    - "Product: **cis-1,2-dimethylcyclohexane**."
+```

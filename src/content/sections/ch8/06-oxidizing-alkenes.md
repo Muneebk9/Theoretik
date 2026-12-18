@@ -135,3 +135,34 @@ origin 0 0
 ```widget
 mechanism ozonolysis
 ```
+
+```quiz
+- q: 2-Methylbut-2-ene is treated with 1. O_{3}, 2. (CH_{3})_{2}S. What are the products?
+  choices:
+    - text: acetone and acetic acid
+      why: An acid forms only with an oxidative workup (H_{2}O_{2}). DMS is reductive, so the C–H end stops at the aldehyde.
+    - text: butanone and formaldehyde
+      why: That would mean the C=C was at the end of the chain. Here it sits between C2 and C3.
+    - text: acetone and acetaldehyde
+      ok: true
+      why: Right. The C=C carbon with two CH_{3}’s becomes acetone. The C=C carbon with an H and a CH_{3} becomes acetaldehyde.
+  steps:
+    - "(CH_{3})_{2}C=CHCH_{3}: cut the C=C and put =O on each carbon."
+    - "Left half (CH_{3})_{2}C=O = acetone. Right half CH_{3}CH=O = acetaldehyde."
+    - "DMS is a reductive workup, so the aldehyde stays an aldehyde: **acetone + acetaldehyde**."
+- q: Which reagents turn cyclohexene into *trans*-cyclohexane-1,2-diol?
+  choices:
+    - text: 1. OsO_{4} 2. NaHSO_{3}, H_{2}O
+      why: OsO_{4} adds both O’s to the same face in one step, so it gives the cis diol.
+    - text: 1. mCPBA 2. H_{3}O^{+}
+      ok: true
+      why: Right. mCPBA makes the epoxide, then water attacks from the back side, opposite the epoxide O. The two OH’s end up trans.
+    - text: cold KMnO_{4}, NaOH, H_{2}O
+      why: KMnO_{4} also adds both O’s to one face, so it gives the cis diol, like OsO_{4}.
+    - text: 1. O_{3} 2. (CH_{3})_{2}S
+      why: Ozone cuts the C=C completely. Cyclohexene becomes a six-carbon dialdehyde, not a diol.
+  steps:
+    - A trans diol needs the two OH’s added to **opposite** faces (anti).
+    - "OsO_{4} and KMnO_{4} are syn. Epoxide + back-side opening is anti."
+    - "So: **1. mCPBA 2. H_{3}O^{+}**."
+```

@@ -149,3 +149,42 @@ text 12.0 -1.2 "1-bromobut-2-ene (E and Z)" cap
 **(1-Bromopropyl)benzene**: Br on the CH<sub>2</sub> attached to the ring. That's the **benzylic** position, and the benzylic radical is resonance-stabilized by the ring, so it forms much faster than any other radical in the molecule. (The ring's own C–H's don't react.)
 
 </details>
+
+```quiz
+- q: How many monochlorination products (constitutional isomers) does 3-methylpentane give?
+  mol: |
+    alt: 3-Methylpentane in bond-line form, a five-carbon chain with a methyl on the middle carbon.
+    at a 0 0
+    from b a 30
+    from c b 330
+    from d c 30
+    from e d 330
+    from m c 270
+  choices:
+    - text: "3"
+      why: Don’t forget the methyl branch. Its three H’s are a kind of their own.
+    - text: "4"
+      ok: true
+      why: Right. The two end CH_{3}’s match, the two CH_{2}’s match, then the CH on C3 and the branch CH_{3}. That is 4 kinds.
+    - text: "5"
+      why: The molecule is symmetric. C1 and C5 are equivalent, and so are C2 and C4.
+    - text: "6"
+      why: Six would treat every carbon as different. The two halves of the chain are mirror copies.
+  steps:
+    - "Number of products = number of **different kinds of H**."
+    - "3-Methylpentane is symmetric about C3: C1 = C5, C2 = C4."
+    - "Kinds: C1/C5, C2/C4, C3, and the branch CH_{3} → **4**."
+- q: Which alkene gives only one constitutional isomer with NBS and light?
+  choices:
+    - text: but-1-ene
+      why: Its allylic radical has two different ends, so Br can bond at either. You get 3-bromobut-1-ene and 1-bromobut-2-ene.
+    - text: cyclohexene
+      ok: true
+      why: Right. Its allylic radical is symmetric, so Br at either end gives the same compound, 3-bromocyclohexene.
+    - text: pent-1-ene
+      why: Like but-1-ene, the two ends of its allylic radical differ. One product keeps the C=C at C1, the other moves it to C2.
+  steps:
+    - "NBS forms the allylic radical, and Br can bond at **either end** of it."
+    - "If the two ends are different, the C=C can move → two products."
+    - "In **cyclohexene** both ends are equivalent, so there’s only one product."
+```
