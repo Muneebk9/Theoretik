@@ -155,3 +155,29 @@ color fo fq
 origin 0 0
 text 9.0 -4.6 "N-nitrosamine" cap
 ```
+
+```quiz
+- q: Butan-2-amine is treated with excess CH_{3}I, then Ag_{2}O, H_{2}O and heat. What is the major alkene?
+  choices:
+    - text: but-2-ene
+      why: That is the Zaitsev (more substituted) alkene. The bulky N(CH_{3})_{3}^{+} leaving group makes it the minor product here.
+    - text: but-1-ene
+      ok: true
+      why: Right. Hofmann elimination favors the less substituted alkene; the base takes an H from the less crowded CH_{3}.
+    - text: butan-2-ol
+      why: Hydroxide acts as a base here, doing E2, not substitution.
+  steps:
+    - "Excess CH_{3}I → –N(CH_{3})_{3}^{+}; Ag_{2}O/heat → E2."
+    - "Bulky leaving group → **Hofmann** (less substituted) alkene: **but-1-ene**."
+- q: Diethylamine reacts with NaNO_{2} and HCl. What forms?
+  choices:
+    - text: a diazonium salt
+      why: Diazonium salts come from 1° amines. Diethylamine is 2°.
+    - text: an N-nitrosamine, (CH_{3}CH_{2})_{2}N–N=O
+      ok: true
+      why: Right. A 2° amine has only one N–H, so it stops at the N–N=O stage.
+    - text: no reaction
+      why: 2° amines do react with nitrous acid.
+  steps:
+    - "NaNO_{2}, HCl: 1° amine → diazonium salt; **2° amine → N-nitrosamine**."
+```

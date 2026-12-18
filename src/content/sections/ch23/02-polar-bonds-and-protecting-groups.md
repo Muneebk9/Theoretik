@@ -108,3 +108,34 @@ color dt dp
 origin 0 0
 text 9.4 -4.9 "Ph adds to the C=O as planned" cap
 ```
+
+```quiz
+- q: Which carbon–metal bond is the most polar?
+  choices:
+    - text: C–Cu
+      why: Cu (1.9) is fairly close to carbon (2.5), so the bond is not very polar.
+    - text: C–B
+      why: B (2.0) is close to carbon, so C–B is only slightly polar.
+    - text: C–Li
+      ok: true
+      why: Right. Li has the lowest electronegativity here (1.0), so the carbon is the most δ− and the most carbanion-like.
+    - text: C–Mg
+      why: Mg (1.2) is low, but Li is lower still.
+  steps:
+    - "Bigger electronegativity gap → more polar C–M bond."
+    - "Li 1.0 < Mg 1.2 < Cu 1.9 < B 2.0 (C = 2.5)."
+    - "Most polar: **C–Li**."
+- q: Why must the OH of 4-bromobutan-1-ol be protected (for example as an OTMS ether) before making a Grignard?
+  choices:
+    - text: The Grignard would pull the H off the OH, turning R–MgBr into R–H.
+      ok: true
+      why: Right. Grignards are strong bases, and an O–H is acidic enough to destroy them before they can add to anything.
+    - text: Mg would add to the C–O bond instead of the C–Br bond.
+      why: Mg inserts into C–X bonds. The real issue is the acidic O–H proton.
+    - text: The OH would be oxidized by the Grignard.
+      why: Grignards aren’t oxidants. They are strong bases and nucleophiles.
+  steps:
+    - "R–MgX is a strong base as well as a nucleophile."
+    - "Any O–H or N–H is deprotonated first → R–H, reagent lost."
+    - "Protect the OH (TMS), react, then deprotect."
+```

@@ -203,3 +203,30 @@ from fm f3 330
 mark f2 f3
 text 14.8 -1.6 "3-methylcyclohex-2-enone" cap
 ```
+
+```quiz
+- q: Which pair gives mainly one crossed aldol product with NaOH?
+  choices:
+    - text: acetaldehyde + propanal
+      why: Both have α-H’s, so each can be the enolate or the electrophile. You get a mixture of four products.
+    - text: acetone + benzaldehyde
+      ok: true
+      why: Right. Benzaldehyde has no α-H, so it can only be the electrophile, and acetone supplies the enolate.
+    - text: butanal + pentanal
+      why: Both have α-H’s, so you get a mixture.
+  steps:
+    - "Crossed aldol works cleanly when one partner has **no α-H** (Ph, H, t-butyl on the C=O)."
+    - "Benzaldehyde has none → **acetone + benzaldehyde**."
+- q: Acetaldehyde is treated with NaOH in water, without heat. What is the product?
+  choices:
+    - text: but-2-enal
+      why: Losing water to make the C=C (condensation) needs heat.
+    - text: 3-hydroxybutanal
+      ok: true
+      why: Right. One acetaldehyde enolate adds to another’s C=O, giving the β-hydroxy aldehyde.
+    - text: butane-1,3-diol
+      why: Nothing here reduces the aldehyde. The aldol keeps its CHO.
+  steps:
+    - "Aldol addition: enolate + second aldehyde → **β-hydroxy aldehyde**."
+    - "2 × CH_{3}CHO → CH_{3}CH(OH)CH_{2}CHO = **3-hydroxybutanal**."
+```

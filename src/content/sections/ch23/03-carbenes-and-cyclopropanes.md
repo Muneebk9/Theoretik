@@ -100,3 +100,30 @@ from pc2 pk 330 0.8 "Cl"
 color pc1 pc2
 text 12.0 -1.4 "7,7-dichlorobicyclo[4.1.0]heptane" cap
 ```
+
+```quiz
+- q: (*Z*)-But-2-ene reacts with CH_{2}I_{2} and Zn(Cu). What is the product?
+  choices:
+    - text: "*trans*-1,2-dimethylcyclopropane"
+      why: The Simmons–Smith reaction is stereospecific. A cis alkene can’t give a trans cyclopropane.
+    - text: "*cis*-1,2-dimethylcyclopropane"
+      ok: true
+      why: Right. The CH_{2} adds in one step, so the two CH_{3}’s keep their cis relationship.
+    - text: a 50:50 mix of cis and trans
+      why: Stereospecific means only one product, set by the alkene geometry.
+  steps:
+    - "Simmons–Smith adds CH_{2} across the C=C in one step → **stereospecific**."
+    - "cis alkene → **cis-1,2-dimethylcyclopropane**."
+- q: Cyclohexene is treated with CHCl_{3} and KOt-Bu. What forms?
+  choices:
+    - text: chlorocyclohexane
+      why: HCl isn’t being added. The base turns CHCl_{3} into dichlorocarbene.
+    - text: "*trans*-1,2-dichlorocyclohexane"
+      why: That comes from Cl_{2} adding across the C=C. Here a whole CCl_{2} unit adds.
+    - text: a cyclopropane fused to the ring, with two Cl on the new carbon
+      ok: true
+      why: Right. The base makes :CCl_{2}, which adds across the C=C in one step to give a dichlorocyclopropane.
+  steps:
+    - "HCCl_{3} + KOt-Bu → **:CCl_{2}** (dichlorocarbene)."
+    - "The carbene adds to the C=C → **cyclopropane** with CCl_{2} (7,7-dichlorobicyclo[4.1.0]heptane)."
+```

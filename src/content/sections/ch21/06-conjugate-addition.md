@@ -282,3 +282,30 @@ mechanism enamine-formation
 ```widget
 mechanism stork-enamine
 ```
+
+```quiz
+- q: Cyclohex-2-en-1-one reacts with 1. (CH_{3})_{2}CuLi, 2. H_{2}O, H^{+}. What is the product?
+  choices:
+    - text: 1-methylcyclohex-2-en-1-ol
+      why: That is 1,2-addition to the C=O, which a Grignard would do. Cuprates add to the β-carbon.
+    - text: 2-methylcyclohexan-1-one
+      why: C2 is the α-carbon. The cuprate adds to the β-carbon, C3.
+    - text: 3-methylcyclohexan-1-one
+      ok: true
+      why: Right. The cuprate adds CH_{3} to the β-carbon (1,4-addition), and the enolate is protonated.
+  steps:
+    - "R_{2}CuLi + α,β-unsaturated ketone → **conjugate (1,4) addition** at the β-carbon."
+    - "β-carbon = C3 → **3-methylcyclohexan-1-one**."
+- q: A Robinson annulation is which two reactions in a row?
+  choices:
+    - text: a Michael addition, then an aldol condensation
+      ok: true
+      why: Right. The Michael addition joins the pieces, then an intramolecular aldol condensation closes a six-membered ring.
+    - text: an aldol condensation, then a Michael addition
+      why: The order is the other way. The Michael addition has to happen first to bring the two carbonyls into one molecule.
+    - text: a Claisen condensation, then a Dieckmann cyclization
+      why: Those are ester reactions that give β-keto esters. The Robinson annulation gives a cyclic α,β-unsaturated ketone.
+  steps:
+    - "Step 1: **Michael addition** (enolate to an α,β-unsaturated ketone)."
+    - "Step 2: intramolecular **aldol condensation** → new six-membered ring with a C=C–C=O."
+```

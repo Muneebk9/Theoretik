@@ -169,3 +169,30 @@ text 9.4 -7.4 "triethylamine" cap
 | **IR** | **1° amine: two** N–H peaks at 3300–3500 cm<sup>−1</sup>. **2° amine: one** N–H peak in the same range. (3° amines have no N–H.) |
 | **<sup>1</sup>H NMR** | N–H proton: **0.5–5.0 ppm**. α-protons (on the carbon next to N): **≈2.7 ppm**. |
 | **<sup>13</sup>C NMR** | α-carbon (bonded to N): **≈44 ppm**. |
+
+```quiz
+- q: Which amine is the strongest base?
+  choices:
+    - text: aniline, C_{6}H_{5}NH_{2}
+      why: Its N lone pair is spread into the ring. The conjugate acid’s pKa is only about 4.5.
+    - text: ethylamine, CH_{3}CH_{2}NH_{2}
+      ok: true
+      why: Right. Its conjugate acid has pKa ≈ 11, far higher than aniline’s or pyridine’s, so it is the strongest base.
+    - text: pyridine
+      why: Pyridinium has pKa ≈ 5, so pyridine is a much weaker base than an alkyl amine.
+  steps:
+    - "Higher conjugate-acid pKa = stronger base."
+    - "EtNH_{3}^{+} ≈ 11; pyridinium ≈ 5; PhNH_{3}^{+} ≈ 4.5."
+    - "Strongest base: **ethylamine**."
+- q: An IR spectrum shows two N–H peaks between 3300 and 3500 cm^{−1}. What kind of amine is it?
+  choices:
+    - text: a 1° amine, R–NH_{2}
+      ok: true
+      why: Right. Two N–H bonds give two peaks.
+    - text: a 2° amine, R_{2}NH
+      why: A 2° amine has one N–H, so it shows one peak.
+    - text: a 3° amine, R_{3}N
+      why: A 3° amine has no N–H, so nothing shows up there.
+  steps:
+    - "1° amine: **two** N–H peaks. 2°: one. 3°: none."
+```

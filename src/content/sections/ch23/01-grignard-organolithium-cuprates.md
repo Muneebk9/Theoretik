@@ -255,3 +255,31 @@ mark f3
 origin 0 0
 text 9.0 -10.0 "ethylbenzene (new C–C bond)" cap
 ```
+
+```quiz
+- q: Lithium dimethylcuprate, (CH_{3})_{2}CuLi, reacts with 1-iodobutane. What is the product?
+  choices:
+    - text: pentane
+      ok: true
+      why: Right. The cuprate swaps the I for one CH_{3}, making a new C–C bond (Corey–House coupling).
+    - text: octane
+      why: That would join two butyl groups. The cuprate brings the CH_{3}.
+    - text: butane
+      why: Only protonation would give butane. The cuprate adds a carbon instead.
+  steps:
+    - "R_{2}CuLi + R_{1}–CH_{2}–X → R_{1}–CH_{2}–R."
+    - "Butyl + CH_{3} → **pentane**."
+- q: 2-Methyloxirane reacts with 1. CH_{3}MgBr, 2. H_{3}O^{+}. What is the product?
+  choices:
+    - text: 2-methylpropan-1-ol
+      why: That would mean CH_{3} attacked the more substituted carbon. Grignards hit the less hindered one.
+    - text: butan-1-ol
+      why: The OH stays on the carbon that held the CH_{3} of the epoxide, which is C2 of the product.
+    - text: butan-2-ol
+      ok: true
+      why: Right. CH_{3} adds to the CH_{2} of the epoxide, and the O ends up on the other carbon, CH_{3}CH(OH)CH_{2}CH_{3}.
+  steps:
+    - "Grignard + epoxide: R attacks the **less hindered** carbon (S_{N}2)."
+    - "CH_{3} → the CH_{2}; OH stays on the CH(CH_{3})."
+    - "Product: **butan-2-ol**."
+```

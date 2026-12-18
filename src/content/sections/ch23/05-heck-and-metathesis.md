@@ -153,3 +153,30 @@ bond f6=f7
 origin 0 0
 text 9.8 -7.7 "hepta-1,6-diene" cap
 ```
+
+```quiz
+- q: Bromobenzene reacts with methyl acrylate (CH_{2}=CHCO_{2}CH_{3}), Pd(OAc)_{2} and Et_{3}N. What forms?
+  choices:
+    - text: methyl 3-phenylpropanoate
+      why: The Heck reaction keeps the C=C. The phenyl replaces an alkene H.
+    - text: biphenyl
+      why: That would join two aryl groups. In a Heck reaction the aryl couples to the alkene.
+    - text: methyl 3-phenylprop-2-enoate, with the phenyl on the end alkene carbon
+      ok: true
+      why: Right. Heck replaces an alkene H (on the CH_{2} end) with the aryl group, and the C=C stays.
+  steps:
+    - "Heck: alkene + R_{1}–X, Pd, base → R_{1} replaces an H on the alkene."
+    - "Ph goes on the CH_{2} end → **Ph–CH=CH–CO_{2}CH_{3}**."
+- q: Octa-1,7-diene, CH_{2}=CH(CH_{2})_{4}CH=CH_{2}, is treated with a Ru metathesis catalyst. What forms?
+  choices:
+    - text: cyclohexene and ethylene
+      ok: true
+      why: Right. Ring-closing metathesis joins C2 and C7 with a C=C, closing a six-membered ring, and the two end CH_{2}’s leave as ethylene.
+    - text: cyclooctene
+      why: The two terminal CH_{2}’s leave as ethylene, so only 6 carbons end up in the ring.
+    - text: cyclohexane
+      why: Metathesis swaps alkene partners. The ring keeps a C=C.
+  steps:
+    - "Ring-closing metathesis: two C=C in one molecule → ring alkene + CH_{2}=CH_{2}."
+    - "C2 to C7 = 6 ring carbons → **cyclohexene** + ethylene."
+```
