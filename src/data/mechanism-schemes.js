@@ -230,6 +230,28 @@ from bm bn 30 0.85
 color bn blue
 tint blue b1-bn`,
 
+  'exhaustive-methylation': `alt: Pentan-2-amine with excess methyl iodide and potassium carbonate gives the trimethylammonium iodide: three methyl groups end up on the nitrogen.
+at a1 0 0
+from a2 a1 30
+from an a2 90 "NH2"
+from a3 a2 330
+from a4 a3 30
+from a5 a4 330
+color an blue
+arrow 4.3 0.1 7.3 0.1
+text 5.8 0.55 "CH_{3}I (excess)" num red
+text 5.8 -0.35 "K_{2}CO_{3}" num
+origin 7.9 0
+at b1 0 0
+from b2 b1 30
+from bn b2 90 "N(CH3)3"
+charge bn + 0
+from b3 b2 330
+from b4 b3 30
+from b5 b4 330
+color bn blue
+tint red b2-bn`,
+
   'hofmann-elimination': `alt: Pentan-2-amine with excess methyl iodide, then silver oxide, water and heat, gives pent-1-ene: the double bond forms toward the CH3 end, the less substituted side.
 at a1 0 0
 from a2 a1 30

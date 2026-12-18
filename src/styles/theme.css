@@ -70,6 +70,8 @@
   :root[data-theme="dark"] [fill="#8a6d00"]{fill:#e6c94f}
   :root[data-theme="dark"] [fill="#4f6d7a"]{fill:#a9c6d3}
   :root[data-theme="dark"] [fill="#13817f"]{fill:#5fd1cc}
+  :root[data-theme="dark"] [fill="#8e3b8a"]{fill:#e3a2df}
+  :root[data-theme="dark"] [fill="#7b2d5b"]{fill:#e9a0c8}
   :root[data-theme="dark"] [fill="#266696"]{fill:#7fb8e0}
   :root[data-theme="dark"] [fill="#55703a"]{fill:#a9cf86}
   :root[data-theme="dark"] [fill="#b8510b"]{fill:#ffab66}
@@ -81,6 +83,8 @@
   :root[data-theme="dark"] [stroke="#8a6d00"]{stroke:#e6c94f}
   :root[data-theme="dark"] [stroke="#4f6d7a"]{stroke:#a9c6d3}
   :root[data-theme="dark"] [stroke="#13817f"]{stroke:#5fd1cc}
+  :root[data-theme="dark"] [stroke="#8e3b8a"]{stroke:#e3a2df}
+  :root[data-theme="dark"] [stroke="#7b2d5b"]{stroke:#e9a0c8}
   :root[data-theme="dark"] [stroke="#266696"]{stroke:#7fb8e0}
   :root[data-theme="dark"] [stroke="#55703a"]{stroke:#a9cf86}
   :root[data-theme="dark"] [stroke="#b8510b"]{stroke:#ffab66}

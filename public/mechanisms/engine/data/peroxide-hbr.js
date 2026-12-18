@@ -6,6 +6,8 @@
    - Propagation 1: Br• adds to the CH2 end of the C=C, so the radical lands on the more substituted carbon (3°).
      One fishhook from Br•, one π electron toward the new C–Br bond, the other π electron stays on the other carbon.
    - Propagation 2: the 3° radical takes H from a new H–Br, giving the product and a new Br• (the chain).
+   - Termination (Dec 18, added after a LibreTexts check): this chain's new Br• meets a Br• from another chain (Bc,
+     shown only here) and they pair up into Br2. R• + Br• and R• + R• are named in the text.
    - Only HBr works: with HCl and HI one propagation step is too uphill, so the chain doesn't run (MONEY, Dec 11).
    - R in ROOR is drawn as "R" (a CH3 in the 3D model). Alkene flat in the page; view pitch -40 like the HBr page.
      Br• comes in from the front (wedge); the H is delivered from the back (dash). */
@@ -39,6 +41,7 @@ var park={Hb:G.add(Hb5,[0.7,0,0.05]),Bb:G.add(Bb5,[0.7,0,0.05])};
 var INI0={O1:O1,O2:O2,R1:R1,R2:R2};
 function st(sk,extra){var s=cl(sk);for(var k in extra)s[k]=extra[k];
   if(s.Ba===undefined)s.Ba=Ba0;
+  if(s.Bc===undefined)s.Bc=[3.55,0.3,-2.15];
   var others=[s.Cb,s.Ba,s.Hb];
   far(s.Ca,s.M1,others.concat([s.M2])).forEach(function(p,j){s['a'+j]=p;});
   far(s.Ca,s.M2,others.concat([s.M1])).forEach(function(p,j){s['b'+j]=p;});
@@ -51,16 +54,18 @@ var S4=st(ALK,Object.assign({Ha:Ha3,Ba:G.add(ALK.Cb,[0.55,0.2,1.7]),O1:O1b,R1:R1
 var S5=st(RAD,{Ha:Ha3,O1:O1b,R1:R1b,O2:O2b,R2:R2b,Hb:Hb5,Bb:Bb5});
 var S6=st(RAD,{Ha:Ha3,O1:O1b,R1:R1b,O2:O2b,R2:R2b,Hb:Hb6,Bb:Bb6});
 var S7=st(PRD,{Ha:Ha3,O1:O1b,R1:R1b,O2:O2b,R2:R2b,Hb:[0,0,-1.45],Bb:[2.0,0.2,-2.7]});
-S5.Ba=RAD.Ba; S6.Ba=RAD.Ba; S7.Ba=PRD.Ba;
+var S8=st(PRD,{Ha:Ha3,O1:O1b,R1:R1b,O2:O2b,R2:R2b,Hb:[0,0,-1.45],Bb:[2.05,0.3,-2.15],Bc:[3.5,0.3,-2.15]});
+var S9=st(PRD,{Ha:Ha3,O1:O1b,R1:R1b,O2:O2b,R2:R2b,Hb:[0,0,-1.45],Bb:[2.1,0.3,-2.15],Bc:[3.4,0.3,-2.15]});
+S5.Ba=RAD.Ba; S6.Ba=RAD.Ba; S7.Ba=PRD.Ba; S8.Ba=PRD.Ba; S9.Ba=PRD.Ba;
 
 var atoms={Ca:{el:'C',label:''},Cb:{el:'C',label:''},M1:{el:'C',label:''},M2:{el:'C',label:''},
-  h1:{el:'H',skel:false},h2:{el:'H',skel:false},Ha:{el:'H'},Ba:{el:'Br'},Hb:{el:'H'},Bb:{el:'Br'},
+  h1:{el:'H',skel:false},h2:{el:'H',skel:false},Ha:{el:'H'},Ba:{el:'Br'},Hb:{el:'H'},Bb:{el:'Br'},Bc:{el:'Br'},
   O1:{el:'O'},O2:{el:'O'},R1:{el:'C',label:'R'},R2:{el:'C',label:'R'}};
 ['a0','a1','a2','b0','b1','b2','r10','r11','r12','r20','r21','r22'].forEach(function(h){atoms[h]={el:'H',skel:false};});
-function bonds(o){ /* o: {OO, HaBa, OHa, CC, CBr, HbBb, CHb} */
+function bonds(o){ /* o: {OO, HaBa, OHa, CC, CBr, HbBb, CHb, BbBc} */
   var b=[['O1','O2',o.OO],['O1','R1',1],['O2','R2',1],['Ba','Ha',o.HaBa],['Ha','O2',o.OHa],
          ['Ca','Cb',o.CC],['Ca','M1',1,{stereo:1}],['Ca','M2',1,{stereo:1}],['Cb','h1',1],['Cb','h2',1],['Cb','Ba',o.CBr,{stereo:1}],
-         ['Bb','Hb',o.HbBb],['Ca','Hb',o.CHb,{stereo:1}]];
+         ['Bb','Hb',o.HbBb],['Ca','Hb',o.CHb,{stereo:1}],['Bb','Bc',o.BbBc||0]];
   ['a0','a1','a2'].forEach(function(h){b.push(['M1',h,1]);});['b0','b1','b2'].forEach(function(h){b.push(['M2',h,1]);});
   ['r10','r11','r12'].forEach(function(h){b.push(['R1',h,1]);});['r20','r21','r22'].forEach(function(h){b.push(['R2',h,1]);});
   return b;}
@@ -100,7 +105,13 @@ window.MECHANISM={
              {from:'bond:Bb-Hb',to:'atom:Hb',fish:FH,bend:-1,h:.6,title:'Fishhook 2: one H–Br electron completes the C–H bond',ok:'Right: one H–Br electron goes into the new C–H bond.'},
              {from:'bond:Bb-Hb',to:'atom:Bb',fish:FH,bend:1,h:.6,title:'Fishhook 3: the other H–Br electron stays on bromine',ok:'Right: bromine keeps one electron: a new Br• for the chain.'}]},
     {pos:S7,bonds:bonds({OO:0,HaBa:0,OHa:1,CC:1,CBr:1,HbBb:0,CHb:1}),hide:RO1.concat(RO2,['Ha']),lp:{Ba:3,Bb:3},rad:{Bb:1},glow:['Bb'],
-     names:[{text:'1-bromo-2-methylpropane',x:290},{text:'new Br•',x:560}]}
+     names:[{text:'1-bromo-2-methylpropane',x:290},{text:'new Br•',x:560}]},
+    {pos:S8,bonds:bonds({OO:0,HaBa:0,OHa:1,CC:1,CBr:1,HbBb:0,CHb:1}),hide:RO1.concat(RO2,['Ha']),lp:{Ba:3,Bb:3,Bc:3},rad:{Bb:1,Bc:1},glow:['Bb','Bc'],
+     names:[{text:'termination: two radicals meet',x:420}],
+     arrows:[{from:'rad:Bb',to:'atom:Bc',fish:FH,bend:1,h:.6,title:'Fishhook 1: one unpaired electron heads toward the other bromine',ok:'Right: each radical gives one electron to the new bond.'},
+             {from:'rad:Bc',to:'atom:Bb',fish:FH,bend:-1,h:.6,title:'Fishhook 2: the other unpaired electron heads back to meet it',ok:'Right: two radicals pair up and the chain stops.'}]},
+    {pos:S9,bonds:bonds({OO:0,HaBa:0,OHa:1,CC:1,CBr:1,HbBb:0,CHb:1,BbBc:1}),hide:RO1.concat(RO2,['Ha']),lp:{Ba:3,Bb:3,Bc:3},glow:['Bb','Bc'],
+     names:[{text:'1-bromo-2-methylpropane',x:290},{text:'Br'+sub2+' (chain ends)',x:580}]}
   ],
   steps:[
     {t:'Reactants',b:'<p>The same <b>2-methylpropene</b> and <b>HBr</b> as the Markovnikov page, but now with a <b>peroxide</b> (ROOR) and heat or light.</p><p>Radical arrows are <b>fishhooks</b>: each one moves <b>one electron</b>.</p>'},
@@ -110,9 +121,11 @@ window.MECHANISM={
     {t:'Propagation 1: Br• adds',b:'<p>Br• adds to the <b>CH<sub>2</sub> end</b> of the C=C. One π electron joins Br’s electron in the new C–Br bond; the other stays on the other carbon.</p><p>That leaves the radical on the <b>more substituted</b> carbon: <b>3°</b>, the most stable radical. Adding to the other end would give a 1° radical.</p>'},
     {t:'3° radical',b:'<p>The radical carbon is flat (sp<sup>2</sup>) with its unpaired electron in a p orbital. Bromine is already on the <b>less substituted</b> carbon.</p><p>A new H–Br comes in.</p>'},
     {t:'Propagation 2: take an H',b:'<p>The carbon radical takes the <b>H</b> of H–Br: one fishhook from carbon, two from the H–Br bond. C–H forms and a <b>new Br•</b> is released.</p><p>The H can come from either face of the flat radical, so a new stereocenter would come out <b>racemic</b>.</p>'},
-    {t:'Product and the chain',b:'<p><b>1-Bromo-2-methylpropane</b>: Br on the <b>less substituted</b> carbon (anti-Markovnikov). Without the peroxide the same reactants give 2-bromo-2-methylpropane.</p><p>The new <b>Br•</b> goes back to propagation 1.</p><p class="note"><b>Only HBr</b> does this. With HCl or HI one of the propagation steps is too uphill, so the chain doesn’t keep going and those additions stay Markovnikov.</p>'}
+    {t:'Product and the chain',b:'<p><b>1-Bromo-2-methylpropane</b>: Br on the <b>less substituted</b> carbon (anti-Markovnikov). Without the peroxide the same reactants give 2-bromo-2-methylpropane.</p><p>The new <b>Br•</b> goes back to propagation 1.</p><p class="note"><b>Only HBr</b> does this. With HCl or HI one of the propagation steps is too uphill, so the chain doesn’t keep going and those additions stay Markovnikov.</p>'},
+    {t:'Termination',b:'<p>Sometimes two radicals meet, here this chain’s Br• and one from another chain. Each gives <b>one electron</b> (two fishhooks) and they pair up, so the chain stops.</p><p>Other terminations: R• + Br• and R• + R•. They are rare because radicals are so dilute.</p>'},
+    {t:'Chain over',b:'<p>Br<sub>2</sub> forms and this chain is done. A little peroxide keeps starting new chains, so the reaction keeps going.</p>'}
   ],
-  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:2,E:.9,label:'RO•',small:true},{t:2.5,E:1.0,ts:true},{t:3,E:.7,label:'Br•',small:true},{t:4,E:.7},{t:4.5,E:.85,ts:true,label:'TS ‡'},{t:5,E:.4,label:'R•',small:true},{t:6,E:.4},{t:6.5,E:.55,ts:true},{t:7,E:.1,label:'product',below:true}],
+  energy:{points:[{t:0,E:0,label:'reactants',below:true},{t:1,E:0},{t:2,E:.9,label:'RO•',small:true},{t:2.5,E:1.0,ts:true},{t:3,E:.7,label:'Br•',small:true},{t:4,E:.7},{t:4.5,E:.85,ts:true,label:'TS ‡'},{t:5,E:.4,label:'R•',small:true},{t:6,E:.4},{t:6.5,E:.55,ts:true},{t:7,E:.1,label:'product',small:true},{t:8,E:.1},{t:9,E:-.4,label:'chain ends',below:true}],
     note:'',foot:'Initiation costs energy once; both chain steps run downhill.'},
   practice:{mistakes:{
     1:{'bond:O1-R1>*':'Break the weak O–O bond, not a C–O bond.','bond:O2-R2>*':'Break the weak O–O bond, not a C–O bond.',
@@ -127,6 +140,9 @@ window.MECHANISM={
        'bond:Ca-Cb>atom:Ba':'Aim at the carbon that bonds to bromine (the CH₂ end).'},
     6:{'rad:Ca>atom:Bb':'The carbon radical takes the H of H–Br, not the bromine.',
        'lp:Ba>*':'The bromine already on the chain doesn’t react again.',
-       'bond:Bb-Hb>atom:Ca':'Aim the fishhook at the H: the new C–H bond forms at the hydrogen.'}}}
+       'bond:Bb-Hb>atom:Ca':'Aim the fishhook at the H: the new C–H bond forms at the hydrogen.'},
+    8:{'lp:Bb>*':'Use the unpaired electrons: each radical gives one electron to the new bond.',
+       'lp:Bc>*':'Use the unpaired electrons: each radical gives one electron to the new bond.'}}}
 };
+window.MECHANISM.states.forEach(function(st,i){if(i<8)st.hide=(st.hide||[]).concat(['Bc']);});
 })();

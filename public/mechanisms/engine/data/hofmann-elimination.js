@@ -2,7 +2,7 @@
    Added Dec 17 (source check: Ch 22 section 04 teaches it with pentan-2-amine, no player yet).
    Chemistry notes
    - Before this: excess CH3I puts three methyls on N (exhaustive methylation), and Ag2O/H2O swaps I− for HO−
-     (text only). The player starts from the trimethylammonium ion + hydroxide.
+     (own player since Dec 18: exhaustive-methylation). This player starts from the trimethylammonium ion + hydroxide.
    - E2, one step, three arrows. The β-H is anti-periplanar to the C–N+ bond: H on a wedge, N(CH3)3 on a dash
      (same geometry and view as the E2 player).
    - Hydroxide takes an H from C1 (the CH3 end), not from C3: the bulky N(CH3)3+ group makes the less hindered H easier
@@ -70,7 +70,7 @@ window.MECHANISM={
      names:[{text:'pent-1-ene (Hofmann, major)',x:290},{text:'water',x:500},{text:chem3('N(CH_3)_3'),x:650}]}
   ],
   steps:[
-    {t:'Reactants',b:'<p>Pentan-2-amine was first treated with <b>excess CH<sub>3</sub>I</b>, which puts three methyls on N, then with <b>Ag<sub>2</sub>O, H<sub>2</sub>O</b>, which swaps iodide for hydroxide.</p><p>Now –N(CH<sub>3</sub>)<sub>3</sub><sup>+</sup> is a decent leaving group (it leaves as neutral trimethylamine), and HO<sup>−</sup> is the base. Heat drives the E2.</p>'},
+    {t:'Reactants',b:'<p>Pentan-2-amine was first treated with <b>excess CH<sub>3</sub>I</b>, which puts three methyls on N, then with <b>Ag<sub>2</sub>O, H<sub>2</sub>O</b>, which swaps iodide for hydroxide. Those steps have their own player, “Exhaustive methylation”.</p><p>Now –N(CH<sub>3</sub>)<sub>3</sub><sup>+</sup> is a decent leaving group (it leaves as neutral trimethylamine), and HO<sup>−</sup> is the base. Heat drives the E2.</p>'},
     {t:'Push the arrows',b:'<p>One step, three arrows, just like E2: <b>Arrow 1:</b> hydroxide takes a β-H. <b>Arrow 2:</b> the C–H electrons make the π bond. <b>Arrow 3:</b> the C–N bond breaks.</p><p>The H (wedge) and N(CH<sub>3</sub>)<sub>3</sub><sup>+</sup> (dash) are <b>anti-periplanar</b>.</p>'},
     {t:'Transition state',b:'<p>All bonds change at once. The big N(CH<sub>3</sub>)<sub>3</sub><sup>+</sup> group crowds the CH<sub>2</sub> side (C3), so the base reaches the H’s on the CH<sub>3</sub> end (C1) much more easily.</p>'},
     {t:'Products',b:'<p><b>Pent-1-ene</b>, the <b>less substituted</b> alkene (Hofmann product), is the major product. Pent-2-ene (Zaitsev) is minor.</p><p class="note">Opposite of most E2 reactions with small bases. Bulky bases (like <i>t</i>-BuO<sup>−</sup>) also favor the Hofmann product.</p>'}
