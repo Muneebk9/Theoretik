@@ -162,3 +162,30 @@ from kQe2 kQe1 330
 mark k1 k2
 text 12.6 -1.8 "a cyclic β-keto ester" cap
 ```
+
+```quiz
+- q: Ethyl acetate is treated with 1. NaOEt, 2. H_{2}O, H^{+}. What is the product?
+  choices:
+    - text: ethyl 3-hydroxybutanoate
+      why: The ethoxide leaves from the added ester, so the C=O stays. Claisen gives a β-keto ester, not a β-hydroxy one.
+    - text: acetone
+      why: The ester group stays in the product. Losing CO_{2} would need H_{3}O^{+} and heat after hydrolysis.
+    - text: ethyl acetoacetate (ethyl 3-oxobutanoate)
+      ok: true
+      why: Right. One ester’s enolate adds to another’s C=O and ethoxide leaves, giving a β-keto ester.
+  steps:
+    - "Claisen condensation: 2 esters → **β-keto ester** + ROH."
+    - "2 × CH_{3}CO_{2}Et → CH_{3}COCH_{2}CO_{2}Et = **ethyl acetoacetate**."
+- q: Why is NaOEt used for the Claisen of an ethyl ester instead of NaOH?
+  choices:
+    - text: NaOH would hydrolyze (saponify) the ester.
+      ok: true
+      why: Right. Hydroxide attacks the ester and turns it into a carboxylate. Ethoxide matches the OEt, so swapping it changes nothing.
+    - text: NaOH is too weak to remove an α-H.
+      why: Hydroxide is used for aldols. The problem here is that it destroys the ester.
+    - text: NaOEt makes the reaction irreversible by itself.
+      why: The choice of NaOEt is about not hydrolyzing or transesterifying the ester.
+  steps:
+    - "Hydroxide + ester → saponification."
+    - "Use the **alkoxide that matches the ester** (NaOEt for ethyl esters)."
+```

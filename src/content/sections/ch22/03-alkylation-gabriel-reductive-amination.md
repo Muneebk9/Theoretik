@@ -157,3 +157,30 @@ text 12.2 -1.6 "N-methylcyclohexanamine" cap
 ```widget
 mechanism reductive-amination
 ```
+
+```quiz
+- q: Why use the Gabriel synthesis to make butan-1-amine instead of NH_{3} + 1-bromobutane?
+  choices:
+    - text: NH_{3} can’t do S_{N}2 on a 1° bromide.
+      why: It can. The problem is what happens after the first substitution.
+    - text: The amine formed keeps reacting, giving a mixture of 1°, 2°, 3° amines and ammonium salt.
+      ok: true
+      why: Right. The N-alkylphthalimide has no N–H left, so the Gabriel route stops after one alkylation.
+    - text: The Gabriel synthesis works on 3° halides, and NH_{3} doesn’t.
+      why: Gabriel is S_{N}2 too, so it only works on methyl and 1° halides.
+  steps:
+    - "NH_{3} + R–X → RNH_{2}, which is still a nucleophile → over-alkylation."
+    - "Phthalimide alkylates **once**, then hydrazine releases a clean **1° amine**."
+- q: Cyclohexanone is treated with CH_{3}NH_{2} and acid, then NaBH_{3}CN. What is the product?
+  choices:
+    - text: cyclohexanol
+      why: NaBH_{3}CN is too weak to reduce the ketone quickly. It reduces the iminium ion instead.
+    - text: N,N-dimethylcyclohexanamine
+      why: Only one methyl comes in, from methylamine. A 1° amine gives a 2° amine product.
+    - text: N-methylcyclohexanamine
+      ok: true
+      why: Right. Methylamine and the ketone form an iminium ion, and NaBH_{3}CN adds H to its carbon.
+  steps:
+    - "Reductive amination: C=O + amine → iminium ion → NaBH_{3}CN adds H^{−}."
+    - "RNH_{2} → 2° amine: **N-methylcyclohexanamine**."
+```

@@ -162,3 +162,30 @@ from tm t6 150
 mark t6
 text 9.8 -1.8 "thermodynamic enolate (more substituted C=C)" start
 ```
+
+```quiz
+- q: 2-Methylcyclohexanone is treated with LDA at −78 °C. Which α-H is removed?
+  choices:
+    - text: the H on C2, the carbon that holds the CH_{3}
+      why: That gives the more substituted (thermodynamic) enolate, favored with NaH at 25 °C.
+    - text: an H on C6, the CH_{2} on the other side of the C=O
+      ok: true
+      why: Right. LDA is bulky and fast at low temperature, so it takes the less hindered H, giving the kinetic enolate.
+    - text: an H of the CH_{3} group
+      why: The CH_{3} is on the β-carbon, not the α-carbon, so its H’s aren’t acidic.
+  steps:
+    - "Strong, bulky base + low temperature → **kinetic enolate**."
+    - "Kinetic = the **less substituted** α-carbon: C6."
+- q: How are a ketone and its enol related?
+  choices:
+    - text: They are resonance forms of one molecule.
+      why: Resonance forms move only electrons. Here an H atom moves too, so they are different molecules.
+    - text: They are enantiomers.
+      why: Enantiomers have the same connectivity. A ketone and its enol are connected differently.
+    - text: They are tautomers, in equilibrium with each other.
+      ok: true
+      why: Right. They differ in where a double bond and an H sit, and acid or base speeds up the switch.
+  steps:
+    - "Keto ⇌ enol: an H moves from the α-C to O, and the C=O becomes C=C."
+    - "Constitutional isomers in equilibrium like this are **tautomers**."
+```

@@ -118,3 +118,30 @@ color h3
 origin 0 0
 text 9.8 -12.6 "N,N-dimethylpropan-1-amine" cap
 ```
+
+```quiz
+- q: Benzonitrile, C_{6}H_{5}C≡N, is treated with 1. LiAlH_{4}, 2. H_{2}O, H^{+}. What is the product?
+  choices:
+    - text: aniline, C_{6}H_{5}NH_{2}
+      why: The nitrile carbon isn’t lost. It stays and becomes a CH_{2}.
+    - text: benzamide, C_{6}H_{5}CONH_{2}
+      why: That is partial hydrolysis with water and acid. LiAlH_{4} reduces instead.
+    - text: benzylamine, C_{6}H_{5}CH_{2}NH_{2}
+      ok: true
+      why: Right. LiAlH_{4} reduces C≡N to CH_{2}–NH_{2}, keeping every carbon.
+  steps:
+    - "Nitrile + LiAlH_{4} → R–**CH_{2}**–NH_{2}."
+    - "Product: **benzylamine**."
+- q: Which reagents reduce nitrobenzene to aniline?
+  choices:
+    - text: NaNO_{2}, HCl
+      why: Nitrous acid reacts with an amine that is already there, turning it into a diazonium salt. It doesn’t reduce NO_{2}.
+    - text: 1. Fe, HCl 2. H_{2}O, NaOH
+      ok: true
+      why: Right. The metal and acid reduce NO_{2} to NH_{3}^{+}, and the base frees the amine.
+    - text: HNO_{3}, H_{2}SO_{4}
+      why: That nitrates a ring. It adds an NO_{2} group instead of reducing one.
+  steps:
+    - "NO_{2} → NH_{2}: H_{2}, Pd/C, or Fe (or Sn) + HCl, then base."
+    - "Answer: **1. Fe, HCl 2. H_{2}O, NaOH**."
+```

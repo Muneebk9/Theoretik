@@ -214,3 +214,30 @@ from cb4 cb3 330 0.85
 mark cb1
 text 12.6 -1.4 "butylbenzene (alkyl R works)" cap
 ```
+
+```quiz
+- q: What is the order of the three steps in a palladium cross-coupling cycle?
+  choices:
+    - text: transmetallation, oxidative addition, reductive elimination
+      why: Pd(0) has to insert into the R_{1}–X bond first, before the R group can transfer to it.
+    - text: oxidative addition, reductive elimination, transmetallation
+      why: Both groups must be on Pd before they can join, so transmetallation comes before reductive elimination.
+    - text: oxidative addition, transmetallation, reductive elimination
+      ok: true
+      why: Right. Pd(0) inserts into R_{1}–X, R moves over from R–M, then R–R_{1} leaves and Pd(0) is back.
+  steps:
+    - "1. **Oxidative addition**: Pd(0) → Pd(II) in R_{1}–Pd–X."
+    - "2. **Transmetallation**: R moves from R–M to Pd."
+    - "3. **Reductive elimination**: R–R_{1} leaves, Pd(II) → Pd(0)."
+- q: Which organometallic partner is used in a Suzuki reaction?
+  choices:
+    - text: an organoboron compound, such as R–B(OH)_{2}
+      ok: true
+      why: Right. Suzuki couplings use boronic acids or boronate esters, with a base.
+    - text: an organostannane, R–SnBu_{3}
+      why: Tin reagents are for the Stille reaction.
+    - text: an organozinc, R–ZnX
+      why: Zinc reagents are for the Negishi reaction.
+  steps:
+    - "Stille: Sn. **Suzuki: B** (needs base). Negishi: Zn."
+```

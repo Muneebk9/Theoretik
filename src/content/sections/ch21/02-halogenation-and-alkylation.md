@@ -199,3 +199,31 @@ text 11.8 -1.9 "thermodynamic product" start
 ```widget
 mechanism lda-alkylation
 ```
+
+```quiz
+- q: Acetophenone, C_{6}H_{5}COCH_{3}, is treated with 1. excess I_{2}, NaOH, 2. H_{2}O, H^{+}. What forms?
+  choices:
+    - text: benzoic acid and iodoform (CHI_{3})
+      ok: true
+      why: Right. It is a methyl ketone, so the haloform reaction turns the CH_{3} into CI_{3}, which leaves as CHI_{3}.
+    - text: 2-iodo-1-phenylethan-1-one only
+      why: Under basic conditions halogenation doesn’t stop at one. Each I makes the next α-H more acidic.
+    - text: no reaction
+      why: Methyl ketones are exactly what the haloform reaction needs.
+  steps:
+    - "Methyl ketone + excess X_{2}, NaOH → **haloform reaction**."
+    - "CH_{3} → CI_{3}, which leaves; acid workup gives the COOH."
+    - "Products: **benzoic acid + CHI_{3}**."
+- q: Butan-2-one reacts with Br_{2} in acetic acid. What is the main product?
+  choices:
+    - text: 1-bromobutan-2-one
+      why: Under acid, Br goes to the more substituted α-carbon, the CH_{2}, not the CH_{3}.
+    - text: 3-bromobutan-2-one
+      ok: true
+      why: Right. The more substituted enol forms, so one Br goes on C3.
+    - text: 1,1,1-tribromobutan-2-one
+      why: Multiple halogens on one carbon happen under basic conditions. Acid stops at one.
+  steps:
+    - "Acidic conditions → **one** halogen, on the **more substituted** α-carbon."
+    - "Product: **3-bromobutan-2-one**."
+```

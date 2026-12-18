@@ -151,3 +151,32 @@ mechanism decarboxylation
 ```
 
 - **Tip:** to plan one, find the **α-carbon** of the target acid or methyl ketone. Each group on it (other than H) is an **R–X** you add.
+
+```quiz
+- q: Diethyl malonate is treated with 1. NaOEt, 2. CH_{3}CH_{2}Br, 3. H_{3}O^{+}, heat. What is the product?
+  choices:
+    - text: propanoic acid
+      why: The ethyl adds 2 carbons to the CH_{2}, and one carboxyl carbon stays. That makes 4 carbons, not 3.
+    - text: pentanoic acid
+      why: Count again. One of the two carboxyl carbons leaves as CO_{2}.
+    - text: butanoic acid
+      ok: true
+      why: Right. The α-carbon keeps the ethyl and one COOH; the other COOH leaves as CO_{2}. CH_{3}CH_{2}CH_{2}COOH.
+  steps:
+    - "Alkylate: CH_{2}(CO_{2}Et)_{2} → EtCH(CO_{2}Et)_{2}."
+    - "H_{3}O^{+}, heat: hydrolyze both esters, lose one CO_{2}."
+    - "EtCH_{2}COOH = **butanoic acid**."
+- q: Ethyl acetoacetate is treated with 1. NaOEt, 2. CH_{3}I, 3. H_{3}O^{+}, heat. What is the product?
+  choices:
+    - text: butan-2-one
+      ok: true
+      why: Right. The CH_{3} goes on the α-carbon, then the ester is hydrolyzed and CO_{2} is lost, leaving CH_{3}COCH_{2}CH_{3}.
+    - text: acetone
+      why: That would be the product without the alkylation step. The CH_{3}I adds a carbon.
+    - text: pentan-2-one
+      why: Count again. The ester carbon leaves as CO_{2}, so only the acetyl part and the new CH_{3} remain on the α-carbon.
+  steps:
+    - "Acetoacetic ester synthesis → a **methyl ketone**."
+    - "The α-carbon gets the CH_{3}; the CO_{2}Et leaves as CO_{2}."
+    - "CH_{3}CO–CH_{2}CH_{3} = **butan-2-one**."
+```
