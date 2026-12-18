@@ -149,3 +149,31 @@ mark z2 z3
 origin 0 0
 text 9.4 -5.0 "Z alkene: the ylide group is an EDG" cap
 ```
+
+```quiz
+- q: Cyclohexanone reacts with Ph_{3}P=CH_{2}. What is the organic product (besides Ph_{3}P=O)?
+  choices:
+    - text: 1-methylcyclohexene
+      why: The Wittig reaction puts the new C=C exactly where the C=O was, outside the ring here.
+    - text: methylenecyclohexane
+      ok: true
+      why: Right. The O of the C=O is swapped for the CH_{2} of the ylide, so you get a ring carbon double-bonded to CH_{2}.
+    - text: 1-methylcyclohexan-1-ol
+      why: That is the Grignard (CH_{3}MgBr) product. An ylide replaces the O instead of adding to the C=O.
+  steps:
+    - "Wittig: C=O → C=C. The ylide carbon takes the O’s place."
+    - "Product: **methylenecyclohexane** + Ph_{3}P=O."
+- q: How do you make the ylide Ph_{3}P=CHCH_{3}?
+  choices:
+    - text: 1. Ph_{3}P, CH_{3}Br 2. n-BuLi
+      why: That gives Ph_{3}P=CH_{2}. You need two carbons on the ylide carbon.
+    - text: 1. Ph_{3}P, CH_{3}CH_{2}Br 2. H_{2}O
+      why: Water isn’t nearly strong enough to remove the H next to the P. Use a strong base like n-BuLi.
+    - text: 1. Ph_{3}P, CH_{3}CH_{2}Br 2. n-BuLi
+      ok: true
+      why: Right. S_{N}2 makes the ethyl phosphonium salt, and n-BuLi removes an H from the carbon on P.
+  steps:
+    - "Ph_{3}P + R–X (1° or methyl) by S_{N}2 → phosphonium salt."
+    - "Strong base (n-BuLi) removes the H on the carbon next to P → ylide."
+    - "Ethyl bromide gives **Ph_{3}P=CHCH_{3}**."
+```

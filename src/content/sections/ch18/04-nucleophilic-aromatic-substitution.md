@@ -126,3 +126,31 @@ text 12.6 -2.6 "3-methylaniline" start
 ```widget
 mechanism benzyne
 ```
+
+```quiz
+- q: Which compound reacts with NaOCH_{3} by S_{N}Ar?
+  choices:
+    - text: chlorobenzene
+      why: With no EWG on the ring, nothing stabilizes the negative Meisenheimer complex.
+    - text: 1-chloro-3-nitrobenzene
+      why: The NO_{2} is meta to the Cl, so it can’t take the negative charge by resonance.
+    - text: 1-chloro-4-nitrobenzene
+      ok: true
+      why: Right. The NO_{2} is para to the leaving group, so it stabilizes the Meisenheimer complex.
+  steps:
+    - "S_{N}Ar needs a strong EWG **ortho or para** to the leaving group."
+    - "Only **1-chloro-4-nitrobenzene** has that."
+- q: 4-Chlorotoluene is heated with NaNH_{2} in NH_{3}. What forms?
+  choices:
+    - text: only 4-methylaniline (p-toluidine)
+      why: The reaction goes through benzyne, and NH_{2}^{−} can add to either end of it.
+    - text: a mixture of 3- and 4-methylaniline
+      ok: true
+      why: Right. Elimination gives a benzyne between C3 and C4, and the amide adds at either carbon.
+    - text: no reaction, since there is no EWG on the ring
+      why: Without an EWG, S_{N}Ar can’t happen, but a very strong base takes the benzyne route instead.
+  steps:
+    - "No EWG + very strong base (NaNH_{2}) → elimination–addition through **benzyne**."
+    - "Benzyne forms between the Cl carbon (C4) and its neighbor (C3)."
+    - "NH_{2}^{−} adds to either end → **3- and 4-methylaniline**."
+```

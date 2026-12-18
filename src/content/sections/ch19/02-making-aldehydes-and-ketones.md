@@ -213,3 +213,31 @@ color qo
 origin 0 0
 text 12.1 -1.0 "propanal" cap
 ```
+
+```quiz
+- q: Which reagents turn methyl butanoate into butanal?
+  choices:
+    - text: 1. LiAlH_{4} 2. H_{2}O
+      why: LiAlH_{4} reduces the ester all the way to the 1° alcohol, butan-1-ol.
+    - text: NaBH_{4}, CH_{3}OH
+      why: NaBH_{4} doesn’t reduce esters.
+    - text: 1. DIBAL 2. H_{2}O, H^{+}
+      ok: true
+      why: Right. DIBAL is a partial reducer that stops an ester at the aldehyde.
+  steps:
+    - "Ester → aldehyde needs a partial reduction."
+    - "Use **1. DIBAL 2. H_{2}O, H^{+}**."
+- q: 2-Methylpent-2-ene, (CH_{3})_{2}C=CHCH_{2}CH_{3}, is treated with 1. O_{3}, 2. (CH_{3})_{2}S. What forms?
+  choices:
+    - text: acetone and propanal
+      ok: true
+      why: Right. The carbon with two CH_{3}’s becomes acetone; the carbon with an H and an ethyl becomes propanal.
+    - text: acetone and propanoic acid
+      why: An acid forms only with an oxidative workup (H_{2}O_{2}). DMS keeps the aldehyde.
+    - text: butanone and acetaldehyde
+      why: Cut exactly at the C=C. The left carbon has two CH_{3}’s, so it gives acetone, not butanone.
+  steps:
+    - "Cut the C=C; each carbon becomes a C=O."
+    - "(CH_{3})_{2}C= → acetone. =CHCH_{2}CH_{3} → propanal."
+    - "**Acetone + propanal**."
+```

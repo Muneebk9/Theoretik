@@ -139,3 +139,34 @@ text 4.4 -1.8 "¹³C: C≡N carbon 115–130 ppm" start
 - Carboxyl groups have **strong dipole–dipole** forces and can **hydrogen bond**.
 - **pK<sub>a</sub> of a carboxylic acid ≈ 5.**
 - **pK<sub>a</sub> of the α-H ≈ 18–20.**
+
+```quiz
+- q: Which compound reacts fastest with a nucleophile?
+  choices:
+    - text: acetic anhydride
+      why: Anhydrides are very reactive, but one step below acyl chlorides.
+    - text: ethyl acetate
+      why: Esters sit in the middle of the order. Ethoxide is a poorer leaving group than Cl^{−}.
+    - text: acetamide
+      why: Amides are the least reactive of the family. NH_{2}^{−} is a terrible leaving group.
+    - text: acetyl chloride
+      ok: true
+      why: Right. Cl^{−} is the weakest base of the leaving groups (HCl has the lowest pKa), so it leaves most easily.
+  steps:
+    - "Order: acyl chloride > anhydride > ester > carboxylic acid > amide."
+    - "Fastest: **acetyl chloride**."
+- q: An acid derivative has a strong IR band near 1800 cm^{−1} and nothing at 1760 or 1820. What is it?
+  choices:
+    - text: an acyl chloride
+      ok: true
+      why: Right. Acyl chlorides have the highest C=O stretch of the family, about 1800 cm^{−1}.
+    - text: an anhydride
+      why: An anhydride shows two C=O peaks, at about 1760 and 1820 cm^{−1}.
+    - text: an ester
+      why: An ester C=O is near 1740 cm^{−1}.
+    - text: an amide
+      why: An amide C=O is the lowest, near 1660 cm^{−1}.
+  steps:
+    - "C=O stretches: acyl chloride ≈ 1800; anhydride 1760 + 1820; ester 1740; acid ~1710; amide 1660."
+    - "≈ 1800 alone → **acyl chloride**."
+```

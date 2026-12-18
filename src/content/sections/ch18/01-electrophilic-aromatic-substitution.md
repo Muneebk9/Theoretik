@@ -161,3 +161,30 @@ mechanism nitration
 ```widget
 mechanism sulfonation
 ```
+
+```quiz
+- q: What is the electrophile in the nitration of benzene with HNO_{3} and H_{2}SO_{4}?
+  choices:
+    - text: HNO_{3} itself
+      why: Nitric acid isn’t electrophilic enough. Sulfuric acid protonates it so it can lose water.
+    - text: the nitronium ion, ^{+}NO_{2}
+      ok: true
+      why: Right. H_{2}SO_{4} protonates HNO_{3}, which loses water to give ^{+}NO_{2}, a strong electrophile.
+    - text: the nitrate ion, NO_{3}^{−}
+      why: A negative ion is a nucleophile, not an electrophile. Benzene needs a strong E^{+}.
+  steps:
+    - "H_{2}SO_{4} protonates HNO_{3}; H_{2}O leaves."
+    - "Electrophile: **nitronium ion, ^{+}NO_{2}**."
+- q: Which step of electrophilic aromatic substitution is rate-determining?
+  choices:
+    - text: The base removes the H from the carbon that took E.
+      why: That step is fast, because it gives back the aromatic ring.
+    - text: The ring’s π electrons attack E^{+}, making the arenium ion.
+      ok: true
+      why: Right. The ring loses its aromaticity in this step, so it is slow.
+    - text: The arenium ion switches between its resonance forms.
+      why: Resonance forms are just different drawings of one ion. Nothing actually moves, so it isn’t a step.
+  steps:
+    - "Step 1: ring attacks E^{+} → arenium ion. Aromaticity is lost → **slow, rate-determining**."
+    - "Step 2: lose H^{+} → aromaticity returns → fast."
+```

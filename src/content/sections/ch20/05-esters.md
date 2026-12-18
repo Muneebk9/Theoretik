@@ -301,3 +301,31 @@ And the same two-step pattern with hydride as the nucleophile:
 ```widget
 mechanism lialh4-ester
 ```
+
+```quiz
+- q: Name CH_{3}CH_{2}CO_{2}CH_{3}.
+  choices:
+    - text: methyl propanoate
+      ok: true
+      why: Right. The group on the O (methyl) comes first, then the acyl part, propanoic → propanoate.
+    - text: propyl methanoate
+      why: That is HCO_{2}CH_{2}CH_{2}CH_{3}. Here the three-carbon part holds the C=O.
+    - text: ethyl acetate
+      why: Ethyl acetate is CH_{3}CO_{2}CH_{2}CH_{3}, an isomer with the groups the other way round.
+  steps:
+    - "O–R′ part: CH_{3} → methyl."
+    - "Acyl part: CH_{3}CH_{2}CO– (3 C) → propanoate."
+    - "Name: **methyl propanoate**."
+- q: Ethyl benzoate is treated with 1. DIBAL, 2. H_{2}O, H^{+}. What is the product?
+  choices:
+    - text: benzyl alcohol
+      why: That is what LiAlH_{4} gives. DIBAL stops at the aldehyde.
+    - text: no reaction
+      why: That is true for LiAl(Ot-Bu)_{3}H, which doesn’t touch esters. DIBAL is more reactive.
+    - text: benzaldehyde
+      ok: true
+      why: Right. DIBAL reduces an ester to the aldehyde (plus ethanol).
+  steps:
+    - "DIBAL: ester → aldehyde. LiAlH_{4}: ester → 1° alcohol. LiAl(Ot-Bu)_{3}H: no reaction."
+    - "Product: **benzaldehyde**."
+```

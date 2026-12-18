@@ -206,3 +206,30 @@ text 14.0 -4.15 "basic hydrolysis" start
 ```widget
 mechanism nitrile-hydrolysis
 ```
+
+```quiz
+- q: 1-Bromobutane reacts with NaCN. What is the product?
+  choices:
+    - text: butanenitrile
+      why: The CN carbon is added to the chain, so the nitrile has one more carbon than the bromide.
+    - text: pentanenitrile
+      ok: true
+      why: Right. Cyanide does S_{N}2 on the 1° bromide, adding one carbon, and the nitrile carbon counts as C1.
+    - text: but-1-ene
+      why: CN^{−} is a good nucleophile and a fairly weak base, and the halide is 1°, so S_{N}2 wins.
+  steps:
+    - "1° alkyl halide + NaCN → S_{N}2 → R–CN."
+    - "4 carbons + the CN carbon = 5 → **pentanenitrile**."
+- q: Propanenitrile is treated with 1. CH_{3}MgBr, 2. H_{2}O, H^{+}. What is the product?
+  choices:
+    - text: butan-2-one
+      ok: true
+      why: Right. The Grignard adds once to the C≡N, and the acid workup turns the C=N into a C=O.
+    - text: 2-methylbutan-2-ol
+      why: Grignards add twice to esters, not nitriles. After one addition the nitrile is a charged imine salt that doesn’t react again.
+    - text: propanoic acid
+      why: That comes from hydrolysis (water and acid alone). Here the Grignard adds a carbon first.
+  steps:
+    - "Nitrile + R′–MgBr, then H_{3}O^{+} → **ketone**."
+    - "CH_{3}CH_{2}C≡N + CH_{3} → CH_{3}CH_{2}COCH_{3} = **butan-2-one**."
+```
