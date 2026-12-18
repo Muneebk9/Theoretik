@@ -119,3 +119,34 @@ text 0 -1.6 "trans" cap
 | Mirror images? | enantiomers | diastereomers |
 
 > Shortcut: constitutional isomers have **different names**. Stereoisomers share a name except for a descriptor (*cis/trans*, *R/S*, *E/Z*).
+
+```quiz
+- q: How are *cis*- and *trans*-1,2-dimethylcyclohexane related?
+  choices:
+    - text: Constitutional isomers
+      why: Their atoms are connected in exactly the same order. Only the arrangement in space differs, so they’re stereoisomers.
+    - text: Conformers
+      why: A ring flip or bond rotation can’t move a methyl from one face of the ring to the other. A bond would have to break.
+    - text: Enantiomers
+      why: They aren’t mirror images of each other (cis has a mirror plane; trans doesn’t).
+    - text: Diastereomers
+      ok: true
+      why: Right. Same connections, a bond would have to break to swap them, and they aren’t mirror images.
+  steps:
+    - "Same formula and same connections → stereoisomers."
+    - "Swapping cis and trans needs a bond to break → configurational isomers."
+    - "Not mirror images → **diastereomers**."
+- q: How are butan-1-ol and butan-2-ol related?
+  choices:
+    - text: Constitutional isomers
+      ok: true
+      why: Right. Both are C_{4}H_{10}O, but the OH is attached to a different carbon.
+    - text: Stereoisomers
+      why: Stereoisomers have the same connections. Here the OH is on C1 in one and C2 in the other, so the connections differ.
+    - text: The same compound
+      why: Their names differ by more than a stereo descriptor (1 vs. 2), so they’re different compounds.
+  steps:
+    - "Same formula (C_{4}H_{10}O) → isomers."
+    - "Different connections (OH on C1 vs. C2) → **constitutional isomers**."
+    - "Shortcut: their names differ, not just a descriptor like *R*/*S* or *cis*/*trans*."
+```

@@ -105,3 +105,42 @@ text 0 -0.6 "4" num
 ```
 
 **Practice:** eight alkanes to name, with answers, in [Naming practice](/learn/oc1/ch4/naming-practice/).
+
+```quiz
+- q: What is the name of this alkane?
+  mol: |
+    alt: A bond-line alkane drawn as a four-carbon chain with a two-carbon branch on its second carbon. Following the branch, the longest chain is five carbons with a methyl on the middle carbon.
+    at a 0 0
+    from b a 30
+    from c b 330
+    from d c 30
+    from e b 90
+    from f e 30
+  choices:
+    - text: 2-ethylbutane
+      why: The longest chain runs through the ethyl branch, so it has 5 carbons, not 4. An ethyl on carbon 2 is a sign the chain is longer than it looks.
+    - text: 3-methylpentane
+      ok: true
+      why: Right. The longest chain has 5 carbons (through the branch), and the methyl sits on carbon 3 from either end.
+    - text: 2-methylpentane
+      why: The 5-carbon chain is right, but count again. The methyl is on the middle carbon, carbon 3 from either end.
+  steps:
+    - "Find the **longest continuous chain**, even if it bends: start at the end of the upper branch, go down to the branch point, then along the bottom chain. That’s 5 carbons → pentane."
+    - "The carbon left over is one methyl."
+    - "Number from either end: the methyl lands on C3 both ways → **3-methylpentane**."
+- q: Which name is written correctly?
+  choices:
+    - text: 2,2-dimethyl-4-ethylheptane
+      why: "Substituents go in alphabetical order, and di- doesn’t count. Compare “ethyl” with “methyl”: e comes before m."
+    - text: 4-ethyl-2,2-dimethylheptane
+      ok: true
+      why: Right. Ethyl comes before methyl (ignore di-), with commas between numbers and hyphens between numbers and words.
+    - text: 4-ethyl-2-dimethylheptane
+      why: Each methyl needs its own number, so two methyls need two numbers (2,2-).
+    - text: 2,2-dimethyl-4-ethyl heptane
+      why: The order is wrong (ethyl before methyl), and the last substituent runs straight into the parent with no space.
+  steps:
+    - "Alphabetize by the substituent name only: **e**thyl before **m**ethyl (di- is ignored)."
+    - "Give every substituent a number: two methyls on C2 → 2,2-dimethyl."
+    - "Punctuation: commas between numbers, hyphens between numbers and words, no space before the parent → **4-ethyl-2,2-dimethylheptane**."
+```

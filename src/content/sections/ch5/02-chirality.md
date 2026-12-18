@@ -107,3 +107,34 @@ At most **2<sup>*n*</sup>**, where *n* = number of stereocenters.
 | 3 | 8 |
 
 Meso forms lower the count. 1,2-Dimethylcyclohexane has 2 stereocenters but only **3** stereoisomers: cis (meso) plus the two trans enantiomers.
+
+```quiz
+- q: Which compound has a stereocenter?
+  choices:
+    - text: 2-chloropropane
+      why: C2 carries two identical CH_{3} groups, so it doesn’t have four different groups.
+    - text: 3-chloropentane
+      why: C3 carries two identical ethyl groups (one on each side), so it’s not a stereocenter.
+    - text: 2-chlorobutane
+      ok: true
+      why: Right. C2 carries H, Cl, CH_{3} and CH_{2}CH_{3}, four different groups.
+    - text: 1-chlorobutane
+      why: The Cl is on a CH_{2}, which has two identical H’s. CH_{2} carbons are never stereocenters.
+  steps:
+    - "Skip every CH_{2} and CH_{3}; look at the carbon carrying Cl."
+    - "Compare its four groups as whole groups: in 2-chlorobutane they’re H, Cl, –CH_{3} and –CH_{2}CH_{3}."
+    - "All four differ → stereocenter. The others each have a repeated group."
+- q: A molecule has 3 stereocenters and no meso forms. How many stereoisomers can it have?
+  choices:
+    - text: "3"
+      why: Each stereocenter can be *R* or *S*, so the count multiplies, it doesn’t add.
+    - text: "6"
+      why: That’s 2 × 3. The rule is 2 to the power of the number of stereocenters.
+    - text: "8"
+      ok: true
+      why: Right. 2^{3} = 8.
+  steps:
+    - "Maximum stereoisomers = 2^{n}, where n = number of stereocenters."
+    - "n = 3 → 2 × 2 × 2 = **8**."
+    - "Only a meso form would lower that count."
+```

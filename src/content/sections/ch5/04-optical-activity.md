@@ -55,3 +55,32 @@ From a polarimeter reading:
 3. Sample = **90% *S*, 10% *R***.
 
 </details>
+
+```quiz
+- q: A sample is 80% *R* and 20% *S*. What is its enantiomeric excess?
+  choices:
+    - text: 80%
+      why: That’s just the share of *R*. Some of it is cancelled out by the *S*.
+    - text: 60%
+      ok: true
+      why: Right. ee = 80% − 20% = 60%.
+    - text: 40%
+      why: Check the subtraction. ee = % major − % minor = 80 − 20.
+  steps:
+    - "ee = % major enantiomer − % minor enantiomer."
+    - "The 20% *S* cancels the rotation of 20% of the *R*."
+    - "80% − 20% = **60%** ee."
+- q: (*R*)-X has a specific rotation of −40°. What is the specific rotation of (*S*)-X?
+  choices:
+    - text: −40°
+      why: Enantiomers rotate light by the same amount but in **opposite** directions.
+    - text: +40°
+      ok: true
+      why: Right. Same size, opposite sign.
+    - text: You can’t tell without measuring it
+      why: You can’t predict the sign of (*R*)-X from its drawing, but once it’s measured, its enantiomer must be the exact opposite.
+  steps:
+    - "Enantiomers have the same physical properties except the direction they rotate light."
+    - "So (*S*)-X rotates by the same 40°, the other way: **+40°**."
+    - "Note: *R* didn’t tell us the sign. −40° had to be measured."
+```

@@ -124,3 +124,32 @@ A new stereocenter every time. Pick R or S, and you'll see each step of the answ
 ```widget
 rs-trainer
 ```
+
+```quiz
+- q: Which group has the highest CIP priority?
+  choices:
+    - text: –CH(CH_{3})_{2}
+      why: Its carbon carries (C, C, H). Groups with an O on the first carbon beat it at the first entry.
+    - text: –CH_{2}OH
+      why: Its carbon carries (O, H, H). It ties –CH=O at the first entry (O), then loses at the second (H vs. O).
+    - text: –CH=O
+      ok: true
+      why: Right. The double bond counts twice, so its carbon carries (O, O, H), the best list here.
+    - text: –C≡CH
+      why: The triple bond gives (C, C, C), but any list starting with O beats one starting with C.
+  steps:
+    - "All four attach through carbon, so it’s a tie at the first atom. List what each of those carbons carries, highest first."
+    - "–CH(CH_{3})_{2}: (C, C, H). –CH_{2}OH: (O, H, H). –CH=O: (O, O, H) with the double bond counted twice. –C≡CH: (C, C, C)."
+    - "Compare entry by entry: the O lists win, then (O, O, H) beats (O, H, H) at the second entry → **–CH=O**."
+- q: The lowest-priority group is on a **wedge**, and 1 → 2 → 3 runs clockwise. What is the configuration?
+  choices:
+    - text: R
+      why: Clockwise only means *R* when group 4 points away (on a dash). With it toward you, the answer flips.
+    - text: S
+      ok: true
+      why: Right. You’re looking at it from the wrong side, so flip the clockwise reading to *S*.
+  steps:
+    - "The R/S rule assumes group 4 points **away** from you."
+    - "Here it points toward you, so the direction you see is backward."
+    - "Clockwise as drawn → flip → **S**."
+```

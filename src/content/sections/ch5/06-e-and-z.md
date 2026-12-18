@@ -62,3 +62,40 @@ text 0.5 -1.9 "E: 1s on opposite sides" cap
 
 - Rings with **fewer than 7 carbons** can only hold a *cis* (*Z*) double bond (Ch 8). Cyclohexene needs no *E*/*Z* label.
 - **[[Bredt’s rule]]**: a bridgehead carbon of a small bicyclic ring can't be part of a double bond, because the bridgehead can't become flat. Rings of about 8 or more atoms are the exception.
+
+```quiz
+- q: Is this alkene *E* or *Z*?
+  mol: |
+    alt: 1-Bromo-1-chloropropene. The left alkene carbon carries a methyl pointing up and an H. The right alkene carbon carries Br pointing up and Cl pointing down.
+    at c1 0 0
+    from c2 c1 0
+    bond c1=c2
+    from me c1 120
+    from br c2 60 "Br"
+    from cl c2 300 "Cl"
+  choices:
+    - text: "*E*"
+      why: "On the right carbon, rank by atomic number, not electronegativity: Br (35) beats Cl (17). So Br is the priority-1 group, and it’s on the CH_{3}’s side."
+    - text: "*Z*"
+      ok: true
+      why: Right. CH_{3} beats H on the left carbon, Br beats Cl on the right, and both winners are on the top side.
+    - text: It doesn’t need *E* or *Z*
+      why: Each alkene carbon carries two different groups (CH_{3}/H and Br/Cl), so there are two stereoisomers.
+  steps:
+    - "Left carbon: CH_{3} vs. H → CH_{3} is 1."
+    - "Right carbon, on its own: Br vs. Cl → Br is 1 (higher atomic number)."
+    - "Both 1’s are on the top side → **Z** (*zusammen*, together)."
+- q: Why doesn’t cyclohexene’s double bond need an *E*/*Z* label?
+  choices:
+    - text: A six-membered ring can only hold a *cis* (*Z*) double bond
+      ok: true
+      why: Right. Rings with fewer than 7 carbons are too small to fit a *trans* double bond, so there’s only one possibility.
+    - text: Each alkene carbon has two identical groups
+      why: Each ring alkene carbon carries an H and a ring carbon, two different groups. The ring size is the reason.
+    - text: Ring double bonds can rotate
+      why: No C=C can rotate. That’s why alkenes have *E*/*Z* isomers at all.
+  steps:
+    - "A *trans* double bond needs the ring to stretch across to the far side."
+    - "Rings with fewer than 7 carbons can’t reach, so only the *cis* (*Z*) form exists."
+    - "With only one possible form, no label is needed."
+```
